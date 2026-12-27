@@ -40,10 +40,10 @@
     }
 
     * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -245,6 +245,16 @@
 
     .btn-primary:hover {
       background: var(--royal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
       transform: translateY(-1px);
     }
 
@@ -781,6 +791,7 @@
       border-radius: 10px;
       gap: 0.3rem;
       margin-bottom: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -1076,7 +1087,7 @@
     }
 
     /* =========================================================
-       ADMIN DASHBOARD & LECTURER PHOTO MANAGER
+       ADMIN DASHBOARD, SEPARATE MID & ATTENDANCE PAGES
        ========================================================= */
     .kpi-grid {
       display: grid;
@@ -1137,7 +1148,7 @@
     .admin-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 820px;
+      min-width: 720px;
       font-size: 0.88rem;
     }
 
@@ -1177,6 +1188,90 @@
     .status-never {
       background: #f1f5f9;
       color: var(--text-muted);
+    }
+
+    .marks-sheet-section {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .marks-sheet-section.attendance-theme {
+      border-top-color: var(--royal);
+    }
+
+    .marks-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: flex-end;
+      margin: 1rem 0 1.25rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .marks-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 210px;
+      flex: 1;
+    }
+
+    .marks-control-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .marks-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .empty-prompt {
+      text-align: center;
+      padding: 2.25rem 1rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+    }
+
+    .marks-input {
+      width: 96px;
+      padding: 0.42rem 0.55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .marks-input:focus {
+      outline: none;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
     }
 
     .photo-manager-section {
@@ -1470,12 +1565,7 @@
               <h4>Faculty Details</h4>
               <p>View department-wise faculty profiles, qualifications, and academic staff information at Mother Theresa Degree College.</p>
             </div>
-            <a
-              class="btn btn-primary resource-link"
-              href="https://mtideg.edu.in/page.php?type=academics&id=faculty"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="btn btn-primary resource-link" href="https://mtideg.edu.in/page.php?type=academics&id=faculty" target="_blank" rel="noopener noreferrer">
               View Faculty Details ↗
             </a>
           </div>
@@ -1486,12 +1576,7 @@
               <h4>Laboratories</h4>
               <p>Explore our campus computer and science laboratories, infrastructure, and practical learning facilities gallery.</p>
             </div>
-            <a
-              class="btn btn-primary resource-link"
-              href="https://mtieat.org/view-gallery/facility/labs"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="btn btn-primary resource-link" href="https://mtieat.org/view-gallery/facility/labs" target="_blank" rel="noopener noreferrer">
               Explore Labs ↗
             </a>
           </div>
@@ -1502,12 +1587,7 @@
               <h4>Courses Syllabus</h4>
               <p>Visit the official Sri Venkateswara University portal for complete undergraduate degree course syllabi and curriculum documents.</p>
             </div>
-            <a
-              class="btn btn-primary resource-link"
-              href="https://svuniversity.edu.in/degree-course-syllabus/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="btn btn-primary resource-link" href="https://svuniversity.edu.in/degree-course-syllabus/" target="_blank" rel="noopener noreferrer">
               Visit Courses Syllabus ↗
             </a>
           </div>
@@ -1589,7 +1669,7 @@
       <div id="coursesGrid" class="courses-grid"></div>
     </section>
 
-    <!-- 5. COURSE DETAIL VIEW (FACULTY STRIP, SUBJECTS & TIMETABLE) -->
+    <!-- 5. COURSE DETAIL VIEW -->
     <section id="view-course-detail" class="view-section">
       <div class="course-detail-header">
         <div>
@@ -1600,16 +1680,10 @@
         <button class="btn btn-outline" onclick="navigateTo('courses')">← Back to Courses</button>
       </div>
 
-      <!-- Course Lecturers Strip -->
       <div class="course-faculty-panel">
         <div class="course-faculty-top">
           <h3>Course Lecturers</h3>
-          <a
-            class="svu-link"
-            href="https://www.mtideg.edu.in/#about"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="svu-link" href="https://www.mtideg.edu.in/#about" target="_blank" rel="noopener noreferrer">
             Official MTDC Faculty Directory ↗
           </a>
         </div>
@@ -1621,12 +1695,10 @@
         <button class="tab-btn" id="tabTimetableBtn" onclick="switchCourseTab('timetable')">Weekly Time Table</button>
       </div>
 
-      <!-- Subjects Tab -->
       <div id="courseTabSubjects">
         <div id="subjectsGrid" class="subjects-grid"></div>
       </div>
 
-      <!-- Timetable Tab -->
       <div id="courseTabTimetable" class="hidden">
         <div class="table-card">
           <div class="table-responsive" id="timetableContainer"></div>
@@ -1640,9 +1712,9 @@
       <div id="adminLoginBox" class="form-wrapper">
         <div class="form-header">
           <h2>Admin Portal Login</h2>
-          <p>Monitor registered students, login analytics, and lecturer photos</p>
+          <p>Monitor registered students, MID-1 / MID-2 marks, attendance, and lecturer photos</p>
         </div>
-        
+
         <form id="adminLoginForm">
           <div class="form-group">
             <label for="adminUser">Admin Username</label>
@@ -1661,7 +1733,7 @@
         <div class="section-heading">
           <div>
             <h2>Admin Student Analytics Dashboard</h2>
-            <p>Track student registrations, active sessions, and manage lecturer photos.</p>
+            <p>Track student registrations, active sessions, separate MID-1/MID-2 &amp; Attendance sheets, and lecturer photos.</p>
           </div>
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
             <button class="btn btn-danger" onclick="openConfirmClearModal()">Clear All Student Data</button>
@@ -1726,6 +1798,108 @@
           </div>
         </div>
 
+        <!-- =========================================================
+             SEPARATE TABS: MID-1 & MID-2 PAGE  |  ATTENDANCE PAGE
+             ========================================================= -->
+        <div style="margin-top: 2.25rem;">
+          <div class="tabs-bar" style="margin-bottom: 0;">
+            <button class="tab-btn active" id="adminTabMidBtn" onclick="switchAdminSheetTab('mid')">MID-1 &amp; MID-2 Marks</button>
+            <button class="tab-btn" id="adminTabAttBtn" onclick="switchAdminSheetTab('attendance')">Attendance Sheet</button>
+          </div>
+        </div>
+
+        <!-- PAGE 1: MID-1 & MID-2 MARKS -->
+        <div id="adminSheetMid" class="marks-sheet-section" style="margin-top: 0.75rem;">
+          <div class="section-heading" style="margin-bottom: 0.4rem;">
+            <div>
+              <h2 style="font-size: 1.3rem;">MID-1 &amp; MID-2 Marks Entry</h2>
+              <p>Select a student section first, then choose a lecturer &amp; subject to view students and enter MID-1 and MID-2 marks.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" onclick="saveMidMarks(true)">Save Marks</button>
+              <button class="btn btn-success btn-sm" onclick="downloadMidCSV()">Download MID Sheet (CSV)</button>
+              <button class="btn btn-outline btn-sm" onclick="clearMidMarks()">Clear Sheet</button>
+            </div>
+          </div>
+
+          <div class="marks-controls">
+            <div class="marks-control-group">
+              <label for="midSectionSelect">Select Student Section</label>
+              <select id="midSectionSelect" class="form-control" onchange="onMidSectionChange()">
+                <option value="">-- Choose Section --</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="midLecturerSelect">Select Lecturer</label>
+              <select id="midLecturerSelect" class="form-control" onchange="onMidLecturerChange()" disabled>
+                <option value="">-- Select Section First --</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="midSubjectSelect">Subject Taught</label>
+              <select id="midSubjectSelect" class="form-control" onchange="renderMidTable()" disabled>
+                <option value="">-- Select Lecturer First --</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="midStudentSearch">Search Student</label>
+              <input type="text" id="midStudentSearch" class="form-control" placeholder="Search by HT No or Name..." oninput="renderMidTable()" disabled />
+            </div>
+          </div>
+
+          <div id="midContentArea">
+            <div class="empty-prompt">
+              Please select a <strong>Student Section</strong> above to display the lecturer list and student data.
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: ATTENDANCE (SEPARATE) -->
+        <div id="adminSheetAttendance" class="marks-sheet-section attendance-theme hidden" style="margin-top: 0.75rem;">
+          <div class="section-heading" style="margin-bottom: 0.4rem;">
+            <div>
+              <h2 style="font-size: 1.3rem;">Attendance Sheet</h2>
+              <p>Select a student section first, then choose a lecturer &amp; subject to view students and enter Attendance (%).</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" onclick="saveAttendance(true)">Save Attendance</button>
+              <button class="btn btn-success btn-sm" onclick="downloadAttendanceCSV()">Download Attendance (CSV)</button>
+              <button class="btn btn-outline btn-sm" onclick="clearAttendance()">Clear Sheet</button>
+            </div>
+          </div>
+
+          <div class="marks-controls">
+            <div class="marks-control-group">
+              <label for="attSectionSelect">Select Student Section</label>
+              <select id="attSectionSelect" class="form-control" onchange="onAttSectionChange()">
+                <option value="">-- Choose Section --</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="attLecturerSelect">Select Lecturer</label>
+              <select id="attLecturerSelect" class="form-control" onchange="onAttLecturerChange()" disabled>
+                <option value="">-- Select Section First --</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="attSubjectSelect">Subject Taught</label>
+              <select id="attSubjectSelect" class="form-control" onchange="renderAttTable()" disabled>
+                <option value="">-- Select Lecturer First --</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="attStudentSearch">Search Student</label>
+              <input type="text" id="attStudentSearch" class="form-control" placeholder="Search by HT No or Name..." oninput="renderAttTable()" disabled />
+            </div>
+          </div>
+
+          <div id="attContentArea">
+            <div class="empty-prompt">
+              Please select a <strong>Student Section</strong> above to display the lecturer list and student data.
+            </div>
+          </div>
+        </div>
+
         <!-- Lecturer Photo Manager -->
         <div class="photo-manager-section">
           <div class="section-heading" style="margin-bottom: 0.5rem;">
@@ -1765,7 +1939,7 @@
   </div>
 
   <!-- =========================================================
-       CONFIRM CLEAR DATA MODAL (NO NATIVE confirm())
+       CONFIRM CLEAR DATA MODAL
        ========================================================= -->
   <div id="confirmClearModal" class="modal-backdrop" onclick="if(event.target === this) closeConfirmClearModal()">
     <div class="modal-box" style="max-width: 440px;">
@@ -1800,243 +1974,124 @@
        ========================================================= -->
   <script>
     /* ---------------------------------------------------------
-       0. OFFICIAL MTDC FACULTY DIRECTORY (Referenced from mtideg.edu.in/#about)
-       Tip: Paste each lecturer's image URL from https://www.mtideg.edu.in/#about
-       into the `photo` field below, OR set it inside the Admin Panel.
+       0. OFFICIAL MTDC FACULTY DIRECTORY
        --------------------------------------------------------- */
     const MTDC_FACULTY_URL = "https://www.mtideg.edu.in/#about";
 
     const FACULTY_DIRECTORY = [
-      {
-        id: "u_ananda",
-        name: "U. Ananda",
-        qualification: "M.C.A.",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["U. Anand", "U. Ananda", "U Ananda"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1494.webp"
-      },
-      {
-        id: "k_jhansi_rani",
-        name: "K. Jhansi Rani",
-        qualification: "M.C.A.",
-        designation: "HOD, Computer Science and Applications",
-        department: "Computer Science and Applications",
-        aliases: ["K. Jhansi Rani", "Jhansi Rani"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/111.webp"
-      },
-      {
-        id: "g_umamahesh",
-        name: "G. Umamahesh",
-        qualification: "M.C.A.",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["G. Umamahesh", "Umamahesh"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/113.webp"
-      },
-      {
-        id: "v_krishna_veni",
-        name: "V. Krishna Veni",
-        qualification: "M.C.A.",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["D. Krishna Veni", "V. Krishna Veni", "Krishna Veni"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/639.webp"
-      },
-      {
-        id: "dv_mohan_krishna",
-        name: "D. V. Mohan Krishna",
-        qualification: "M.Tech (CSE)",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["D.V. Mohan Krishna", "D. V. Mohan Krishna", "Mohan Krishna"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/733.webp"
-      },
-      {
-        id: "b_varalakshmi",
-        name: "B. Varalakshmi",
-        qualification: "M.C.A.",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["B. Varalakshmi", "Varalakshmi"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/901.webp"
-      },
-      {
-        id: "c_rajeshwari",
-        name: "C. Rajeshwari",
-        qualification: "M.Sc (CS), M.Tech (CSE)",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["C. Rajeswari", "C. Rajeshwari", "Rajeswari"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1318.webp"
-      },
-      {
-        id: "b_sreenivasulu",
-        name: "B. Sreenivasulu",
-        qualification: "M.Sc",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["B. Srinivasulu", "B. Sreenivasulu", "Srinivasulu"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1354.webp"
-      },
-      {
-        id: "s_dhanakoti",
-        name: "S. Dhanakoti",
-        qualification: "M.C.A.",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["S. Dhanakoti", "Dhanakoti"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1451.webp"
-      },
-      {
-        id: "k_harinath_naik",
-        name: "K. Harinath Naik",
-        qualification: "M.Sc (CS)",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["K. Harinath", "K. Harinath Naik", "Harinath"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1493.webp"
-      },
-      {
-        id: "s_mrunal_kashyap",
-        name: "S. Mrunal Kashyap",
-        qualification: "M.Tech (CSE)",
-        designation: "Lecturer in Computer Science / CRT Reasoning",
-        department: "Computer Science and Applications",
-        aliases: ["Mrunal", "S. Mrunal Kashyap"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1452.webp"
-      },
-      {
-        id: "g_devendra_reddy",
-        name: "G. Devendra Reddy",
-        qualification: "M.Com, M.Phil",
-        designation: "HOD, Commerce & Business Administration",
-        department: "Commerce and Business Administration",
-        aliases: ["G. Devendra Reddy", "Devendra Reddy"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/17.webp"
-      },
-      {
-        id: "d_velugan",
-        name: "D. Velugan",
-        qualification: "M.Com, M.B.A, M.Phil",
-        designation: "Lecturer in Commerce",
-        department: "Commerce and Business Administration",
-        aliases: ["D. Velugan", "Velugan"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/753.webp"
-      },
-      {
-        id: "k_gangadhar",
-        name: "K. Gangadhar",
-        qualification: "M.Com, M.B.A, A.P.SET",
-        designation: "Lecturer in Commerce",
-        department: "Commerce and Business Administration",
-        aliases: ["K. Gangadhar", "Gangadhar"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/895.webp"
-      },
-      {
-        id: "t_siva_kumar",
-        name: "T. Siva Kumar",
-        qualification: "M.Com",
-        designation: "Lecturer in Commerce",
-        department: "Commerce and Business Administration",
-        aliases: ["T. Sivakumar", "T. Siva Kumar", "Sivakumar"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/890.webp"
-      },
-      {
-        id: "a_gopi",
-        name: "A. Gopi",
-        qualification: "M.Com, A.P.SET",
-        designation: "Lecturer in Commerce",
-        department: "Commerce and Business Administration",
-        aliases: ["A. Gopinath", "A. Gopi", "Gopinath"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1036.webp"
-      },
-      {
-        id: "n_jayanthi",
-        name: "N. Jayanthi",
-        qualification: "M.Com",
-        designation: "Lecturer in Commerce",
-        department: "Commerce and Business Administration",
-        aliases: ["N. Jayanthi", "Jayanthi"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1225.webp"
-      },
-      {
-        id: "c_mahesh",
-        name: "C. Mahesh",
-        qualification: "M.Com",
-        designation: "Lecturer in Commerce",
-        department: "Commerce and Business Administration",
-        aliases: ["C. Mahesh", "Mahesh"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1371.webp"
-      },
-      {
-        id: "dr_b_balaraju",
-        name: "Dr. B. Balaraju",
-        qualification: "M.Sc, Ph.D.",
-        designation: "Lecturer in Electronics",
-        department: "Life Sciences and Humanities",
-        aliases: ["Balaraju", "Dr. B. Balaraju", "Dr B. Balaraju"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/319.webp"
-      },
-      {
-        id: "b_nagamani",
-        name: "B. Nagamani",
-        qualification: "M.Sc Botany",
-        designation: "Lecturer in Life Sciences",
-        department: "Life Sciences and Humanities",
-        aliases: ["B. Nagamani", "Nagamani"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1028.webp"
-      },
-      {
-        id: "n_rekha",
-        name: "N. Rekha",
-        qualification: "M.Sc Mathematics",
-        designation: "Lecturer in Mathematics / CRT Aptitude",
-        department: "Life Sciences and Humanities",
-        aliases: ["N. Rekha", "Rekha"],
-        photo: "https://www.mtideg.edu.in/assets/faculty/1072.webp"
-      },
-      {
-        id: "s_prathyusha",
-        name: "S. Prathyusha",
-        qualification: "Faculty",
-        designation: "Lecturer (Skill - ICT)",
-        department: "Computer Science and Applications",
-        aliases: ["S. Prathyusha", "Prathyusha"],
-        photo: "Prathyusha.jpeg"
-      },
-      {
-        id: "f_zuhanaz",
-        name: "F. Zuhanaz",
-        qualification: "Faculty",
-        designation: "Lecturer in Computer Science",
-        department: "Computer Science and Applications",
-        aliases: ["F. Zuhanaz", "Zuhanaz"],
-        photo: "Zuha.jpeg"
-      },
-      {
-        id: "shabeena",
-        name: "Shabeena Mam",
-        qualification: "CRT Trainer",
-        designation: "Communication Skills Trainer",
-        department: "Training & Placement Cell",
-        aliases: ["Shabeena Mam", "Shabeena"],
-        photo: ""
-      },
-      {
-        id: "prashanth",
-        name: "Prashanth",
-        qualification: "CRT Trainer",
-        designation: "Communication Skills Trainer",
-        department: "Training & Placement Cell",
-        aliases: ["Prashanth"],
-        photo: ""
-      }
+      { id: "u_ananda", name: "U. Ananda", qualification: "M.C.A.", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["U. Anand", "U. Ananda", "U Ananda"], photo: "https://www.mtideg.edu.in/assets/faculty/1494.webp" },
+      { id: "k_jhansi_rani", name: "K. Jhansi Rani", qualification: "M.C.A.", designation: "HOD, Computer Science and Applications", department: "Computer Science and Applications", aliases: ["K. Jhansi Rani", "Jhansi Rani"], photo: "https://www.mtideg.edu.in/assets/faculty/111.webp" },
+      { id: "g_umamahesh", name: "G. Umamahesh", qualification: "M.C.A.", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["G. Umamahesh", "Umamahesh"], photo: "https://www.mtideg.edu.in/assets/faculty/113.webp" },
+      { id: "v_krishna_veni", name: "V. Krishna Veni", qualification: "M.C.A.", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["D. Krishna Veni", "V. Krishna Veni", "Krishna Veni"], photo: "https://www.mtideg.edu.in/assets/faculty/639.webp" },
+      { id: "dv_mohan_krishna", name: "D. V. Mohan Krishna", qualification: "M.Tech (CSE)", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["D.V. Mohan Krishna", "D. V. Mohan Krishna", "Mohan Krishna"], photo: "https://www.mtideg.edu.in/assets/faculty/733.webp" },
+      { id: "b_varalakshmi", name: "B. Varalakshmi", qualification: "M.C.A.", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["B. Varalakshmi", "Varalakshmi"], photo: "https://www.mtideg.edu.in/assets/faculty/901.webp" },
+      { id: "c_rajeshwari", name: "C. Rajeshwari", qualification: "M.Sc (CS), M.Tech (CSE)", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["C. Rajeswari", "C. Rajeshwari", "Rajeswari"], photo: "https://www.mtideg.edu.in/assets/faculty/1318.webp" },
+      { id: "b_sreenivasulu", name: "B. Sreenivasulu", qualification: "M.Sc", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["B. Srinivasulu", "B. Sreenivasulu", "Srinivasulu"], photo: "https://www.mtideg.edu.in/assets/faculty/1354.webp" },
+      { id: "s_dhanakoti", name: "S. Dhanakoti", qualification: "M.C.A.", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["S. Dhanakoti", "Dhanakoti"], photo: "https://www.mtideg.edu.in/assets/faculty/1451.webp" },
+      { id: "k_harinath_naik", name: "K. Harinath Naik", qualification: "M.Sc (CS)", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["K. Harinath", "K. Harinath Naik", "Harinath"], photo: "https://www.mtideg.edu.in/assets/faculty/1493.webp" },
+      { id: "s_mrunal_kashyap", name: "S. Mrunal Kashyap", qualification: "M.Tech (CSE)", designation: "Lecturer in Computer Science / CRT Reasoning", department: "Computer Science and Applications", aliases: ["Mrunal", "S. Mrunal Kashyap"], photo: "https://www.mtideg.edu.in/assets/faculty/1452.webp" },
+      { id: "g_devendra_reddy", name: "G. Devendra Reddy", qualification: "M.Com, M.Phil", designation: "HOD, Commerce & Business Administration", department: "Commerce and Business Administration", aliases: ["G. Devendra Reddy", "Devendra Reddy"], photo: "https://www.mtideg.edu.in/assets/faculty/17.webp" },
+      { id: "d_velugan", name: "D. Velugan", qualification: "M.Com, M.B.A, M.Phil", designation: "Lecturer in Commerce", department: "Commerce and Business Administration", aliases: ["D. Velugan", "Velugan"], photo: "https://www.mtideg.edu.in/assets/faculty/753.webp" },
+      { id: "k_gangadhar", name: "K. Gangadhar", qualification: "M.Com, M.B.A, A.P.SET", designation: "Lecturer in Commerce", department: "Commerce and Business Administration", aliases: ["K. Gangadhar", "Gangadhar"], photo: "https://www.mtideg.edu.in/assets/faculty/895.webp" },
+      { id: "t_siva_kumar", name: "T. Siva Kumar", qualification: "M.Com", designation: "Lecturer in Commerce", department: "Commerce and Business Administration", aliases: ["T. Sivakumar", "T. Siva Kumar", "Sivakumar"], photo: "https://www.mtideg.edu.in/assets/faculty/890.webp" },
+      { id: "a_gopi", name: "A. Gopi", qualification: "M.Com, A.P.SET", designation: "Lecturer in Commerce", department: "Commerce and Business Administration", aliases: ["A. Gopinath", "A. Gopi", "Gopinath"], photo: "https://www.mtideg.edu.in/assets/faculty/1036.webp" },
+      { id: "n_jayanthi", name: "N. Jayanthi", qualification: "M.Com", designation: "Lecturer in Commerce", department: "Commerce and Business Administration", aliases: ["N. Jayanthi", "Jayanthi"], photo: "https://www.mtideg.edu.in/assets/faculty/1225.webp" },
+      { id: "c_mahesh", name: "C. Mahesh", qualification: "M.Com", designation: "Lecturer in Commerce", department: "Commerce and Business Administration", aliases: ["C. Mahesh", "Mahesh"], photo: "https://www.mtideg.edu.in/assets/faculty/1371.webp" },
+      { id: "dr_b_balaraju", name: "Dr. B. Balaraju", qualification: "M.Sc, Ph.D.", designation: "Lecturer in Electronics", department: "Life Sciences and Humanities", aliases: ["Balaraju", "Dr. B. Balaraju", "Dr B. Balaraju"], photo: "https://www.mtideg.edu.in/assets/faculty/319.webp" },
+      { id: "b_nagamani", name: "B. Nagamani", qualification: "M.Sc Botany", designation: "Lecturer in Life Sciences", department: "Life Sciences and Humanities", aliases: ["B. Nagamani", "Nagamani"], photo: "https://www.mtideg.edu.in/assets/faculty/1028.webp" },
+      { id: "n_rekha", name: "N. Rekha", qualification: "M.Sc Mathematics", designation: "Lecturer in Mathematics / CRT Aptitude", department: "Life Sciences and Humanities", aliases: ["N. Rekha", "Rekha"], photo: "https://www.mtideg.edu.in/assets/faculty/1072.webp" },
+      { id: "s_prathyusha", name: "S. Prathyusha", qualification: "Faculty", designation: "Lecturer (Skill - ICT)", department: "Computer Science and Applications", aliases: ["S. Prathyusha", "Prathyusha"], photo: "Prathyusha.jpeg" },
+      { id: "f_zuhanaz", name: "F. Zuhanaz", qualification: "Faculty", designation: "Lecturer in Computer Science", department: "Computer Science and Applications", aliases: ["F. Zuhanaz", "Zuhanaz"], photo: "Zuha.jpeg" },
+      { id: "shabeena", name: "Shabeena Mam", qualification: "CRT Trainer", designation: "Communication Skills Trainer", department: "Training & Placement Cell", aliases: ["Shabeena Mam", "Shabeena"], photo: "" },
+      { id: "prashanth", name: "Prashanth", qualification: "CRT Trainer", designation: "Communication Skills Trainer", department: "Training & Placement Cell", aliases: ["Prashanth"], photo: "" }
     ];
 
     /* ---------------------------------------------------------
-       1. OFFICIAL SVU IV-SEMESTER SYLLABI DATABASE (w.e.f. AY 2026-27)
-       Reference: https://svuniversity.edu.in/degree-course-syllabus/
+       0B. SECTION STUDENT ROSTERS (Add other sections here later)
+       --------------------------------------------------------- */
+    const SECTION_ROSTERS = {
+      "II BCA AI A2": [
+        { sno: 1, htno: "0426040077", name: "MADIVILI VAMSI KRISHNA" },
+        { sno: 2, htno: "0426040078", name: "MALKISABGARI FAZILA" },
+        { sno: 3, htno: "0426040079", name: "MALLINI HRUTHIK SAI" },
+        { sno: 4, htno: "0426040080", name: "MANCHALA LAKSHMI VARA PRASAD" },
+        { sno: 5, htno: "0426040081", name: "MANKUMUTHI PADMAJA" },
+        { sno: 6, htno: "0426040082", name: "MANYAM RAMYA" },
+        { sno: 7, htno: "0426040083", name: "MASILAMANI GEETHALAKSHMI" },
+        { sno: 8, htno: "0426040084", name: "MAVILLA VENKATESH" },
+        { sno: 9, htno: "0426040085", name: "MD REHAN" },
+        { sno: 10, htno: "0426040086", name: "MOULALI MAHAMMAD ADNAN" },
+        { sno: 11, htno: "0426040087", name: "N BALAJI" },
+        { sno: 12, htno: "0426040088", name: "N NANDINI" },
+        { sno: 13, htno: "0426040089", name: "NAGGALLA MANOHAR" },
+        { sno: 14, htno: "0426040090", name: "NALLAM MOUNIKA" },
+        { sno: 15, htno: "0426040091", name: "NALLAPPAREDDYGARI MANYASREE" },
+        { sno: 16, htno: "0426040092", name: "NANDINAYUNI ASWINI" },
+        { sno: 17, htno: "0426040093", name: "P IMAAN FATHIMA" },
+        { sno: 18, htno: "0426040094", name: "P SHOIBA FATHIMA" },
+        { sno: 19, htno: "0426040095", name: "PARIPATI LOHITH KUMAR" },
+        { sno: 20, htno: "0426040096", name: "P SANIYA" },
+        { sno: 21, htno: "0426040097", name: "PATAN FAIZAL AHAMMAD" },
+        { sno: 22, htno: "0426040098", name: "PAVAKULA RAJESWARI" },
+        { sno: 23, htno: "0426040099", name: "PERIYAMBADI VENNELA" },
+        { sno: 24, htno: "0426040100", name: "PERIYAMBADI PAVITHRA" },
+        { sno: 25, htno: "0426040101", name: "PUJARI TEJASREE" },
+        { sno: 26, htno: "0426040102", name: "R S CHANDU PRIYA" },
+        { sno: 27, htno: "0426040103", name: "R TEJU VARDHAN" },
+        { sno: 28, htno: "0426040104", name: "R HASINI" },
+        { sno: 29, htno: "0426040105", name: "REDDIVARI SIVANANDA REDDY" },
+        { sno: 30, htno: "0426040106", name: "ROSHAN S" },
+        { sno: 31, htno: "0426040107", name: "S ARSHAD" },
+        { sno: 32, htno: "0426040108", name: "S BUSHRA" },
+        { sno: 33, htno: "0426040109", name: "S FAZIL" },
+        { sno: 34, htno: "0426040110", name: "S GOUSIYA BANU" },
+        { sno: 35, htno: "0426040111", name: "S GOWTHAM RAJ" },
+        { sno: 36, htno: "0426040112", name: "S JUNED" },
+        { sno: 37, htno: "0426040113", name: "S K MAHAMMAD ATEEQ" },
+        { sno: 38, htno: "0426040114", name: "S MOMINA THAJ" },
+        { sno: 39, htno: "0426040115", name: "S MUJAB BASHA" },
+        { sno: 40, htno: "0426040116", name: "S NOWRIN" },
+        { sno: 41, htno: "0426040117", name: "S REEHAN PASHA" },
+        { sno: 42, htno: "0426040118", name: "S RUZWANTHAJ" },
+        { sno: 43, htno: "0426040119", name: "S SIREESHA" },
+        { sno: 44, htno: "0426040120", name: "S THANUJ" },
+        { sno: 45, htno: "0426040121", name: "S WASIM" },
+        { sno: 46, htno: "0426040122", name: "S ZAIBA" },
+        { sno: 47, htno: "0426040123", name: "SYED ROHITH" },
+        { sno: 48, htno: "0426040124", name: "SHAIK DADASABGARI REEHAN" },
+        { sno: 49, htno: "0426040125", name: "SHAIK HUMAIRA BANU" },
+        { sno: 50, htno: "0426040126", name: "SHAIK HUMERANAZ" },
+        { sno: 51, htno: "0426040127", name: "SHAIK MOHAMMAD REEHAN" },
+        { sno: 52, htno: "0426040128", name: "SHAIK NOORE MUJASSIM" },
+        { sno: 53, htno: "0426040129", name: "SHAIK RIZWANA" },
+        { sno: 54, htno: "0426040130", name: "S SHAHID" },
+        { sno: 55, htno: "0426040131", name: "SHAIK SHAHISTA" },
+        { sno: 56, htno: "0426040132", name: "SHAIK SHAREEN TAJ" },
+        { sno: 57, htno: "0426040133", name: "SHAIK ZAIBA KOUSAR" },
+        { sno: 58, htno: "0426040134", name: "SOPPA BHARGAV" },
+        { sno: 59, htno: "0426040135", name: "SRINIVASAPURAM JASHWANTH" },
+        { sno: 60, htno: "0426040136", name: "SYED FASIHA" },
+        { sno: 61, htno: "0426040137", name: "T G RAMCHARAN" },
+        { sno: 62, htno: "0426040138", name: "T KUMARI" },
+        { sno: 63, htno: "0426040139", name: "T M THARUN" },
+        { sno: 64, htno: "0426040140", name: "T POOJITHA" },
+        { sno: 65, htno: "0426040141", name: "THIPPANNAGARI NAVYA" },
+        { sno: 66, htno: "0426040142", name: "THOTI SASIKALA" },
+        { sno: 67, htno: "0426040143", name: "U VINAY BABU" },
+        { sno: 68, htno: "0426040144", name: "UPPARAPALLE DEVENDRA" },
+        { sno: 69, htno: "0426040145", name: "V DEEKSHITHA" },
+        { sno: 70, htno: "0426040146", name: "V K DURGESH" },
+        { sno: 71, htno: "0426040147", name: "V N HANIYA FATHIMA" },
+        { sno: 72, htno: "0426040148", name: "V R LAYAGRACE" },
+        { sno: 73, htno: "0426040149", name: "V RAHUL" },
+        { sno: 74, htno: "0426040150", name: "V S RAMCHARAN TEJ" },
+        { sno: 75, htno: "0426040151", name: "VELUGOTI AYESHA" },
+        { sno: 76, htno: "0426040152", name: "YERRAPPAGARI NARENDRA REDDY" }
+      ]
+    };
+
+    /* ---------------------------------------------------------
+       1. OFFICIAL SVU IV-SEMESTER SYLLABI DATABASE
        --------------------------------------------------------- */
     const SVU_REF_URL = "https://svuniversity.edu.in/degree-course-syllabus/";
 
@@ -2490,7 +2545,7 @@
     }
 
     /* ---------------------------------------------------------
-       2. EXACT COURSES, SUBJECTS & TIMETABLES (FROM PDF)
+       2. EXACT COURSES, SUBJECTS & TIMETABLES
        --------------------------------------------------------- */
     const COURSES_DATA = [
       {
@@ -2728,7 +2783,9 @@
     const STORAGE_KEYS = {
       CURRENT_STUDENT: "mtdc_current_student_obj_v2",
       ADMIN_AUTH: "mtdc_admin_auth_v1",
-      FACULTY_PHOTOS: "mtdc_faculty_photos_v1"
+      FACULTY_PHOTOS: "mtdc_faculty_photos_v1",
+      MID_MARKS: "mtdc_mid_marks_v2",
+      ATTENDANCE: "mtdc_attendance_v2"
     };
 
     let selectedCourseId = null;
@@ -2931,7 +2988,7 @@
     }
 
     /* ---------------------------------------------------------
-       6. STUDENT REGISTRATION & LOGIN (SYNCED TO GOOGLE SHEETS)
+       6. STUDENT REGISTRATION & LOGIN
        --------------------------------------------------------- */
     document.getElementById("registerForm").addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -3238,7 +3295,7 @@
     }
 
     /* ---------------------------------------------------------
-       8. SYLLABUS MODAL (OFFICIAL SVU CURRICULUM + LECTURER AVATAR)
+       8. SYLLABUS MODAL
        --------------------------------------------------------- */
     function openSyllabusModal(key, displayName, faculty, courseName) {
       const syl = SYLLABUS_DB[key];
@@ -3348,7 +3405,7 @@
     }
 
     /* ---------------------------------------------------------
-       9. ADMIN AUTH, LIVE ANALYTICS & LECTURER PHOTO MANAGER
+       9. ADMIN AUTH, SEPARATE MID & ATTENDANCE PAGES
        --------------------------------------------------------- */
     document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -3371,6 +3428,25 @@
       renderAdminView();
     }
 
+    function switchAdminSheetTab(tab) {
+      const midPage = document.getElementById("adminSheetMid");
+      const attPage = document.getElementById("adminSheetAttendance");
+      const midBtn = document.getElementById("adminTabMidBtn");
+      const attBtn = document.getElementById("adminTabAttBtn");
+
+      if (tab === "mid") {
+        midPage.classList.remove("hidden");
+        attPage.classList.add("hidden");
+        midBtn.classList.add("active");
+        attBtn.classList.remove("active");
+      } else {
+        midPage.classList.add("hidden");
+        attPage.classList.remove("hidden");
+        midBtn.classList.remove("active");
+        attBtn.classList.add("active");
+      }
+    }
+
     async function renderAdminView() {
       const loginBox = document.getElementById("adminLoginBox");
       const dashBox = document.getElementById("adminDashboardBox");
@@ -3388,6 +3464,7 @@
         await fetchAllStudentsFromServer();
         renderAdminKPIs();
         renderAdminTable();
+        populateSectionSelectors();
         renderFacultyPhotoManager();
       } else {
         loginBox.classList.remove("hidden");
@@ -3395,6 +3472,424 @@
       }
     }
 
+    function getCourseLecturerMap(courseId) {
+      const course = COURSES_DATA.find(c => c.id === courseId);
+      const map = new Map();
+      if (!course) return map;
+
+      course.subjects.forEach(sub => {
+        resolveFacultyList(sub.faculty).forEach(fac => {
+          if (!map.has(fac.id)) {
+            map.set(fac.id, { faculty: fac, subjects: [] });
+          }
+          const entry = map.get(fac.id);
+          if (!entry.subjects.some(s => s.key === sub.key)) {
+            entry.subjects.push({ key: sub.key, name: sub.name });
+          }
+        });
+      });
+      return map;
+    }
+
+    function populateSectionSelectors() {
+      const optionsHtml = `<option value="">-- Choose Section --</option>` +
+        Object.keys(SECTION_ROSTERS).map(sec =>
+          `<option value="${escapeAttr(sec)}">${escapeHtml(sec)} (${SECTION_ROSTERS[sec].length} Students)</option>`
+        ).join("");
+
+      const midSec = document.getElementById("midSectionSelect");
+      const attSec = document.getElementById("attSectionSelect");
+      if (midSec && midSec.options.length <= 1) midSec.innerHTML = optionsHtml;
+      if (attSec && attSec.options.length <= 1) attSec.innerHTML = optionsHtml;
+    }
+
+    function getStore(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function setStore(key, obj) {
+      localStorage.setItem(key, JSON.stringify(obj));
+    }
+
+    /* ---------------- PAGE 1: MID-1 & MID-2 LOGIC ---------------- */
+    function onMidSectionChange() {
+      const section = document.getElementById("midSectionSelect").value;
+      const lecSel = document.getElementById("midLecturerSelect");
+      const subSel = document.getElementById("midSubjectSelect");
+      const search = document.getElementById("midStudentSearch");
+      const area = document.getElementById("midContentArea");
+
+      if (!section) {
+        lecSel.innerHTML = `<option value="">-- Select Section First --</option>`;
+        subSel.innerHTML = `<option value="">-- Select Lecturer First --</option>`;
+        lecSel.disabled = true;
+        subSel.disabled = true;
+        search.disabled = true;
+        area.innerHTML = `<div class="empty-prompt">Please select a <strong>Student Section</strong> above to display the lecturer list and student data.</div>`;
+        return;
+      }
+
+      const lecMap = getCourseLecturerMap(section);
+      lecSel.innerHTML = Array.from(lecMap.values()).map(item =>
+        `<option value="${escapeAttr(item.faculty.id)}">${escapeHtml(item.faculty.name)} — ${escapeHtml(item.subjects.map(s => s.key).join(", "))}</option>`
+      ).join("");
+      lecSel.disabled = false;
+      search.disabled = false;
+      onMidLecturerChange();
+    }
+
+    function onMidLecturerChange() {
+      const section = document.getElementById("midSectionSelect").value;
+      const lecId = document.getElementById("midLecturerSelect").value;
+      const subSel = document.getElementById("midSubjectSelect");
+      const lecMap = getCourseLecturerMap(section);
+      const entry = lecMap.get(lecId);
+
+      if (!entry) {
+        subSel.innerHTML = "";
+        subSel.disabled = true;
+        return;
+      }
+
+      subSel.innerHTML = entry.subjects.map(s =>
+        `<option value="${escapeAttr(s.key)}">${escapeHtml(s.name)}</option>`
+      ).join("");
+      subSel.disabled = false;
+      renderMidTable();
+    }
+
+    function getMidSheetKey() {
+      const sec = document.getElementById("midSectionSelect").value;
+      const lec = document.getElementById("midLecturerSelect").value;
+      const sub = document.getElementById("midSubjectSelect").value;
+      return `${sec}__${lec}__${sub}`;
+    }
+
+    function renderMidTable() {
+      const section = document.getElementById("midSectionSelect").value;
+      const area = document.getElementById("midContentArea");
+      if (!section) return;
+
+      const roster = SECTION_ROSTERS[section] || [];
+      const lecId = document.getElementById("midLecturerSelect").value;
+      const subKey = document.getElementById("midSubjectSelect").value;
+      const query = (document.getElementById("midStudentSearch").value || "").trim().toLowerCase();
+      const lecMap = getCourseLecturerMap(section);
+      const entry = lecMap.get(lecId);
+      const subObj = entry ? entry.subjects.find(s => s.key === subKey) : null;
+
+      const store = getStore(STORAGE_KEYS.MID_MARKS);
+      const sheetData = store[getMidSheetKey()] || {};
+      const updatedCount = Object.values(sheetData).filter(r => r && (r.mid1 !== "" || r.mid2 !== "")).length;
+
+      const filtered = roster.filter(st =>
+        !query || st.htno.toLowerCase().includes(query) || st.name.toLowerCase().includes(query)
+      );
+
+      let html = `
+        <div class="marks-meta-bar">
+          <div>
+            <strong>Section:</strong> ${escapeHtml(section)} &nbsp;|&nbsp;
+            <strong>Lecturer:</strong> ${escapeHtml(entry ? entry.faculty.name : "")} &nbsp;|&nbsp;
+            <strong>Subject:</strong> ${escapeHtml(subObj ? subObj.name : subKey)}
+          </div>
+          <span class="status-badge status-active">${updatedCount} / ${roster.length} Updated</span>
+        </div>
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="admin-table" style="min-width: 680px;">
+              <thead>
+                <tr>
+                  <th style="width: 65px;">S.No</th>
+                  <th style="width: 150px;">HT NO</th>
+                  <th>Name of the Student</th>
+                  <th style="width: 130px; text-align: center;">MID-1</th>
+                  <th style="width: 130px; text-align: center;">MID-2</th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      if (!filtered.length) {
+        html += `<tr><td colspan="5" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No matching students found.</td></tr>`;
+      } else {
+        html += filtered.map(st => {
+          const rec = sheetData[st.htno] || { mid1: "", mid2: "" };
+          return `
+            <tr>
+              <td><strong>${st.sno}</strong></td>
+              <td><code>${escapeHtml(st.htno)}</code></td>
+              <td>${escapeHtml(st.name)}</td>
+              <td style="text-align: center;">
+                <input type="number" class="marks-input" placeholder="MID-1" value="${escapeAttr(rec.mid1)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid1', this.value)" />
+              </td>
+              <td style="text-align: center;">
+                <input type="number" class="marks-input" placeholder="MID-2" value="${escapeAttr(rec.mid2)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid2', this.value)" />
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      html += `</tbody></table></div></div>`;
+      area.innerHTML = html;
+    }
+
+    function updateMidCell(htno, field, value) {
+      const store = getStore(STORAGE_KEYS.MID_MARKS);
+      const key = getMidSheetKey();
+      if (!store[key]) store[key] = {};
+      if (!store[key][htno]) store[key][htno] = { mid1: "", mid2: "" };
+      store[key][htno][field] = value;
+      setStore(STORAGE_KEYS.MID_MARKS, store);
+    }
+
+    function saveMidMarks(showMsg) {
+      if (!document.getElementById("midSectionSelect").value) {
+        showToast("Please select a section first.", "error");
+        return;
+      }
+      if (showMsg) {
+        renderMidTable();
+        showToast("MID-1 & MID-2 marks saved!", "success");
+      }
+    }
+
+    function clearMidMarks() {
+      const sec = document.getElementById("midSectionSelect").value;
+      if (!sec) return;
+      const store = getStore(STORAGE_KEYS.MID_MARKS);
+      delete store[getMidSheetKey()];
+      setStore(STORAGE_KEYS.MID_MARKS, store);
+      renderMidTable();
+      showToast("Cleared MID-1 & MID-2 sheet.", "info");
+    }
+
+    function downloadMidCSV() {
+      const sec = document.getElementById("midSectionSelect").value;
+      if (!sec) {
+        showToast("Please select a section first.", "error");
+        return;
+      }
+      const lecId = document.getElementById("midLecturerSelect").value;
+      const subKey = document.getElementById("midSubjectSelect").value;
+      const entry = getCourseLecturerMap(sec).get(lecId);
+      const subObj = entry ? entry.subjects.find(s => s.key === subKey) : null;
+      const sheetData = getStore(STORAGE_KEYS.MID_MARKS)[getMidSheetKey()] || {};
+      const roster = SECTION_ROSTERS[sec] || [];
+      const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+      const lines = [
+        csvEsc("MOTHER THERESA DEGREE COLLEGE, PALAMANER"),
+        [csvEsc(`Section: ${sec}`), csvEsc(`Subject: ${subObj ? subObj.name : subKey}`), csvEsc(`Lecturer: ${entry ? entry.faculty.name : ""}`)].join(","),
+        "",
+        ["S.No", "HT NO", "Name of the Student", "MID-1", "MID-2"].map(csvEsc).join(",")
+      ];
+      roster.forEach(st => {
+        const rec = sheetData[st.htno] || { mid1: "", mid2: "" };
+        lines.push([st.sno, st.htno, st.name, rec.mid1, rec.mid2].map(csvEsc).join(","));
+      });
+
+      triggerCsvDownload(lines.join("\n"), `${sec.replace(/\s+/g, "_")}_MID1_MID2_${subKey.replace(/[^a-zA-Z0-9]+/g, "_")}.csv`);
+      showToast("MID-1 & MID-2 sheet downloaded!", "success");
+    }
+
+    /* ---------------- PAGE 2: ATTENDANCE LOGIC ---------------- */
+    function onAttSectionChange() {
+      const section = document.getElementById("attSectionSelect").value;
+      const lecSel = document.getElementById("attLecturerSelect");
+      const subSel = document.getElementById("attSubjectSelect");
+      const search = document.getElementById("attStudentSearch");
+      const area = document.getElementById("attContentArea");
+
+      if (!section) {
+        lecSel.innerHTML = `<option value="">-- Select Section First --</option>`;
+        subSel.innerHTML = `<option value="">-- Select Lecturer First --</option>`;
+        lecSel.disabled = true;
+        subSel.disabled = true;
+        search.disabled = true;
+        area.innerHTML = `<div class="empty-prompt">Please select a <strong>Student Section</strong> above to display the lecturer list and student data.</div>`;
+        return;
+      }
+
+      const lecMap = getCourseLecturerMap(section);
+      lecSel.innerHTML = Array.from(lecMap.values()).map(item =>
+        `<option value="${escapeAttr(item.faculty.id)}">${escapeHtml(item.faculty.name)} — ${escapeHtml(item.subjects.map(s => s.key).join(", "))}</option>`
+      ).join("");
+      lecSel.disabled = false;
+      search.disabled = false;
+      onAttLecturerChange();
+    }
+
+    function onAttLecturerChange() {
+      const section = document.getElementById("attSectionSelect").value;
+      const lecId = document.getElementById("attLecturerSelect").value;
+      const subSel = document.getElementById("attSubjectSelect");
+      const lecMap = getCourseLecturerMap(section);
+      const entry = lecMap.get(lecId);
+
+      if (!entry) {
+        subSel.innerHTML = "";
+        subSel.disabled = true;
+        return;
+      }
+
+      subSel.innerHTML = entry.subjects.map(s =>
+        `<option value="${escapeAttr(s.key)}">${escapeHtml(s.name)}</option>`
+      ).join("");
+      subSel.disabled = false;
+      renderAttTable();
+    }
+
+    function getAttSheetKey() {
+      const sec = document.getElementById("attSectionSelect").value;
+      const lec = document.getElementById("attLecturerSelect").value;
+      const sub = document.getElementById("attSubjectSelect").value;
+      return `${sec}__${lec}__${sub}`;
+    }
+
+    function renderAttTable() {
+      const section = document.getElementById("attSectionSelect").value;
+      const area = document.getElementById("attContentArea");
+      if (!section) return;
+
+      const roster = SECTION_ROSTERS[section] || [];
+      const lecId = document.getElementById("attLecturerSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const query = (document.getElementById("attStudentSearch").value || "").trim().toLowerCase();
+      const lecMap = getCourseLecturerMap(section);
+      const entry = lecMap.get(lecId);
+      const subObj = entry ? entry.subjects.find(s => s.key === subKey) : null;
+
+      const store = getStore(STORAGE_KEYS.ATTENDANCE);
+      const sheetData = store[getAttSheetKey()] || {};
+      const updatedCount = Object.values(sheetData).filter(val => val !== "" && val !== undefined).length;
+
+      const filtered = roster.filter(st =>
+        !query || st.htno.toLowerCase().includes(query) || st.name.toLowerCase().includes(query)
+      );
+
+      let html = `
+        <div class="marks-meta-bar">
+          <div>
+            <strong>Section:</strong> ${escapeHtml(section)} &nbsp;|&nbsp;
+            <strong>Lecturer:</strong> ${escapeHtml(entry ? entry.faculty.name : "")} &nbsp;|&nbsp;
+            <strong>Subject:</strong> ${escapeHtml(subObj ? subObj.name : subKey)}
+          </div>
+          <span class="status-badge status-active">${updatedCount} / ${roster.length} Updated</span>
+        </div>
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="admin-table" style="min-width: 600px;">
+              <thead>
+                <tr>
+                  <th style="width: 65px;">S.No</th>
+                  <th style="width: 150px;">HT NO</th>
+                  <th>Name of the Student</th>
+                  <th style="width: 160px; text-align: center;">Attendance (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      if (!filtered.length) {
+        html += `<tr><td colspan="4" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No matching students found.</td></tr>`;
+      } else {
+        html += filtered.map(st => {
+          const val = sheetData[st.htno] ?? "";
+          return `
+            <tr>
+              <td><strong>${st.sno}</strong></td>
+              <td><code>${escapeHtml(st.htno)}</code></td>
+              <td>${escapeHtml(st.name)}</td>
+              <td style="text-align: center;">
+                <input type="number" class="marks-input" placeholder="%" min="0" max="100" value="${escapeAttr(val)}" oninput="updateAttCell('${escapeAttr(st.htno)}', this.value)" />
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      html += `</tbody></table></div></div>`;
+      area.innerHTML = html;
+    }
+
+    function updateAttCell(htno, value) {
+      const store = getStore(STORAGE_KEYS.ATTENDANCE);
+      const key = getAttSheetKey();
+      if (!store[key]) store[key] = {};
+      store[key][htno] = value;
+      setStore(STORAGE_KEYS.ATTENDANCE, store);
+    }
+
+    function saveAttendance(showMsg) {
+      if (!document.getElementById("attSectionSelect").value) {
+        showToast("Please select a section first.", "error");
+        return;
+      }
+      if (showMsg) {
+        renderAttTable();
+        showToast("Attendance saved successfully!", "success");
+      }
+    }
+
+    function clearAttendance() {
+      const sec = document.getElementById("attSectionSelect").value;
+      if (!sec) return;
+      const store = getStore(STORAGE_KEYS.ATTENDANCE);
+      delete store[getAttSheetKey()];
+      setStore(STORAGE_KEYS.ATTENDANCE, store);
+      renderAttTable();
+      showToast("Cleared attendance sheet.", "info");
+    }
+
+    function downloadAttendanceCSV() {
+      const sec = document.getElementById("attSectionSelect").value;
+      if (!sec) {
+        showToast("Please select a section first.", "error");
+        return;
+      }
+      const lecId = document.getElementById("attLecturerSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const entry = getCourseLecturerMap(sec).get(lecId);
+      const subObj = entry ? entry.subjects.find(s => s.key === subKey) : null;
+      const sheetData = getStore(STORAGE_KEYS.ATTENDANCE)[getAttSheetKey()] || {};
+      const roster = SECTION_ROSTERS[sec] || [];
+      const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+      const lines = [
+        csvEsc("MOTHER THERESA DEGREE COLLEGE, PALAMANER"),
+        [csvEsc(`Section: ${sec}`), csvEsc(`Subject: ${subObj ? subObj.name : subKey}`), csvEsc(`Lecturer: ${entry ? entry.faculty.name : ""}`)].join(","),
+        "",
+        ["S.No", "HT NO", "Name of the Student", "Attendance (%)"].map(csvEsc).join(",")
+      ];
+      roster.forEach(st => {
+        const val = sheetData[st.htno] ?? "";
+        lines.push([st.sno, st.htno, st.name, val].map(csvEsc).join(","));
+      });
+
+      triggerCsvDownload(lines.join("\n"), `${sec.replace(/\s+/g, "_")}_ATTENDANCE_${subKey.replace(/[^a-zA-Z0-9]+/g, "_")}.csv`);
+      showToast("Attendance sheet downloaded!", "success");
+    }
+
+    function triggerCsvDownload(csvText, fileName) {
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ---------------- PHOTO MANAGER & ADMIN TABLE ---------------- */
     function renderFacultyPhotoManager() {
       const grid = document.getElementById("facultyPhotoManagerGrid");
       grid.innerHTML = FACULTY_DIRECTORY.map(fac => {
