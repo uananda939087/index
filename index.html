@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mother Theresa Degree College, Palamaner • IV Semester Portal (2026–27)</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & GLOBAL STYLES
+       ========================================================= */
+    :root {
+      --navy: #0f294a;
+      --navy-dark: #091a30;
+      --royal: #1d4ed8;
+      --royal-hover: #1e40af;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg-slate: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --lab-bg: #eff6ff;
+      --lab-border: #93c5fd;
+      --lab-text: #1e3a8a;
+      --break-bg: #fefce8;
+      --break-text: #854d0e;
+      --lunch-bg: #fff7ed;
+      --lunch-text: #9a3412;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 41, 74, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 41, 74, 0.1);
+      --shadow-lg: 0 12px 30px rgba(15, 41, 74, 0.16);
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       HEADER & NAVIGATION
+       ========================================================= */
+    .college-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #163a68 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      cursor: pointer;
+    }
+
+    .brand-crest {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .auth-status {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+    }
+
+    .user-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .nav-bar {
+      background: rgba(9, 26, 48, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: var(--royal);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-btn.logout-btn {
+      background: rgba(220, 38, 38, 0.85);
+      color: #ffffff;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .nav-btn.logout-btn:hover {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & SECTIONS
+       ========================================================= */
+    main {
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       BUTTONS & UTILITIES
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-primary {
+      background: var(--royal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--royal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: #b45309;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       LECTURER AVATAR STYLES
+       ========================================================= */
+    .faculty-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.4px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 41, 74, 0.18);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .faculty-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faculty-avatar.sm {
+      width: 28px;
+      height: 28px;
+      font-size: 0.66rem;
+      border-width: 1.5px;
+    }
+
+    .faculty-avatar.lg {
+      width: 52px;
+      height: 52px;
+      font-size: 0.98rem;
+    }
+
+    .avatar-stack {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .avatar-stack .faculty-avatar + .faculty-avatar {
+      margin-left: -8px;
+    }
+
+    /* =========================================================
+       HOME HERO, OVERVIEW & QUICK LINKS CARDS
+       ========================================================= */
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #173b6c 55%, var(--royal) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(217, 119, 6, 0.16);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero-card p {
+      max-width: 680px;
+      color: #e2e8f0;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .info-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .resources-section {
+      margin-top: 2rem;
+    }
+
+    .resources-heading {
+      margin-bottom: 1rem;
+    }
+
+    .resources-heading h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .resources-heading p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .resource-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-top-color: var(--royal);
+    }
+
+    .resource-card .info-icon {
+      background: var(--gold-light);
+      color: #92400e;
+      font-size: 1rem;
+    }
+
+    .resource-card h4 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .resource-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .resource-link {
+      align-self: flex-start;
+      padding: 0.5rem 1rem;
+      font-size: 0.86rem;
+    }
+
+    /* =========================================================
+       AUTH FORMS (REGISTER / LOGIN / ADMIN LOGIN)
+       ========================================================= */
+    .form-wrapper {
+      max-width: 480px;
+      margin: 1rem auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      color: var(--navy);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.68rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--royal);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .form-footer {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .form-footer a {
+      color: var(--royal);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .hint-box {
+      background: var(--gold-light);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* =========================================================
+       COURSES DASHBOARD
+       ========================================================= */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--royal);
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-top-color: var(--gold);
+    }
+
+    .course-card.enrolled {
+      border-top-color: var(--gold);
+      background: linear-gradient(to bottom, #fffbeb 0%, #ffffff 35%);
+    }
+
+    .course-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .dept-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--royal);
+    }
+
+    .enrolled-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #92400e;
+    }
+
+    .course-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .course-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .course-meta span.action-link {
+      color: var(--royal);
+    }
+
+    /* =========================================================
+       COURSE DETAIL VIEW (FACULTY STRIP, TABS, SUBJECTS, TIMETABLE)
+       ========================================================= */
+    .course-detail-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .course-faculty-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .course-faculty-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .course-faculty-top h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .faculty-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .faculty-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .faculty-chip-info {
+      min-width: 0;
+    }
+
+    .faculty-chip-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .faculty-chip-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tabs-bar {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 0.3rem;
+      border-radius: 10px;
+      gap: 0.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .subject-card:hover {
+      border-left-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .subject-card h4 {
+      font-size: 1.02rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .subject-faculty-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
+      padding: 0.45rem 0.55rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .subject-faculty-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .subject-faculty-text strong {
+      color: var(--navy);
+      display: block;
+    }
+
+    .subject-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .type-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .credit-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #92400e;
+    }
+
+    .svu-banner {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .svu-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--royal);
+      font-weight: 700;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .svu-link:hover {
+      background: #eff6ff;
+      text-decoration: underline;
+    }
+
+    .textbook-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-top: 1rem;
+    }
+
+    .textbook-box h4 {
+      color: var(--navy);
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .textbook-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .lab-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      border: 1px solid var(--lab-border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .syllabus-cta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal);
+    }
+
+    /* Timetable Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+      font-size: 0.82rem;
+    }
+
+    .timetable th,
+    .timetable td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .timetable thead th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .timetable thead th small {
+      display: block;
+      font-weight: 500;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .timetable tbody td.day-col {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--navy);
+      width: 90px;
+    }
+
+    .timetable td.break-col {
+      background: var(--break-bg);
+      color: var(--break-text);
+      font-weight: 700;
+      font-size: 0.74rem;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      width: 34px;
+      letter-spacing: 1px;
+    }
+
+    .timetable td.lunch-col {
+      background: var(--lunch-bg);
+      color: var(--lunch-text);
+      font-weight: 700;
+      font-size: 0.74rem;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      width: 38px;
+      letter-spacing: 1px;
+    }
+
+    .timetable td.lab-cell {
+      background: var(--lab-bg);
+      color: var(--lab-text);
+      font-weight: 700;
+      border-color: var(--lab-border);
+    }
+
+    .timetable td.subject-cell {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .timetable td.subject-cell:hover {
+      background: #e0f2fe;
+    }
+
+    .tt-cell-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tt-subject-title {
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .timetable td.lab-cell .tt-subject-title {
+      color: var(--lab-text);
+    }
+
+    .tt-lecturer-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* =========================================================
+       ADMIN DASHBOARD & LECTURER PHOTO MANAGER
+       ========================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.35rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .admin-filters .form-control {
+      max-width: 260px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.88rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-table thead th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .status-active {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-logged {
+      background: #dbeafe;
+      color: var(--royal);
+    }
+
+    .status-never {
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .photo-manager-section {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .photo-manager-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .photo-manager-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .photo-manager-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .photo-manager-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       MODAL & TOAST
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 48, 0.6);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .modal-header p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .modal-faculty-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .unit-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+      background: #f8fafc;
+    }
+
+    .unit-item h4 {
+      color: var(--navy);
+      font-size: 0.94rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .unit-item p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .lab-box {
+      background: var(--lab-bg);
+      border: 1px solid var(--lab-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .lab-box h4 {
+      color: var(--lab-text);
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .lab-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      background: #f8fafc;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .toast {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.8rem 1.15rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-left: 4px solid var(--gold);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast.success { border-left-color: #22c55e; }
+    .toast.error { border-left-color: #ef4444; }
+
+    footer {
+      background: var(--navy-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.15rem;
+      font-size: 0.84rem;
+      margin-top: auto;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card { padding: 1.75rem 1.25rem; }
+      .form-wrapper { padding: 1.4rem; }
+      .brand-text h1 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       COLLEGE HEADER & NAVIGATION
+       ========================================================= -->
+  <header class="college-header">
+    <div class="header-top">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-crest">MT</div>
+        <div class="brand-text">
+          <h1>MOTHER THERESA DEGREE COLLEGE, PALAMANER</h1>
+          <p>Affiliated to Sri Venkateswara University, Tirupati | IV Semester Academic Portal (2026–27)</p>
+        </div>
+      </div>
+      <div id="authStatusArea" class="auth-status"></div>
+    </div>
+    <nav class="nav-bar">
+      <div class="nav-container" id="mainNav">
+        <button class="nav-btn active" data-view="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" data-view="register" onclick="navigateTo('register')">Student Register</button>
+        <button class="nav-btn" data-view="login" onclick="navigateTo('login')">Student Login</button>
+        <button class="nav-btn hidden" id="navCoursesBtn" data-view="courses" onclick="navigateTo('courses')">Courses</button>
+        <button class="nav-btn" data-view="admin" onclick="navigateTo('admin')">Admin Panel</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT AREA
+       ========================================================= -->
+  <main>
+    <!-- 1. HOME SECTION -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-card">
+        <span class="hero-badge">Academic Year 2026–27 • IV Semester</span>
+        <h2>Welcome to Mother Theresa Degree College, Palamaner</h2>
+        <p>
+          Access your IV Semester courses, complete 5-unit subject syllabi, faculty assignments,
+          and official Monday–Saturday weekly timetables in one unified academic portal.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="navigateTo('register')">Register as Student</button>
+          <button class="btn btn-primary" onclick="navigateTo('login')">Student Login</button>
+          <button class="btn btn-outline" onclick="navigateTo('admin')">Admin Dashboard</button>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="info-card">
+          <div class="info-icon">09</div>
+          <h3>9 IV-Semester Courses</h3>
+          <p>Covering B.Sc. (CS &amp; DS), BCA (AI &amp; General Sections), B.Com (A1 &amp; A2), and BBA programs.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">TT</div>
+          <h3>Official Weekly Timetables</h3>
+          <p>Exact Monday to Saturday schedules from 9:30 AM to 4:30 PM including Lab sessions, Breaks, and Lunch.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">SY</div>
+          <h3>Complete Subject Syllabi</h3>
+          <p>Click any subject inside your course to view faculty details, 5-Unit syllabus, and lab practicals.</p>
+        </div>
+      </div>
+
+      <!-- Academic Resources & External Links -->
+      <div class="resources-section">
+        <div class="resources-heading">
+          <h3>College &amp; University Resources</h3>
+          <p>Explore faculty profiles, campus laboratory facilities, and official SVU degree course syllabi.</p>
+        </div>
+        <div class="overview-grid">
+          <div class="resource-card">
+            <div>
+              <div class="info-icon">FD</div>
+              <h4>Faculty Details</h4>
+              <p>View department-wise faculty profiles, qualifications, and academic staff information at Mother Theresa Degree College.</p>
+            </div>
+            <a
+              class="btn btn-primary resource-link"
+              href="https://mtideg.edu.in/page.php?type=academics&id=faculty"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Faculty Details ↗
+            </a>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <div class="info-icon">LAB</div>
+              <h4>Laboratories</h4>
+              <p>Explore our campus computer and science laboratories, infrastructure, and practical learning facilities gallery.</p>
+            </div>
+            <a
+              class="btn btn-primary resource-link"
+              href="https://mtieat.org/view-gallery/facility/labs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Explore Labs ↗
+            </a>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <div class="info-icon">SVU</div>
+              <h4>Courses Syllabus</h4>
+              <p>Visit the official Sri Venkateswara University portal for complete undergraduate degree course syllabi and curriculum documents.</p>
+            </div>
+            <a
+              class="btn btn-primary resource-link"
+              href="https://svuniversity.edu.in/degree-course-syllabus/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Courses Syllabus ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT REGISTRATION SECTION -->
+    <section id="view-register" class="view-section">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h2>Student Registration</h2>
+          <p>Create your IV Semester student account</p>
+        </div>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g., K. Sai Kiran" required />
+          </div>
+          <div class="form-group">
+            <label for="regRoll">Roll Number</label>
+            <input type="text" id="regRoll" class="form-control" placeholder="e.g., 25MTDC001" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="student@mtdc.edu.in" required />
+          </div>
+          <div class="form-group">
+            <label for="regCourse">Select Course</label>
+            <select id="regCourse" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 4 characters" minlength="4" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Registration</button>
+        </form>
+        <div class="form-footer">
+          Already registered? <a onclick="navigateTo('login')">Login here</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDENT LOGIN SECTION -->
+    <section id="view-login" class="view-section">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h2>Student Login</h2>
+          <p>Sign in to view all IV Semester courses &amp; SVU syllabi</p>
+        </div>
+        <div class="hint-box">
+          <strong>Demo Student:</strong> Roll No: <code>25MTDC101</code> &nbsp;|&nbsp; Password: <code>demo123</code>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginIdentifier">Roll Number or Email</label>
+            <input type="text" id="loginIdentifier" class="form-control" placeholder="Enter Roll Number or Email" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Portal</button>
+        </form>
+        <div class="form-footer">
+          New student? <a onclick="navigateTo('register')">Register an account</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ALL COURSES DASHBOARD -->
+    <section id="view-courses" class="view-section">
+      <div class="section-heading">
+        <div>
+          <h2>IV Semester Courses (2026–27)</h2>
+          <p>Select any course below to explore its subjects, 5-unit syllabi, faculty profiles, and weekly timetable.</p>
+        </div>
+      </div>
+      <div id="coursesGrid" class="courses-grid"></div>
+    </section>
+
+    <!-- 5. COURSE DETAIL VIEW (FACULTY STRIP, SUBJECTS & TIMETABLE) -->
+    <section id="view-course-detail" class="view-section">
+      <div class="course-detail-header">
+        <div>
+          <span id="detailDeptBadge" class="dept-badge">Department</span>
+          <h2 id="detailCourseTitle" style="color: var(--navy); margin-top: 0.35rem;">Course Title</h2>
+          <p id="detailCourseSub" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+        </div>
+        <button class="btn btn-outline" onclick="navigateTo('courses')">← Back to Courses</button>
+      </div>
+
+      <!-- Course Lecturers Strip -->
+      <div class="course-faculty-panel">
+        <div class="course-faculty-top">
+          <h3>Course Lecturers</h3>
+          <a
+            class="svu-link"
+            href="https://www.mtideg.edu.in/#about"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official MTDC Faculty Directory ↗
+          </a>
+        </div>
+        <div id="courseFacultyStrip" class="faculty-strip-grid"></div>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="tabSubjectsBtn" onclick="switchCourseTab('subjects')">Subjects &amp; Syllabus</button>
+        <button class="tab-btn" id="tabTimetableBtn" onclick="switchCourseTab('timetable')">Weekly Time Table</button>
+      </div>
+
+      <!-- Subjects Tab -->
+      <div id="courseTabSubjects">
+        <div id="subjectsGrid" class="subjects-grid"></div>
+      </div>
+
+      <!-- Timetable Tab -->
+      <div id="courseTabTimetable" class="hidden">
+        <div class="table-card">
+          <div class="table-responsive" id="timetableContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN PANEL -->
+    <section id="view-admin" class="view-section">
+      <!-- Admin Login Box -->
+      <div id="adminLoginBox" class="form-wrapper">
+        <div class="form-header">
+          <h2>Admin Portal Login</h2>
+          <p>Monitor registered students, login analytics, and lecturer photos</p>
+        </div>
+        
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUser">Admin Username</label>
+            <input type="text" id="adminUser" class="form-control" placeholder="admin" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPass">Admin Password</label>
+            <input type="password" id="adminPass" class="form-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Access Admin Dashboard</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboardBox" class="hidden">
+        <div class="section-heading">
+          <div>
+            <h2>Admin Student Analytics Dashboard</h2>
+            <p>Track student registrations, active sessions, and manage lecturer photos.</p>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button class="btn btn-danger" onclick="openConfirmClearModal()">Clear All Student Data</button>
+            <button class="btn btn-outline" onclick="adminLogout()">Admin Logout</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Registered Students</div>
+            <div class="kpi-value" id="kpiRegistered">0</div>
+            <div class="kpi-sub">Across all 9 IV-Semester courses</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Currently Logged-In</div>
+            <div class="kpi-value" id="kpiLoggedIn">0</div>
+            <div class="kpi-sub" id="kpiActiveNow">0 unique students logged in</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Login Sessions</div>
+            <div class="kpi-value" id="kpiTotalSessions">0</div>
+            <div class="kpi-sub">Cumulative student logins</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Courses</div>
+            <div class="kpi-value">9</div>
+            <div class="kpi-sub">SVU IV-Semester Programs</div>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input type="text" id="adminSearchInput" class="form-control" placeholder="Search by name, roll no, or email..." oninput="renderAdminTable()" />
+            <select id="adminCourseFilter" class="form-control" onchange="renderAdminTable()">
+              <option value="ALL">All Courses</option>
+            </select>
+            <select id="adminStatusFilter" class="form-control" onchange="renderAdminTable()">
+              <option value="ALL">All Statuses</option>
+              <option value="ACTIVE">Logged In (Active)</option>
+              <option value="OUT">Logged Out</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Student Name</th>
+                  <th>Email</th>
+                  <th>Course</th>
+                  <th>Status</th>
+                  <th>Logins</th>
+                  <th>Registered At</th>
+                  <th>Last Login</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lecturer Photo Manager -->
+        <div class="photo-manager-section">
+          <div class="section-heading" style="margin-bottom: 0.5rem;">
+            <div>
+              <h2 style="font-size: 1.25rem;">Lecturer Photo Manager (Timetable Avatars)</h2>
+              <p>
+                Paste each lecturer's photo URL from
+                <a href="https://www.mtideg.edu.in/#about" target="_blank" rel="noopener noreferrer" style="color: var(--royal); font-weight: 600;">mtideg.edu.in/#about</a>
+                (right-click photo → Copy image address) or upload a photo directly.
+              </p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="resetAllFacultyPhotos()">Reset Saved Photos</button>
+          </div>
+          <div id="facultyPhotoManagerGrid" class="photo-manager-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SYLLABUS MODAL
+       ========================================================= -->
+  <div id="syllabusModal" class="modal-backdrop" onclick="if(event.target === this) closeSyllabusModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalSubjectTitle">Subject Name</h3>
+          <p id="modalSubjectMeta">Faculty • Course</p>
+        </div>
+        <button class="modal-close" onclick="closeSyllabusModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalSyllabusBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeSyllabusModal()">Close Syllabus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIRM CLEAR DATA MODAL (NO NATIVE confirm())
+       ========================================================= -->
+  <div id="confirmClearModal" class="modal-backdrop" onclick="if(event.target === this) closeConfirmClearModal()">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="modal-header" style="background: var(--danger);">
+        <div>
+          <h3>Clear All Student Data?</h3>
+          <p>This action cannot be undone.</p>
+        </div>
+        <button class="modal-close" onclick="closeConfirmClearModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-main); font-size: 0.94rem;">
+          Are you sure you want to permanently delete all registered student records and login history from local storage?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeConfirmClearModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmClearAllStudents()">Yes, Clear All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer>
+    &copy; 2026–27 Mother Theresa Degree College, Palamaner • IV Semester Academic Portal
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & DATA
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       0. OFFICIAL MTDC FACULTY DIRECTORY (Referenced from mtideg.edu.in/#about)
+       Tip: Paste each lecturer's image URL from https://www.mtideg.edu.in/#about
+       into the `photo` field below, OR set it inside the Admin Panel.
+       --------------------------------------------------------- */
+    const MTDC_FACULTY_URL = "https://www.mtideg.edu.in/#about";
+
+    const FACULTY_DIRECTORY = [
+      {
+        id: "u_ananda",
+        name: "U. Ananda",
+        qualification: "M.C.A.",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["U. Anand", "U. Ananda", "U Ananda"],
+        photo: ""
+      },
+      {
+        id: "k_jhansi_rani",
+        name: "K. Jhansi Rani",
+        qualification: "M.C.A.",
+        designation: "HOD, Computer Science and Applications",
+        department: "Computer Science and Applications",
+        aliases: ["K. Jhansi Rani", "Jhansi Rani"],
+        photo: ""
+      },
+      {
+        id: "g_umamahesh",
+        name: "G. Umamahesh",
+        qualification: "M.C.A.",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["G. Umamahesh", "Umamahesh"],
+        photo: ""
+      },
+      {
+        id: "v_krishna_veni",
+        name: "V. Krishna Veni",
+        qualification: "M.C.A.",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["D. Krishna Veni", "V. Krishna Veni", "Krishna Veni"],
+        photo: ""
+      },
+      {
+        id: "dv_mohan_krishna",
+        name: "D. V. Mohan Krishna",
+        qualification: "M.Tech (CSE)",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["D.V. Mohan Krishna", "D. V. Mohan Krishna", "Mohan Krishna"],
+        photo: ""
+      },
+      {
+        id: "b_varalakshmi",
+        name: "B. Varalakshmi",
+        qualification: "M.C.A.",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["B. Varalakshmi", "Varalakshmi"],
+        photo: ""
+      },
+      {
+        id: "c_rajeshwari",
+        name: "C. Rajeshwari",
+        qualification: "M.Sc (CS), M.Tech (CSE)",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["C. Rajeswari", "C. Rajeshwari", "Rajeswari"],
+        photo: ""
+      },
+      {
+        id: "b_sreenivasulu",
+        name: "B. Sreenivasulu",
+        qualification: "M.Sc",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["B. Srinivasulu", "B. Sreenivasulu", "Srinivasulu"],
+        photo: ""
+      },
+      {
+        id: "s_dhanakoti",
+        name: "S. Dhanakoti",
+        qualification: "M.C.A.",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["S. Dhanakoti", "Dhanakoti"],
+        photo: ""
+      },
+      {
+        id: "k_harinath_naik",
+        name: "K. Harinath Naik",
+        qualification: "M.Sc (CS)",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["K. Harinath", "K. Harinath Naik", "Harinath"],
+        photo: ""
+      },
+      {
+        id: "s_mrunal_kashyap",
+        name: "S. Mrunal Kashyap",
+        qualification: "M.Tech (CSE)",
+        designation: "Lecturer in Computer Science / CRT Reasoning",
+        department: "Computer Science and Applications",
+        aliases: ["Mrunal", "S. Mrunal Kashyap"],
+        photo: ""
+      },
+      {
+        id: "g_devendra_reddy",
+        name: "G. Devendra Reddy",
+        qualification: "M.Com, M.Phil",
+        designation: "HOD, Commerce & Business Administration",
+        department: "Commerce and Business Administration",
+        aliases: ["G. Devendra Reddy", "Devendra Reddy"],
+        photo: ""
+      },
+      {
+        id: "d_velugan",
+        name: "D. Velugan",
+        qualification: "M.Com, M.B.A, M.Phil",
+        designation: "Lecturer in Commerce",
+        department: "Commerce and Business Administration",
+        aliases: ["D. Velugan", "Velugan"],
+        photo: ""
+      },
+      {
+        id: "k_gangadhar",
+        name: "K. Gangadhar",
+        qualification: "M.Com, M.B.A, A.P.SET",
+        designation: "Lecturer in Commerce",
+        department: "Commerce and Business Administration",
+        aliases: ["K. Gangadhar", "Gangadhar"],
+        photo: ""
+      },
+      {
+        id: "t_siva_kumar",
+        name: "T. Siva Kumar",
+        qualification: "M.Com",
+        designation: "Lecturer in Commerce",
+        department: "Commerce and Business Administration",
+        aliases: ["T. Sivakumar", "T. Siva Kumar", "Sivakumar"],
+        photo: ""
+      },
+      {
+        id: "a_gopi",
+        name: "A. Gopi",
+        qualification: "M.Com, A.P.SET",
+        designation: "Lecturer in Commerce",
+        department: "Commerce and Business Administration",
+        aliases: ["A. Gopinath", "A. Gopi", "Gopinath"],
+        photo: ""
+      },
+      {
+        id: "n_jayanthi",
+        name: "N. Jayanthi",
+        qualification: "M.Com",
+        designation: "Lecturer in Commerce",
+        department: "Commerce and Business Administration",
+        aliases: ["N. Jayanthi", "Jayanthi"],
+        photo: ""
+      },
+      {
+        id: "c_mahesh",
+        name: "C. Mahesh",
+        qualification: "M.Com",
+        designation: "Lecturer in Commerce",
+        department: "Commerce and Business Administration",
+        aliases: ["C. Mahesh", "Mahesh"],
+        photo: ""
+      },
+      {
+        id: "dr_b_balaraju",
+        name: "Dr. B. Balaraju",
+        qualification: "M.Sc, Ph.D.",
+        designation: "Lecturer in Electronics",
+        department: "Life Sciences and Humanities",
+        aliases: ["Balaraju", "Dr. B. Balaraju", "Dr B. Balaraju"],
+        photo: ""
+      },
+      {
+        id: "b_nagamani",
+        name: "B. Nagamani",
+        qualification: "M.Sc Botany",
+        designation: "Lecturer in Life Sciences",
+        department: "Life Sciences and Humanities",
+        aliases: ["B. Nagamani", "Nagamani"],
+        photo: ""
+      },
+      {
+        id: "n_rekha",
+        name: "N. Rekha",
+        qualification: "M.Sc Mathematics",
+        designation: "Lecturer in Mathematics / CRT Aptitude",
+        department: "Life Sciences and Humanities",
+        aliases: ["N. Rekha", "Rekha"],
+        photo: ""
+      },
+      {
+        id: "s_prathyusha",
+        name: "S. Prathyusha",
+        qualification: "Faculty",
+        designation: "Lecturer (Skill - ICT)",
+        department: "Computer Science and Applications",
+        aliases: ["S. Prathyusha", "Prathyusha"],
+        photo: ""
+      },
+      {
+        id: "f_zuhanaz",
+        name: "F. Zuhanaz",
+        qualification: "Faculty",
+        designation: "Lecturer in Computer Science",
+        department: "Computer Science and Applications",
+        aliases: ["F. Zuhanaz", "Zuhanaz"],
+        photo: ""
+      },
+      {
+        id: "shabeena",
+        name: "Shabeena Mam",
+        qualification: "CRT Trainer",
+        designation: "Communication Skills Trainer",
+        department: "Training & Placement Cell",
+        aliases: ["Shabeena Mam", "Shabeena"],
+        photo: ""
+      },
+      {
+        id: "prashanth",
+        name: "Prashanth",
+        qualification: "CRT Trainer",
+        designation: "Communication Skills Trainer",
+        department: "Training & Placement Cell",
+        aliases: ["Prashanth"],
+        photo: ""
+      }
+    ];
+
+    /* ---------------------------------------------------------
+       1. OFFICIAL SVU IV-SEMESTER SYLLABI DATABASE (w.e.f. AY 2026-27)
+       Reference: https://svuniversity.edu.in/degree-course-syllabus/
+       --------------------------------------------------------- */
+    const SVU_REF_URL = "https://svuniversity.edu.in/degree-course-syllabus/";
+
+    const SYLLABUS_DB = {
+      "OS": {
+        code: "Course 8 (B.Sc CS / BCA)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Operating Systems",
+        units: [
+          "Unit 1: Introduction to Operating Systems — Evolution, core functions, resource abstraction, types of OS (batch, multiprogramming, time-sharing, real-time, personal device-based), OS structure, system calls, kernel modes.",
+          "Unit 2: Process & Thread Management — Process concepts, PCB, process states, process scheduling, CPU scheduling algorithms (FCFS, SJF, Priority, Round Robin), threads & multithreading models.",
+          "Unit 3: Process Synchronization & Deadlocks — Critical section problem, Peterson's solution, semaphores, classical synchronization problems, inter-process communication (IPC), deadlock characterization, avoidance (Banker's Algorithm), prevention, detection & recovery.",
+          "Unit 4: Memory Management — Physical and Virtual Address Space, Memory Allocation Strategies (Fixed and Variable Partitions, MVT/MFT), Paging, Page Replacement Algorithms (FIFO, LRU, LFU, Optimal), Segmentation, Virtual Memory.",
+          "Unit 5: File & I/O Management — Directory Structure, File Operations, File Allocation Methods, Device Management, Pipes, Buffer, Shared Memory, Disk Scheduling Algorithms (FCFS, SSTF, SCAN), OS-level security features."
+        ],
+        lab: [
+          "Linux commands (pwd, mkdir, rmdir, grep, chmod, ls, rm, cp)",
+          "CPU Scheduling simulations (FCFS, SJF, Priority, Round Robin)",
+          "MVT & MFT memory allocation simulation",
+          "Banker's Algorithm (Deadlock Avoidance & Prevention)",
+          "Page Replacement algorithms (FIFO, LRU, LFU, Optimal) & Paging simulation"
+        ],
+        textbooks: [
+          "Abraham Silberschatz, Peter B. Galvin & Greg Gagne — Operating System Principles",
+          "William Stallings — Operating Systems: Internals and Design Principles"
+        ]
+      },
+      "CN": {
+        code: "Course 9 (B.Sc CS)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Computer Networks",
+        units: [
+          "Unit 1: Introduction to Computer Networks — Network hardware, Network software, OSI and TCP/IP Reference Models, Example Networks (ARPANET, Internet); Physical Layer: Guided Transmission Media (twisted pairs, coaxial cable, fiber optics), Wireless transmission.",
+          "Unit 2: Data Link Layer & MAC Sublayer — Design issues, framing, error detection and correction, elementary data link protocols, Sliding Window protocols; Medium Access sublayer: channel allocation, ALOHA, CSMA protocols, Wireless LANs, Data link layer switching.",
+          "Unit 3: Network Layer — Network layer design issues, Routing algorithms (Shortest Path / Dijkstra, Distance Vector, Link State), Congestion control algorithms, Internetworking, Network layer in the Internet (IPv4/IPv6).",
+          "Unit 4: Transport Layer — Transport services, Elements of transport protocols (Addressing, Connection establishment & release, Error control, Flow control, Multiplexing, Crash recovery), TCP and UDP protocols.",
+          "Unit 5: Application Layer — DNS, Electronic Mail (SMTP, POP3, IMAP), World Wide Web (HTTP/HTTPS), FTP, Streaming audio/video, Network security basics."
+        ],
+        lab: [
+          "Network cables & topology setup",
+          "Cisco Packet Tracer / NetSim simulation of OSI & TCP/IP models",
+          "Routing algorithms simulation (Dijkstra, Distance Vector)",
+          "Congestion analysis and HTTP/SMTP/DNS protocol demonstration"
+        ],
+        textbooks: [
+          "Andrew S. Tanenbaum — Computer Networks",
+          "Peter Lars Dordal — An Introduction to Computer Networks"
+        ]
+      },
+      "PYTHON": {
+        code: "Course 8/10 (B.Sc CS / BCA / BCA AI)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Python Programming",
+        units: [
+          "Unit 1: Basics of Python Programming — Features & history of Python, Python IDEs, writing & executing programs, literal constants, variables & identifiers, data types, input/output, comments, reserved words, indentation, operators & expressions, type conversion, decision control & iterative statements, nested loops, break, continue, pass, else with loops.",
+          "Unit 2: Strings and Collections — Strings: built-in string methods & functions; Lists: accessing, updating, nested lists, basic operations, list methods; Tuples: creating, accessing, updating, deleting, nested tuples; Dictionaries: creating, accessing, modifying, deleting, built-in dictionary functions & methods.",
+          "Unit 3: Functions and Modules — Function definition & call, variable scope & lifetime, return statement, required/keyword/default/variable-length arguments, Lambda functions, recursive functions; Importing libraries, modules, packages, standard library modules, Globals(), Locals(), Reload().",
+          "Unit 4: Exception Handling — Errors and exceptions, handling exceptions, multiple except blocks, multiple exceptions in a single block, except without exception, else clause, built-in and user-defined exceptions, finally block, re-raising exceptions, assertions in Python.",
+          "Unit 5: File Handling & Database Connectivity — Types of files, opening & closing files, reading & writing (write(), writelines(), append(), read(), readlines()), splitting words, file positions; Database connectivity using Python, executing SQL commands and assimilating results."
+        ],
+        lab: [
+          "Identifiers & type() demo; Calculator using control flow",
+          "Iterative & recursive factorial; List/Tuple/Dictionary CRUD & Contact manager",
+          "Regex & try-except validator; File copy in reverse",
+          "SQLite DB grade logger; NumPy & Pandas basics"
+        ],
+        textbooks: [
+          "Reema Thareja — Python Programming using Problem Solving Approach (Oxford University Press)"
+        ]
+      },
+      "PYTHON DAV": {
+        code: "Course 8 (B.Sc DS)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Python for Data Analysis & Visualization",
+        units: [
+          "Unit 1: Python Fundamentals for Data Science — Syntax, IDEs, variables, data types, operators, control flow, loops, functions, lambda expressions, recursion, modules & packages.",
+          "Unit 2: Core Data Structures & Text Processing — Strings, Lists, Tuples, Sets, Dictionaries, list comprehensions, exception handling, regular expressions for text cleaning and pattern matching.",
+          "Unit 3: Numerical Computing with NumPy — Ndarrays, array creation, indexing, slicing, broadcasting, vectorized mathematical and statistical operations, linear algebra basics.",
+          "Unit 4: Data Manipulation with Pandas — Series and DataFrame, reading/writing CSV, Excel, JSON, and SQL datasets, indexing & filtering, handling missing values, removing duplicates, GroupBy, merging & joining datasets.",
+          "Unit 5: Data Visualization & File/DB Integration — Matplotlib (line, bar, scatter, histogram, pie, subplots), Seaborn (box plots, heatmaps, pair plots, distribution plots), file handling & SQL database integration."
+        ],
+        lab: [
+          "Python control structures & collections",
+          "NumPy statistical operations",
+          "Pandas DataFrame loading from CSV/Excel & data cleaning",
+          "Exploratory Data Analysis (EDA) & Matplotlib/Seaborn visualization dashboards"
+        ],
+        textbooks: [
+          "Wes McKinney — Python for Data Analysis",
+          "Reema Thareja — Python Programming"
+        ]
+      },
+      "DOC. DB": {
+        code: "Course 9 (B.Sc DS)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Document Oriented Database",
+        units: [
+          "Unit 1: Introduction to NoSQL & Fundamentals of MongoDB — Evolution & characteristics of NoSQL vs RDBMS, Types of NoSQL (Key-Value, Document, Column, Graph), CAP Theorem, BASE properties, MongoDB overview & installation (Shell & Compass).",
+          "Unit 2: MongoDB Architecture & Data Types — Document model, BSON format, MongoDB data types, databases, collections, documents, schema design principles.",
+          "Unit 3: CRUD Operations & Querying — Insert, Find, Update, Delete operations, query selectors, comparison/logical/element/array operators, projection, sorting, limiting, cursors.",
+          "Unit 4: Data Modeling & Aggregation — Embedded vs Normalized (Referenced) document models, one-to-one/one-to-many/many-to-many relationships, Aggregation Pipeline ($match, $group, $project, $sort, $lookup, $unwind).",
+          "Unit 5: Indexing, Optimization & Transactions — Single-field, compound, multikey & text indexes, explain() query optimization, Replication, Sharding overview, Multi-document ACID transactions."
+        ],
+        lab: [
+          "MongoDB Shell & Compass setup; CRUD operations & query filters",
+          "Embedded vs Referenced schema for Student-Course Enrollment",
+          "Aggregation pipeline, Indexing & query optimization, Transactions",
+          "Mini-project (Library / E-commerce Cart)"
+        ],
+        textbooks: [
+          "Shashank Tiwari — Professional NoSQL (Wrox)",
+          "Kristina Chodorow — MongoDB: The Definitive Guide"
+        ]
+      },
+      "DATA MINING": {
+        code: "Course 10 (B.Sc DS)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Data Mining",
+        units: [
+          "Unit 1: Data Warehousing — Data Warehouse architecture, multidimensional data model, Star Schema and Snowflake Schema, Fact & Dimension tables, OLAP cube and OLAP operations (Roll-up, Drill-down, Slice, Dice, Pivot).",
+          "Unit 2: Introduction to Data Mining & Preprocessing — Core data mining concepts, tasks, applications & challenges; Data cleaning, handling missing values, data integration, normalization, discretization, dimensionality reduction (PCA), similarity & dissimilarity measures.",
+          "Unit 3: Association Rule Mining — Market Basket Analysis, frequent itemsets, support & confidence, Apriori algorithm, generating association rules, FP-Growth / FP-Tree construction and comparison.",
+          "Unit 4: Classification Techniques — Supervised learning fundamentals, Decision Trees (ID3, C4.5, CART, split criteria: Information Gain, Gini), Rule-based classifiers, Naive Bayesian classifier, K-Nearest Neighbor (KNN), classifier evaluation metrics.",
+          "Unit 5: Clustering Techniques — Clustering paradigms, Partitioning algorithms (K-Means, K-Medoids), Hierarchical clustering, Density-based & scalable methods (DBSCAN, BIRCH), Categorical clustering algorithms (STIRR, ROCK, CACTUS)."
+        ],
+        lab: [
+          "Load ARFF/CSV datasets in WEKA/Python; Data cleaning & missing value filters",
+          "Normalization, discretization, attribute selection & PCA",
+          "Statistical visualization & Apriori association rules",
+          "Decision Tree, Naive Bayes classification; K-Means & DBSCAN clustering"
+        ],
+        textbooks: [
+          "Jiawei Han, Micheline Kamber & Jian Pei — Data Mining: Concepts and Techniques",
+          "Paulraj Ponniah — Data Warehousing Fundamentals"
+        ]
+      },
+      "PROLOG": {
+        code: "Course 9 (BCA AI)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Prolog Programming",
+        units: [
+          "Unit 1: Fundamentals of Logic Programming — Declarative vs procedural paradigm, First-Order Predicate Logic basics, Prolog syntax, Facts, Rules, Queries, Unification, and Proof Search.",
+          "Unit 2: Recursion & Backtracking — Recursive rules, procedural vs declarative meaning, order of clauses and goals, backtracking mechanism, solving classic AI problems (Family Tree, Tower of Hanoi, Map Coloring).",
+          "Unit 3: Lists, Operators & Arithmetic — List representation [Head|Tail], list operations (membership, concatenation, reversal, length, sorting), arithmetic operators, relational operators, structured data & Eight Queens problem.",
+          "Unit 4: Cut, Negation & File Handling — Controlling backtracking with Cut (!), Green vs Red cuts, Negation as Failure (not / \\+), Input/Output predicates, reading & writing external files.",
+          "Unit 5: Advanced Built-in Predicates & Debugging — Term manipulation (functor, arg, =..), dynamic database modification (assert, retract), aggregation predicates (findall, bagof, setof), meta-programming, tracing & debugging techniques."
+        ],
+        lab: [
+          "Knowledge base facts & rules; Recursive mathematical & AI state-space problems",
+          "List manipulation & Eight Queens problem",
+          "Cut & Negation comparison; File I/O",
+          "Dynamic predicates & aggregation queries"
+        ],
+        textbooks: [
+          "Ivan Bratko — Prolog Programming for Artificial Intelligence",
+          "W.F. Clocksin & C.S. Mellish — Programming in Prolog"
+        ]
+      },
+      "AI FOR GAMES": {
+        code: "Course 10 (BCA AI)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Artificial Intelligence for Games",
+        units: [
+          "Unit 1: Introduction to Game AI — Role of AI in game design and development, Game AI model (Movement, Decision Making, Strategy), complexity management, artificial stupidity & intelligent mistakes, 2D/3D rigid body basics.",
+          "Unit 2: Movement & Steering Behaviors — Position Matching (Kinematic & Dynamic), Orientation Matching (Kinematic & Dynamic: Align, Wander), Advanced Movement: Delegation & Combination (Interfaces, Blending, Arbitration).",
+          "Unit 3: Advanced Movement & Group Behaviors — Advanced Position & Orientation Matching (Pursue, Evade, Face, Look Where You Are Going), Group Movement algorithms (Separation, Cohesion, Alignment, Flocking).",
+          "Unit 4: Pathfinding Algorithms — Structure of Pathfinding, Directed Weighted Graphs, Family of Search Algorithms (Dijkstra, A* Search, Heuristics), Abstraction Schemes: Lifting & Grounding (Tile Graph, NavMesh), Path Follow Movement.",
+          "Unit 5: Steering Pipeline & Decision Making — From Pathfinding to Movement: Steering Pipeline, Obstacle & Collision Avoidance; Structure of Decision Making Algorithms: Actions, Action Manager; Decision Trees (Decision & Action Nodes, Design, Performance)."
+        ],
+        lab: [
+          "2D Rigid Body Agent; Kinematic & Dynamic Position/Orientation Matching (Align, Wander)",
+          "Pursue & Evade; Flocking & Separation",
+          "A* Pathfinding on Tile Grid; Obstacle Avoidance via Steering Pipeline",
+          "Enemy AI Decision Tree (Attack/Defend/Patrol)"
+        ],
+        textbooks: [
+          "Ian Millington & John Funge — Artificial Intelligence for Games (CRC Press)",
+          "Mat Buckland — Programming Game AI by Example"
+        ]
+      },
+      "SE": {
+        code: "Course 10 (BCA)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Software Engineering",
+        units: [
+          "Unit 1: Introduction & SDLC Models — Software characteristics, Software Engineering layered technology, Process frameworks, SDLC Models (Waterfall, Incremental, Evolutionary, Spiral, Agile & Scrum) and their appropriate use cases.",
+          "Unit 2: Requirements Engineering — Feasibility studies, Requirements elicitation & analysis, Functional vs Non-Functional requirements, Software Requirements Specification (SRS) document structure, Validation & management.",
+          "Unit 3: System Modeling & Software Design — Data modeling (ER Diagrams), Functional modeling (DFDs), Behavioral modeling (State & Sequence diagrams), Design concepts: Modularity, Cohesion, Coupling, Architectural & User Interface design.",
+          "Unit 4: Software Testing & Quality Assurance — Verification vs Validation, Unit, Integration, System & Acceptance testing, Black-box & White-box testing techniques, Cyclomatic complexity, Software Quality Assurance (SQA) & ISO/CMM standards.",
+          "Unit 5: Project Management & Maintenance — Project planning, Effort estimation (COCOMO), Scheduling (Gantt charts, PERT/CPM), Risk management, Software Configuration Management (SCM), Software Maintenance & Re-engineering."
+        ],
+        lab: [
+          "Prepare SRS document & Gantt Chart",
+          "Draw ER Diagrams (with generalization/specialization) & Level-0/1/2 DFDs",
+          "UML Use Case, Class & Sequence Diagrams",
+          "Test case design (Black-box & White-box) for a mini-application"
+        ],
+        textbooks: [
+          "Roger S. Pressman — Software Engineering: A Practitioner's Approach",
+          "Ian Sommerville — Software Engineering"
+        ]
+      },
+      "ADV. ACC": {
+        code: "Course 8 (B.Com CA)",
+        credits: "4 Credits (5 hrs/week)",
+        fullName: "Advanced Accounting",
+        units: [
+          "Unit 1: Accounting for Incomplete Records — Incomplete Records features, Differences between Single Entry and Double Entry, Limitations, Ascertainment of Profit using Statement of Affairs Method (including problems).",
+          "Unit 2: Accounting for Non-Profit Organisations — Features, Provisions of Section 8 of Companies Act 2013, Receipts & Payments Account, Income & Expenditure Account, Balance Sheet, Special Items (Subscription, Donations, Legacies, Entrance Fees, Capital & Revenue items).",
+          "Unit 3: Branch Accounting — Types of Branches, Dependent Branches (Debtors System, Stock and Debtors System), Branch Accounts at Cost Price and Invoice Price, Independent Branches (including problems).",
+          "Unit 4: Accounting for Banking Companies — Legal Framework, Banking Regulation Act 1949, Final Accounts of Banking Companies, Profit & Loss Account and Balance Sheet with RBI-prescribed Schedules.",
+          "Unit 5: Insurance Company Accounts — Life and General Insurance, IRDA Guidelines, Preparation of Revenue Account, Profit & Loss Account and Balance Sheet of Life Insurance Companies."
+        ],
+        textbooks: [
+          "M.C. Shukla, T.S. Grewal & S.C. Gupta — Advanced Accounts",
+          "R.L. Gupta & M. Radhaswamy — Advanced Accountancy"
+        ]
+      },
+      "COST & MGMT": {
+        code: "Course 9/10 (B.Com CA)",
+        credits: "4 Credits",
+        fullName: "Cost & Management Accounting",
+        units: [
+          "Unit 1: Introduction to Cost & Management Accounting — Cost Accounting definition, features, objectives, scope, advantages & limitations; Management Accounting features & functions; Elements of Cost; Preparation of Cost Sheet (including problems).",
+          "Unit 2: Material and Labour Cost — Techniques of Inventory Control, Stock levels, Valuation of Material Issues (FIFO, LIFO, Simple & Weighted Average); Labour: Direct & Indirect Labour, Wage Payment & Incentive Schemes (Time Rate, Piece Rate, Halsey, Rowan, Taylor methods).",
+          "Unit 3: Job Costing and Batch Costing — Definition & features of Job Costing, Economic Batch Quantity (EBQ), Preparation of Job Cost Sheet, Problems on Job Costing and Batch Costing.",
+          "Unit 4: Financial Statement Analysis and Interpretation — Financial Statements features & limitations, Process of Financial Statement Analysis, Comparative Statement Analysis, Common Size Statement Analysis, and Trend Analysis.",
+          "Unit 5: Marginal Costing — Meaning & features of Marginal Costing, Contribution, Profit-Volume (P/V) Ratio, Break-Even Point (BEP), Margin of Safety, Estimation of Profit and Sales."
+        ],
+        textbooks: [
+          "T.S. Reddy & Y. Hari Prasad Reddy — Cost Accounting (Margam Publications)",
+          "S.P. Jain & K.L. Narang — Cost and Management Accounting"
+        ]
+      },
+      "DS PYTHON": {
+        code: "Course 10 (B.Com CA)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Data Science using Python",
+        units: [
+          "Unit 1: Introduction to Data Science — Need & Importance of Data Science, Components of Data Science, Relationship with AI & Machine Learning, Responsibilities & Skills of a Data Scientist, Programming & Analysis tools.",
+          "Unit 2: Basic Python: Part-I — Features of Python, writing & executing programs, indentation, constants, identifiers, variables, keywords, data types, I/O, operators, conditional & looping statements.",
+          "Unit 3: Basic Python: Part-II (Strings & Collections) — String operations (concatenation, repetition, membership, comparison) & methods (upper, lower, strip, replace, split, join, find); Lists (indexing, slicing, nested lists, methods & functions); Tuples, Sets & Dictionaries.",
+          "Unit 4: Data Analysis with NumPy & Pandas — NumPy arrays & statistical operations; Pandas Series & DataFrame; Reading data from Excel, CSV & Dictionaries; Data Cleaning (handling missing values, removing duplicates, correcting inconsistencies).",
+          "Unit 5: Exploratory Data Analysis & Visualization — Descriptive statistics, data aggregation, creating and customizing charts using Matplotlib and Seaborn (bar, line, scatter, histogram, heatmap) to communicate business insights."
+        ],
+        lab: [
+          "Python operators & loops; String & List methods (append, extend, insert, pop, remove, sorted)",
+          "NumPy array statistical operations",
+          "Reading Excel/CSV into Pandas DataFrames & cleaning",
+          "Matplotlib/Seaborn business charts"
+        ],
+        textbooks: [
+          "Wes McKinney — Python for Data Analysis",
+          "Jake VanderPlas — Python Data Science Handbook"
+        ]
+      },
+      "MKT. MGMT": {
+        code: "Course 3/8 (BBA)",
+        credits: "4 Credits",
+        fullName: "Marketing Management",
+        units: [
+          "Unit 1: Introduction to Marketing Management — Definition, Importance & Scope of Marketing, Core Concepts, Company Orientations towards Marketing, Marketing Process, Selling vs Marketing, Elements of Marketing Mix, Marketing Environment.",
+          "Unit 2: Segmentation, Targeting & Positioning (STP) — Basis for Segmentation, STP Process, Levels of Segmentation, Patterns of Targeting & Positioning Strategies, STP for Competitive Advantage.",
+          "Unit 3: Product Decisions — Product characteristics, benefits & classifications (Consumer vs Industrial goods), New Product Development (NPD) process, Product Life Cycle (PLC), Branding, Packaging, Labeling, Warranties & Guarantees.",
+          "Unit 4: Pricing and Distribution — Pricing factors, objectives, policies, procedures & Pricing Strategies; Physical Distribution: importance, types of marketing channels, criteria for channel selection.",
+          "Unit 5: Promotion & Digital Marketing — Promotional Mix (Advertising, Sales Promotion, Personal Selling, Public Relations, Direct Marketing), Integrated Marketing Communications (IMC), Digital & Social Media Marketing overview."
+        ],
+        textbooks: [
+          "Philip Kotler & Kevin Lane Keller — Marketing Management (Pearson)",
+          "William J. Stanton — Fundamentals of Marketing"
+        ]
+      },
+      "FIN. MGMT": {
+        code: "Course 3/9 (BBA)",
+        credits: "4 Credits",
+        fullName: "Financial Management",
+        units: [
+          "Unit 1: Introduction to Financial Management — Nature, Scope & Objectives of Financial Management (Profit vs Wealth Maximization), Functions of Finance, Role of Financial Manager in Modern Business Organizations.",
+          "Unit 2: Investment Decisions (Capital Budgeting) — Capital Budgeting Process, Cash Flow Estimation & Measurement, Appraisal Methods: Traditional Techniques (Payback Period, ARR) & Discounted Cash Flow Methods (NPV, IRR, PI), Risk Analysis in Capital Budgeting.",
+          "Unit 3: Financing Decisions — Concept & Types of Leverage (Operating, Financial, Combined), Capital Structure & Determinants, Capital Structure Theories (Net Income Approach, Net Operating Income Approach, MM Approach).",
+          "Unit 4: Dividend Decisions — Kinds of Dividends, Types of Dividend Policy, Dividend Theories (Walter's Model, Gordon's Model, Modigliani-Miller Hypothesis), Retained Earnings Policies.",
+          "Unit 5: Working Capital Management — Concept & Determinants of Working Capital, Optimum level of Current Assets (Liquidity vs Profitability), Estimating Working Capital needs, Financing strategies of Working Capital."
+        ],
+        textbooks: [
+          "I.M. Pandey — Financial Management",
+          "M.Y. Khan & P.K. Jain — Financial Management"
+        ]
+      },
+      "HRM": {
+        code: "Course 4/10 (BBA)",
+        credits: "4 Credits",
+        fullName: "Human Resource Management",
+        units: [
+          "Unit 1: Introduction to HRM — Nature, Significance & Scope of HRM, Functions of HRM (Managerial & Operative), Role of HR Manager, Advisory and Service Functions to other departments.",
+          "Unit 2: Procurement & Development Functions — Human Resource Planning (HRP), Job Analysis, Job Description, Job Specification; Recruitment (sources & process); Selection (stages & techniques).",
+          "Unit 3: Training and Development — Significance & Scope of Training, Designing a Training Program, Steps in Training, Methods of Training (On-the-Job & Off-the-Job techniques), Executive Development, Training vs Development.",
+          "Unit 4: Performance Appraisal — Importance & Process of Performance Appraisal, Traditional & Modern Methods of Performance Appraisal (360-degree, MBO, BARS), Appraisal Errors.",
+          "Unit 5: Industrial Relations — Definition, Significance & Objectives of Industrial Relations, Types of Industrial Disputes, Grievance Redressal Procedure, Collective Bargaining (objectives, process, types)."
+        ],
+        textbooks: [
+          "K. Aswathappa — Human Resource Management",
+          "Gary Dessler — Human Resource Management"
+        ]
+      },
+      "MINOR1 - DE": {
+        code: "Minor Course",
+        credits: "4 Credits",
+        fullName: "MINOR1 — Digital Electronics (DE)",
+        units: [
+          "Unit 1: Number Systems & Boolean Algebra — Binary, Octal, Hexadecimal conversions, Complements, BCD & Gray codes, Logic Gates, Boolean Laws, De Morgan's Theorems, SOP & POS forms, Karnaugh Maps (K-Map) simplification.",
+          "Unit 2: Combinational Logic Circuits — Half & Full Adders, Subtractors, Multiplexers, Demultiplexers, Encoders, Decoders, Comparators.",
+          "Unit 3: Sequential Logic Circuits — Latches & Flip-Flops (SR, JK, D, T, Master-Slave JK), Edge triggering, Shift Registers (SISO, SIPO, PISO, PIPO).",
+          "Unit 4: Counters & Timers — Asynchronous (Ripple) Counters, Synchronous Counters, Up/Down Counters, Mod-N Counters, Ring & Johnson Counters.",
+          "Unit 5: Memories & Converters — Semiconductor Memories (ROM, PROM, EPROM, RAM, PLA/PAL), Digital-to-Analog (DAC) and Analog-to-Digital (ADC) Converters."
+        ],
+        textbooks: [
+          "M. Morris Mano — Digital Logic and Computer Design",
+          "R.P. Jain — Modern Digital Electronics"
+        ]
+      },
+      "MINOR1 - OB": {
+        code: "Minor Course",
+        credits: "4 Credits",
+        fullName: "MINOR1 — Organizational Behaviour (OB)",
+        units: [
+          "Unit 1: Introduction to Organizational Behaviour — Concept, Nature, Scope & Challenges of OB, Contributing Disciplines, Models of OB.",
+          "Unit 2: Individual Behaviour — Foundations of Individual Behaviour, Perception & Attribution, Attitudes, Job Satisfaction, Personality Traits (Big Five), Learning Theories.",
+          "Unit 3: Motivation & Leadership — Motivation Theories (Maslow, Herzberg, McGregor, Vroom's Expectancy); Leadership Styles & Theories (Trait, Behavioral, Contingency, Transformational).",
+          "Unit 4: Group Dynamics & Communication — Types of Groups, Stages of Group Development, Teams vs Groups, Interpersonal Communication, Conflict Management & Negotiation.",
+          "Unit 5: Organizational Culture & Change — Organizational Culture, Work Stress & Management, Organizational Change (Lewin's Model), Resistance to Change, Organizational Development (OD)."
+        ],
+        textbooks: [
+          "Stephen P. Robbins — Organizational Behavior",
+          "Fred Luthans — Organizational Behavior"
+        ]
+      },
+      "MINOR1 - DE/OB": {
+        code: "Minor Elective",
+        credits: "4 Credits",
+        fullName: "MINOR1 — Digital Electronics (DE) / Organizational Behaviour (OB)",
+        units: [
+          "Unit 1: DE: Number Systems, Logic Gates & K-Maps | OB: Concept, Nature, Scope & Models of Organizational Behaviour.",
+          "Unit 2: DE: Combinational Circuits (Adders, Mux, Decoders) | OB: Individual Behaviour, Perception, Attitudes & Personality.",
+          "Unit 3: DE: Sequential Circuits (Flip-Flops & Shift Registers) | OB: Motivation Theories & Leadership Styles.",
+          "Unit 4: DE: Asynchronous, Synchronous & Mod-N Counters | OB: Group Dynamics, Teams, Communication & Conflict.",
+          "Unit 5: DE: Semiconductor Memories & DAC/ADC | OB: Organizational Culture, Stress & Change Management."
+        ],
+        textbooks: [
+          "M. Morris Mano — Digital Logic and Computer Design (for DE)",
+          "Stephen P. Robbins — Organizational Behavior (for OB)"
+        ]
+      },
+      "MINOR1 - DBMS": {
+        code: "Minor Course (BBA)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "MINOR1 — Database Management Systems (DBMS)",
+        units: [
+          "Unit 1: Fundamentals of DBMS — Data vs Information, File-based vs DBMS approach, Advantages of DBMS, Three-Schema Architecture, Data Independence, Database Models (Hierarchical, Network, Relational).",
+          "Unit 2: Entity-Relationship Modeling — Entities, Attributes, Relationships, Cardinality, E-R Diagrams, Extended E-R (Specialization, Generalization, Aggregation), Converting ER to Relational Tables.",
+          "Unit 3: Relational Model & Normalization — Codd's Rules, Keys & Integrity Constraints, Relational Algebra & Calculus, Functional Dependencies, Normalization (1NF, 2NF, 3NF, BCNF).",
+          "Unit 4: SQL Queries — DDL, DML, DCL, TCL commands, Operators, Numeric/String/Date/Aggregate Functions, GROUP BY, HAVING, ORDER BY, Joins, Nested Subqueries, Views.",
+          "Unit 5: Advanced SQL & Transaction Management — PL/SQL Block Structure, Control Structures, Procedures, Functions, Cursors, Triggers, Exception Handling; Transaction Management & ACID Properties."
+        ],
+        lab: [
+          "ER Modeling & Normalization up to 3NF",
+          "SQL DDL/DML queries, Joins, Aggregates & Views",
+          "PL/SQL Procedures, Functions & Triggers (Payroll / Student Grading)"
+        ],
+        textbooks: [
+          "Ramez Elmasri & Shamkant B. Navathe — Fundamentals of Database Systems",
+          "Abraham Silberschatz, Henry F. Korth & S. Sudarshan — Database System Concepts"
+        ]
+      },
+      "SKILL - ICT": {
+        code: "Skill Enhancement Course",
+        credits: "2 Credits (2 hrs/week)",
+        fullName: "SKILL — Information & Communication Technology (ICT)",
+        units: [
+          "Unit 1: Fundamentals of Internet & Social Networks — Introduction to ICT, Internet, WWW, Web Browsers, Search Engines, Social Networks & their properties, Online Collaboration, Cyber Safety & Netiquette.",
+          "Unit 2: E-mail & G-Suite Productivity Tools — Definition, advantages & disadvantages of E-mail, User IDs, Passwords, Domain Names, Message Components & Mail Management; G-Suite: Google Drive, Google Docs, Google Sheets, Google Slides, and Google Forms.",
+          "Unit 3: Digital Initiatives & E-Learning Platforms — Massive Open Online Courses (MOOCs), SWAYAM, NPTEL, National Digital Library of India (NDLI), Virtual Labs, Digital Security & Cloud Storage best practices."
+        ],
+        textbooks: [
+          "SVU Skill Enhancement Course Manual — Information & Communication Technology (w.e.f. AY 2026-27)"
+        ]
+      },
+      "SKILL - PROJ. MGMT": {
+        code: "Skill Enhancement Course",
+        credits: "2 Credits (2 hrs/week)",
+        fullName: "SKILL — Project Management",
+        units: [
+          "Unit 1: Introduction to Project Management — Concept, Characteristics & Classification of Projects, Role & Responsibilities of a Project Manager, Project Management Process Groups.",
+          "Unit 2: Project Identification & Selection — Generation & Sources of New Project Ideas, Preliminary Screening, Sources of Financial Resources, Pre-Feasibility & Feasibility Studies (Market, Financial, Technical), Project Break-Even Point.",
+          "Unit 3: Project Planning & Evaluation — Need for Project Planning, Project Life Cycle, Roles & Teamwork, Network Analysis Basics (PERT/CPM), Project Initiation & Evaluation, Impact of Delays in Project Completion, MSME/Startup Schemes."
+        ],
+        textbooks: [
+          "Prasanna Chandra — Projects: Planning, Analysis, Selection, Financing, Implementation and Review",
+          "SVU Skill Enhancement Course (SEC) Manual"
+        ]
+      },
+      "MDC - IND. PHIL": {
+        code: "Multidisciplinary Course",
+        credits: "2 Credits (2 hrs/week)",
+        fullName: "MDC — Indian Philosophy",
+        units: [
+          "Unit 1: Introduction to Indian Philosophical Tradition — Introduction to Philosophy (Metaphysics, Epistemology, Ethics), Vedas, Philosophical Speculations of Upanishads, Darsanas — Orthodox (Astika) and Unorthodox (Nastika) Systems of Philosophy, Metaphysical Diversity Overview.",
+          "Unit 2: Indian Epistemology (Pramanas) — Nature of Knowledge, Sources of Knowledge (Pramanas): Perception (Pratyaksha), Inference (Anumana), Testimony (Sabda), Other Pramanas, Theories of Error, Nyaya Philosophy.",
+          "Unit 3: Indian Ethics & Values — Morality and Ethics, Rita, Hedonism of Materialists (Charvaka), Dharma, Karma, Moksha, Ethics of Renunciation, Nirvana, Pancha Vratas, Purusharthas, Varna & Asrama, Ethics of Bhagavad-Gita (Nishkama Karma, Sthithaprajna)."
+        ],
+        textbooks: [
+          "Satishchandra Chatterjee & D.M. Datta — An Introduction to Indian Philosophy",
+          "M. Hiriyanna — The Essentials of Indian Philosophy",
+          "Dr. S. Radhakrishnan — A Source Book in Indian Philosophy"
+        ]
+      },
+      "CRT - APT": {
+        code: "Placement & Career Training",
+        credits: "CRT Module",
+        fullName: "CRT — Quantitative Aptitude",
+        units: [
+          "Module 1: Quantitative Aptitude (CRT-APT) — Number Systems, Percentages, Profit & Loss, Ratio & Proportion, Time & Work, Time/Speed/Distance, Permutations, Combinations & Probability."
+        ],
+        textbooks: ["R.S. Aggarwal — Quantitative Aptitude for Competitive Examinations"]
+      },
+      "CRT - REASON": {
+        code: "Placement & Career Training",
+        credits: "CRT Module",
+        fullName: "CRT — Logical Reasoning",
+        units: [
+          "Module 2: Logical Reasoning (CRT-REASON) — Coding-Decoding, Blood Relations, Syllogisms, Seating Arrangements, Puzzles, Data Interpretation & Analytical Reasoning."
+        ],
+        textbooks: ["R.S. Aggarwal — A Modern Approach to Verbal & Non-Verbal Reasoning"]
+      },
+      "CRT - COMM": {
+        code: "Placement & Career Training",
+        credits: "CRT Module",
+        fullName: "CRT — Communication & Soft Skills",
+        units: [
+          "Module 3: Communication & Soft Skills (CRT-COMM) — Grammar & Verbal Ability, Reading Comprehension, Resume Writing, Group Discussions (GD), Mock Personal & Technical Interviews."
+        ],
+        textbooks: ["Meenakshi Raman & Sangeeta Sharma — Technical Communication"]
+      }
+    };
+
+    function getSubjectType(key) {
+      if (key.startsWith("MINOR")) return "Minor";
+      if (key.startsWith("SKILL")) return "Skill";
+      if (key.startsWith("MDC")) return "MDC";
+      if (key.startsWith("CRT")) return "CRT";
+      return "Major";
+    }
+
+    /* ---------------------------------------------------------
+       2. EXACT COURSES, SUBJECTS & TIMETABLES (FROM PDF)
+       --------------------------------------------------------- */
+    const COURSES_DATA = [
+      {
+        id: "II BSC CS",
+        name: "II BSC CS",
+        subtitle: "B.Sc. Computer Science • IV Semester",
+        department: "Science",
+        subjects: [
+          { key: "CN", name: "Computer Networks (CN)", faculty: "S. Dhanakoti", lab: "CN LAB (LAB1)" },
+          { key: "PYTHON", name: "Python Programming", faculty: "D.V. Mohan Krishna", lab: "PYTHON LAB (LAB1)" },
+          { key: "OS", name: "Operating Systems (OS)", faculty: "D. Krishna Veni", lab: "OS LAB (LAB1)" },
+          { key: "MINOR1 - DE", name: "MINOR1 - Digital Electronics (DE)", faculty: "Balaraju" },
+          { key: "SKILL - ICT", name: "SKILL - ICT", faculty: "S. Prathyusha" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Shabeena Mam / Prashanth" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" }
+        ],
+        timetable: {
+          MON: ["CN (S. Dhanakoti)", "MINOR1 - DE (Balaraju)", "PYTHON (D.V. Mohan Krishna)", "SKILL - ICT (S. Prathyusha)", "CRT - COMM (Shabeena Mam)", "MDC - IND. PHIL (B. Nagamani)"],
+          TUE: ["OS LAB (D. Krishna Veni) LAB1", "OS LAB (D. Krishna Veni) LAB1", "PYTHON (D.V. Mohan Krishna)", "CRT - APT (N. Rekha)", "MINOR1 - DE (Balaraju)", "CN (S. Dhanakoti)"],
+          WED: ["PYTHON (D.V. Mohan Krishna)", "MDC - IND. PHIL (B. Nagamani)", "CRT - COMM (Shabeena Mam)", "CN (S. Dhanakoti)", "MINOR1 - DE (Balaraju)", "OS (D. Krishna Veni)"],
+          THU: ["CRT - REASON (Mrunal)", "MINOR1 - DE (Balaraju)", "PYTHON (D.V. Mohan Krishna)", "OS (D. Krishna Veni)", "CN LAB (S. Dhanakoti) LAB1", "CN LAB (S. Dhanakoti) LAB1"],
+          FRI: ["OS (D. Krishna Veni)", "SKILL - ICT (S. Prathyusha)", "PYTHON LAB (D.V. Mohan Krishna) LAB1", "PYTHON LAB (D.V. Mohan Krishna) LAB1", "CN (S. Dhanakoti)", "MINOR1 - DE (Balaraju)"],
+          SAT: ["CN (S. Dhanakoti)", "MINOR1 - DE (Balaraju)", "OS (D. Krishna Veni)", "CRT - APT (N. Rekha)", "PYTHON (D.V. Mohan Krishna)", "CRT - REASON (Mrunal)"]
+        }
+      },
+      {
+        id: "II BSC DS",
+        name: "II BSC DS",
+        subtitle: "B.Sc. Data Science • IV Semester",
+        department: "Science",
+        subjects: [
+          { key: "DOC. DB", name: "Document Oriented Database (DOC. DB)", faculty: "K. Jhansi Rani", lab: "DOC. DB LAB (LAB1)" },
+          { key: "PYTHON DAV", name: "Python for Data Analysis & Visualization", faculty: "K. Harinath", lab: "PYTHON DAV LAB (LAB1)" },
+          { key: "DATA MINING", name: "Data Mining", faculty: "D. Krishna Veni", lab: "DATA MINING LAB (LAB1)" },
+          { key: "MINOR1 - DE", name: "MINOR1 - Digital Electronics (DE)", faculty: "Balaraju" },
+          { key: "SKILL - ICT", name: "SKILL - ICT", faculty: "S. Prathyusha / F. Zuhanaz" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Shabeena Mam / Prashanth" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" }
+        ],
+        timetable: {
+          MON: ["DOC. DB (K. Jhansi Rani)", "MDC - IND. PHIL (B. Nagamani)", "PYTHON DAV (K. Harinath)", "MINOR1 - DE (Balaraju)", "CRT - REASON (Mrunal)", "DATA MINING (D. Krishna Veni)"],
+          TUE: ["PYTHON DAV LAB (K. Harinath) LAB1", "PYTHON DAV LAB (K. Harinath) LAB1", "DOC. DB (K. Jhansi Rani)", "CRT - APT (N. Rekha)", "MINOR1 - DE (Balaraju)", "DATA MINING (D. Krishna Veni)"],
+          WED: ["DATA MINING (D. Krishna Veni)", "MINOR1 - DE (Balaraju)", "CRT - COMM (Shabeena Mam)", "DOC. DB (K. Jhansi Rani)", "SKILL - ICT (S. Prathyusha)", "PYTHON DAV (K. Harinath)"],
+          THU: ["CRT - APT (N. Rekha)", "CRT - COMM (Prashanth)", "PYTHON DAV (K. Harinath)", "DATA MINING (D. Krishna Veni)", "DOC. DB LAB (K. Jhansi Rani) LAB1", "DOC. DB LAB (K. Jhansi Rani) LAB1"],
+          FRI: ["PYTHON DAV (K. Harinath)", "SKILL - ICT (S. Prathyusha)", "DATA MINING LAB (D. Krishna Veni) LAB1", "DATA MINING LAB (D. Krishna Veni) LAB1", "DOC. DB (K. Jhansi Rani)", "SKILL - ICT (F. Zuhanaz)"],
+          SAT: ["DOC. DB (K. Jhansi Rani)", "MINOR1 - DE (Balaraju)", "PYTHON DAV (K. Harinath)", "MINOR1 - DE (Balaraju)", "DATA MINING (D. Krishna Veni)", "CRT - REASON (Mrunal)"]
+        }
+      },
+      {
+        id: "II BCA AI A1",
+        name: "II BCA AI A1",
+        subtitle: "BCA Artificial Intelligence (Section A1) • IV Semester",
+        department: "Computer Applications",
+        subjects: [
+          { key: "PYTHON", name: "Python Programming", faculty: "C. Rajeswari", lab: "PYTHON LAB (LAB2)" },
+          { key: "PROLOG", name: "Prolog Programming", faculty: "G. Umamahesh", lab: "PROLOG LAB (LAB2)" },
+          { key: "AI FOR GAMES", name: "AI for Games", faculty: "B. Srinivasulu", lab: "AI FOR GAMES LAB (LAB2)" },
+          { key: "MINOR1 - DE/OB", name: "MINOR1 - DE / OB", faculty: "Balaraju / T. Sivakumar / A. Gopinath" },
+          { key: "SKILL - ICT", name: "SKILL - ICT", faculty: "F. Zuhanaz" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Prashanth" }
+        ],
+        timetable: {
+          MON: ["CRT - APT (N. Rekha)", "MDC - IND. PHIL (B. Nagamani)", "PYTHON (C. Rajeswari)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "PROLOG (G. Umamahesh)", "AI FOR GAMES (B. Srinivasulu)"],
+          TUE: ["PYTHON (C. Rajeswari)", "CRT - REASON (Mrunal)", "AI FOR GAMES LAB (B. Srinivasulu) LAB2", "AI FOR GAMES LAB (B. Srinivasulu) LAB2", "PROLOG (G. Umamahesh)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)"],
+          WED: ["MDC - IND. PHIL (B. Nagamani)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "PROLOG LAB (G. Umamahesh) LAB2", "PROLOG LAB (G. Umamahesh) LAB2", "AI FOR GAMES (B. Srinivasulu)", "PYTHON (C. Rajeswari)"],
+          THU: ["PROLOG (G. Umamahesh)", "SKILL - ICT (F. Zuhanaz)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "AI FOR GAMES (B. Srinivasulu)", "CRT - COMM (Prashanth)", "PYTHON (C. Rajeswari)"],
+          FRI: ["PROLOG (G. Umamahesh)", "CRT - COMM (Prashanth)", "PYTHON LAB (C. Rajeswari) LAB2", "PYTHON LAB (C. Rajeswari) LAB2", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "SKILL - ICT (F. Zuhanaz)"],
+          SAT: ["PYTHON (C. Rajeswari)", "PROLOG (G. Umamahesh)", "SKILL - ICT (F. Zuhanaz)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "CRT - REASON (Mrunal)", "AI FOR GAMES (B. Srinivasulu)"]
+        }
+      },
+      {
+        id: "II BCA AI A2",
+        name: "II BCA AI A2",
+        subtitle: "BCA Artificial Intelligence (Section A2) • IV Semester",
+        department: "Computer Applications",
+        subjects: [
+          { key: "PYTHON", name: "Python Programming", faculty: "U. Ananda", lab: "PYTHON LAB (LAB2)" },
+          { key: "PROLOG", name: "Prolog Programming", faculty: "G. Umamahesh", lab: "PROLOG LAB (LAB2)" },
+          { key: "AI FOR GAMES", name: "AI for Games", faculty: "B. Srinivasulu", lab: "AI FOR GAMES LAB (LAB2)" },
+          { key: "MINOR1 - DE/OB", name: "MINOR1 - DE / OB", faculty: "Balaraju / T. Sivakumar / A. Gopinath" },
+          { key: "SKILL - ICT", name: "SKILL - ICT", faculty: "F. Zuhanaz" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Prashanth" }
+        ],
+        timetable: {
+          MON: ["AI FOR GAMES LAB (B. Srinivasulu) LAB2", "AI FOR GAMES LAB (B. Srinivasulu) LAB2", "PYTHON (U. Ananda)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "CRT - REASON (Mrunal)", "PROLOG (G. Umamahesh)"],
+          TUE: ["PROLOG LAB (G. Umamahesh) LAB2", "PROLOG LAB (G. Umamahesh) LAB2", "SKILL - ICT (F. Zuhanaz)", "PYTHON (U. Ananda)", "CRT - REASON (Mrunal)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)"],
+          WED: ["AI FOR GAMES (B. Srinivasulu)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "PYTHON (U. Ananda)", "CRT - APT (N. Rekha)", "MDC - IND. PHIL (B. Nagamani)", "PROLOG (G. Umamahesh)"],
+          THU: ["PROLOG (G. Umamahesh)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "PYTHON (U. Ananda)", "MDC - IND. PHIL (B. Nagamani)", "CRT - COMM (Prashanth)", "AI FOR GAMES (B. Srinivasulu)"],
+          FRI: ["PYTHON LAB (U. Ananda) LAB2", "PYTHON LAB (U. Ananda) LAB2", "AI FOR GAMES (B. Srinivasulu)", "CRT - APT (N. Rekha)", "MINOR1 - DE/OB (Balaraju / T. Sivakumar / A. Gopinath)", "PROLOG (G. Umamahesh)"],
+          SAT: ["MDC - IND. PHIL (B. Nagamani)", "CRT - COMM (Prashanth)", "PROLOG (G. Umamahesh)", "CRT - REASON (Mrunal)", "AI FOR GAMES (B. Srinivasulu)", "PYTHON (U. Ananda)"]
+        }
+      },
+      {
+        id: "II BCA A1",
+        name: "II BCA A1",
+        subtitle: "BCA General (Section A1) • IV Semester",
+        department: "Computer Applications",
+        subjects: [
+          { key: "PYTHON", name: "Python Programming", faculty: "K. Harinath", lab: "PYTHON LAB (LAB1)" },
+          { key: "SE", name: "Software Engineering (SE)", faculty: "S. Dhanakoti", lab: "SE LAB (LAB1)" },
+          { key: "OS", name: "Operating Systems (OS)", faculty: "B. Varalakshmi", lab: "OS LAB (LAB1)" },
+          { key: "MINOR1 - DE/OB", name: "MINOR1 - DE / OB", faculty: "Balaraju / D. Velugan" },
+          { key: "SKILL - ICT", name: "SKILL - ICT", faculty: "S. Prathyusha" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Prashanth" }
+        ],
+        timetable: {
+          MON: ["PYTHON (K. Harinath)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "SE LAB (S. Dhanakoti) LAB1", "SE LAB (S. Dhanakoti) LAB1", "SKILL - ICT (S. Prathyusha)", "CRT - APT (N. Rekha)"],
+          TUE: ["MDC - IND. PHIL (B. Nagamani)", "SE (S. Dhanakoti)", "OS (B. Varalakshmi)", "SKILL - ICT (S. Prathyusha)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "PYTHON (K. Harinath)"],
+          WED: ["PYTHON LAB (K. Harinath) LAB1", "PYTHON LAB (K. Harinath) LAB1", "OS LAB (B. Varalakshmi) LAB1", "OS LAB (B. Varalakshmi) LAB1", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "SE (S. Dhanakoti)"],
+          THU: ["OS (B. Varalakshmi)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "SE (S. Dhanakoti)", "MDC - IND. PHIL (B. Nagamani)", "CRT - REASON (Mrunal)", "PYTHON (K. Harinath)"],
+          FRI: ["CRT - COMM (Prashanth)", "CRT - APT (N. Rekha)", "OS (B. Varalakshmi)", "SE (S. Dhanakoti)", "PYTHON (K. Harinath)", "MINOR1 - DE/OB (Balaraju / D. Velugan)"],
+          SAT: ["PYTHON (K. Harinath)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "CRT - COMM (Prashanth)", "CRT - REASON (Mrunal)", "OS (B. Varalakshmi)", "SE (S. Dhanakoti)"]
+        }
+      },
+      {
+        id: "II BCA A2",
+        name: "II BCA A2",
+        subtitle: "BCA General (Section A2) • IV Semester",
+        department: "Computer Applications",
+        subjects: [
+          { key: "PYTHON", name: "Python Programming", faculty: "F. Zuhanaz", lab: "PYTHON LAB (LAB1)" },
+          { key: "SE", name: "Software Engineering (SE)", faculty: "S. Dhanakoti", lab: "SE LAB (LAB1)" },
+          { key: "OS", name: "Operating Systems (OS)", faculty: "B. Varalakshmi", lab: "OS LAB (LAB1)" },
+          { key: "MINOR1 - DE/OB", name: "MINOR1 - DE / OB", faculty: "Balaraju / D. Velugan" },
+          { key: "SKILL - ICT", name: "SKILL - ICT", faculty: "S. Prathyusha" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Prashanth" }
+        ],
+        timetable: {
+          MON: ["PYTHON (F. Zuhanaz)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "CRT - REASON (Mrunal)", "OS (B. Varalakshmi)", "SE (S. Dhanakoti)", "MDC - IND. PHIL (B. Nagamani)"],
+          TUE: ["SKILL - ICT (S. Prathyusha)", "SE (S. Dhanakoti)", "CRT - APT (N. Rekha)", "PYTHON (F. Zuhanaz)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "OS (B. Varalakshmi)"],
+          WED: ["CRT - APT (N. Rekha)", "SE (S. Dhanakoti)", "PYTHON LAB (F. Zuhanaz) LAB1", "PYTHON LAB (F. Zuhanaz) LAB1", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "MDC - IND. PHIL (B. Nagamani)"],
+          THU: ["SE (S. Dhanakoti)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "OS LAB (B. Varalakshmi) LAB1", "OS LAB (B. Varalakshmi) LAB1", "PYTHON (F. Zuhanaz)", "CRT - COMM (Prashanth)"],
+          FRI: ["SE LAB (S. Dhanakoti) LAB1", "SE LAB (S. Dhanakoti) LAB1", "PYTHON (F. Zuhanaz)", "CRT - REASON (Mrunal)", "OS (B. Varalakshmi)", "CRT - REASON (Mrunal)"],
+          SAT: ["OS (B. Varalakshmi)", "MINOR1 - DE/OB (Balaraju / D. Velugan)", "SKILL - ICT (S. Prathyusha)", "PYTHON (F. Zuhanaz)", "SE (S. Dhanakoti)", "CRT - COMM (Prashanth)"]
+        }
+      },
+      {
+        id: "II BCOM A1",
+        name: "II BCOM A1",
+        subtitle: "B.Com Computer Applications (Section A1) • IV Semester",
+        department: "Commerce",
+        subjects: [
+          { key: "ADV. ACC", name: "Advanced Accounting", faculty: "G. Devendra Reddy" },
+          { key: "COST & MGMT", name: "Cost & Management Accounting", faculty: "D. Velugan" },
+          { key: "DS PYTHON", name: "Data Science using Python", faculty: "K. Jhansi Rani", lab: "DS PYTHON LAB (LAB5)" },
+          { key: "MINOR1 - OB", name: "MINOR1 - Organizational Behaviour (OB)", faculty: "C. Mahesh" },
+          { key: "SKILL - PROJ. MGMT", name: "SKILL - Project Management", faculty: "K. Gangadhar" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Prashanth" }
+        ],
+        timetable: {
+          MON: ["MINOR1 - OB (C. Mahesh)", "ADV. ACC (G. Devendra Reddy)", "DS PYTHON (K. Jhansi Rani)", "SKILL - PROJ. MGMT (K. Gangadhar)", "CRT - APT (N. Rekha)", "COST & MGMT (D. Velugan)"],
+          TUE: ["SKILL - PROJ. MGMT (K. Gangadhar)", "COST & MGMT (D. Velugan)", "MINOR1 - OB (C. Mahesh)", "ADV. ACC (G. Devendra Reddy)", "MDC - IND. PHIL (B. Nagamani)", "DS PYTHON (K. Jhansi Rani)"],
+          WED: ["ADV. ACC (G. Devendra Reddy)", "MINOR1 - OB (C. Mahesh)", "ADV. ACC (G. Devendra Reddy)", "COST & MGMT (D. Velugan)", "DS PYTHON LAB (K. Jhansi Rani) LAB5", "DS PYTHON LAB (K. Jhansi Rani) LAB5"],
+          THU: ["DS PYTHON (K. Jhansi Rani)", "CRT - REASON (Mrunal)", "MDC - IND. PHIL (B. Nagamani)", "COST & MGMT (D. Velugan)", "ADV. ACC (G. Devendra Reddy)", "MINOR1 - OB (C. Mahesh)"],
+          FRI: ["DS PYTHON (K. Jhansi Rani)", "MINOR1 - OB (C. Mahesh)", "ADV. ACC (G. Devendra Reddy)", "CRT - APT (N. Rekha)", "COST & MGMT (D. Velugan)", "CRT - REASON (Mrunal)"],
+          SAT: ["COST & MGMT (D. Velugan)", "DS PYTHON (K. Jhansi Rani)", "COST & MGMT (D. Velugan)", "CRT - COMM (Prashanth)", "ADV. ACC (G. Devendra Reddy)", "MINOR1 - OB (C. Mahesh)"]
+        }
+      },
+      {
+        id: "II BCOM A2",
+        name: "II BCOM A2",
+        subtitle: "B.Com Computer Applications (Section A2) • IV Semester",
+        department: "Commerce",
+        subjects: [
+          { key: "ADV. ACC", name: "Advanced Accounting", faculty: "G. Devendra Reddy" },
+          { key: "COST & MGMT", name: "Cost & Management Accounting", faculty: "K. Gangadhar" },
+          { key: "DS PYTHON", name: "Data Science using Python", faculty: "D. Krishna Veni", lab: "DS PYTHON LAB (LAB5)" },
+          { key: "MINOR1 - OB", name: "MINOR1 - Organizational Behaviour (OB)", faculty: "C. Mahesh" },
+          { key: "SKILL - PROJ. MGMT", name: "SKILL - Project Management", faculty: "A. Gopinath" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Shabeena Mam / Prashanth" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" }
+        ],
+        timetable: {
+          MON: ["COST & MGMT (K. Gangadhar)", "CRT - COMM (Shabeena Mam)", "ADV. ACC (G. Devendra Reddy)", "MINOR1 - OB (C. Mahesh)", "DS PYTHON LAB (D. Krishna Veni) LAB5", "DS PYTHON LAB (D. Krishna Veni) LAB5"],
+          TUE: ["CRT - COMM (Shabeena Mam)", "MINOR1 - OB (C. Mahesh)", "COST & MGMT (K. Gangadhar)", "DS PYTHON (D. Krishna Veni)", "ADV. ACC (G. Devendra Reddy)", "MDC - IND. PHIL (B. Nagamani)"],
+          WED: ["COST & MGMT (K. Gangadhar)", "CRT - APT (N. Rekha)", "DS PYTHON (D. Krishna Veni)", "CRT - REASON (Mrunal)", "MINOR1 - OB (C. Mahesh)", "ADV. ACC (G. Devendra Reddy)"],
+          THU: ["COST & MGMT (K. Gangadhar)", "ADV. ACC (G. Devendra Reddy)", "MINOR1 - OB (C. Mahesh)", "COST & MGMT (K. Gangadhar)", "DS PYTHON (D. Krishna Veni)", "SKILL - PROJ. MGMT (A. Gopinath)"],
+          FRI: ["DS PYTHON (D. Krishna Veni)", "ADV. ACC (G. Devendra Reddy)", "SKILL - PROJ. MGMT (A. Gopinath)", "CRT - COMM (Prashanth)", "COST & MGMT (K. Gangadhar)", "MINOR1 - OB (C. Mahesh)"],
+          SAT: ["DS PYTHON (D. Krishna Veni)", "MINOR1 - OB (C. Mahesh)", "ADV. ACC (G. Devendra Reddy)", "COST & MGMT (K. Gangadhar)", "MDC - IND. PHIL (B. Nagamani)", "ADV. ACC (G. Devendra Reddy)"]
+        }
+      },
+      {
+        id: "II BBA",
+        name: "II BBA",
+        subtitle: "Bachelor of Business Administration • IV Semester",
+        department: "Management",
+        subjects: [
+          { key: "MKT. MGMT", name: "Marketing Management", faculty: "D. Velugan" },
+          { key: "FIN. MGMT", name: "Financial Management", faculty: "K. Gangadhar" },
+          { key: "HRM", name: "Human Resource Management (HRM)", faculty: "T. Sivakumar" },
+          { key: "MINOR1 - DBMS", name: "MINOR1 - DBMS", faculty: "D.V. Mohan Krishna", lab: "MINOR1 - DBMS LAB (LAB1)" },
+          { key: "SKILL - PROJ. MGMT", name: "SKILL - Project Management", faculty: "N. Jayanthi" },
+          { key: "MDC - IND. PHIL", name: "MDC - Indian Philosophy", faculty: "B. Nagamani" },
+          { key: "CRT - COMM", name: "CRT - Communication", faculty: "Prashanth" },
+          { key: "CRT - APT", name: "CRT - Aptitude", faculty: "N. Rekha" },
+          { key: "CRT - REASON", name: "CRT - Reasoning", faculty: "Mrunal" }
+        ],
+        timetable: {
+          MON: ["MINOR1 - DBMS LAB (D.V. Mohan Krishna) LAB1", "MINOR1 - DBMS LAB (D.V. Mohan Krishna) LAB1", "MKT. MGMT (D. Velugan)", "SKILL - PROJ. MGMT (N. Jayanthi)", "FIN. MGMT (K. Gangadhar)", "HRM (T. Sivakumar)"],
+          TUE: ["FIN. MGMT (K. Gangadhar)", "HRM (T. Sivakumar)", "MKT. MGMT (D. Velugan)", "MINOR1 - DBMS (D.V. Mohan Krishna)", "FIN. MGMT (K. Gangadhar)", "CRT - APT (N. Rekha)"],
+          WED: ["MKT. MGMT (D. Velugan)", "SKILL - PROJ. MGMT (N. Jayanthi)", "HRM (T. Sivakumar)", "FIN. MGMT (K. Gangadhar)", "CRT - REASON (Mrunal)", "MINOR1 - DBMS (D.V. Mohan Krishna)"],
+          THU: ["CRT - COMM (Prashanth)", "MDC - IND. PHIL (B. Nagamani)", "FIN. MGMT (K. Gangadhar)", "MKT. MGMT (D. Velugan)", "MINOR1 - DBMS (D.V. Mohan Krishna)", "HRM (T. Sivakumar)"],
+          FRI: ["MINOR1 - DBMS (D.V. Mohan Krishna)", "MKT. MGMT (D. Velugan)", "CRT - REASON (Mrunal)", "HRM (T. Sivakumar)", "CRT - REASON (Mrunal)", "FIN. MGMT (K. Gangadhar)"],
+          SAT: ["CRT - COMM (Prashanth)", "FIN. MGMT (K. Gangadhar)", "MDC - IND. PHIL (B. Nagamani)", "MINOR1 - DBMS (D.V. Mohan Krishna)", "HRM (T. Sivakumar)", "MKT. MGMT (D. Velugan)"]
+        }
+      }
+    ];
+
+    /* ---------------------------------------------------------
+       3. ONLINE DATABASE (GOOGLE SHEETS) & STATE HELPERS
+       --------------------------------------------------------- */
+    const API_URL = "https://script.google.com/macros/s/AKfycbxb-PfH9yiOC569snu3RGe4j3t8PQkroDmXEbUnl5eDgaW82rcNko5n0sxT5W2fFtFjPA/exec";
+
+    const STORAGE_KEYS = {
+      CURRENT_STUDENT: "mtdc_current_student_obj_v2",
+      ADMIN_AUTH: "mtdc_admin_auth_v1",
+      FACULTY_PHOTOS: "mtdc_faculty_photos_v1"
+    };
+
+    let selectedCourseId = null;
+    let cachedStudents = [];
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function fetchAllStudentsFromServer() {
+      try {
+        const res = await fetch(`${API_URL}?action=list`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.students)) {
+          cachedStudents = data.students;
+          return cachedStudents;
+        }
+      } catch (err) {
+        console.error("Failed to fetch students:", err);
+        showToast("Could not load student data from server.", "error");
+      }
+      return cachedStudents;
+    }
+
+    function getSavedFacultyPhotos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.FACULTY_PHOTOS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveFacultyPhotos(photoMap) {
+      localStorage.setItem(STORAGE_KEYS.FACULTY_PHOTOS, JSON.stringify(photoMap));
+    }
+
+    function getFacultyPhotoUrl(facultyObj) {
+      if (!facultyObj) return "";
+      const saved = getSavedFacultyPhotos();
+      return saved[facultyObj.id] || facultyObj.photo || "";
+    }
+
+    function getInitials(name) {
+      const cleaned = String(name || "")
+        .replace(/^Dr\.?\s+/i, "")
+        .replace(/[^a-zA-Z\s]/g, " ")
+        .trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (!parts.length) return "MT";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function resolveFacultyList(facultyString) {
+      if (!facultyString) return [];
+      const parts = String(facultyString).split("/").map(p => p.trim()).filter(Boolean);
+      const found = [];
+      const seenIds = new Set();
+
+      parts.forEach(part => {
+        const lower = part.toLowerCase();
+        const match = FACULTY_DIRECTORY.find(f =>
+          f.name.toLowerCase() === lower ||
+          f.aliases.some(a => a.toLowerCase() === lower)
+        );
+        if (match) {
+          if (!seenIds.has(match.id)) {
+            seenIds.add(match.id);
+            found.push(match);
+          }
+        } else {
+          found.push({
+            id: "custom_" + lower.replace(/\W+/g, "_"),
+            name: part,
+            qualification: "Faculty",
+            designation: "Lecturer",
+            department: "MTDC",
+            aliases: [part],
+            photo: ""
+          });
+        }
+      });
+
+      return found;
+    }
+
+    function renderAvatarHtml(facultyObj, sizeClass = "") {
+      const initials = escapeHtml(getInitials(facultyObj.name));
+      const photoUrl = getFacultyPhotoUrl(facultyObj);
+      const tooltip = escapeHtml(`${facultyObj.name} • ${facultyObj.qualification} • ${facultyObj.designation}`);
+      if (photoUrl) {
+        return `
+          <span class="faculty-avatar ${sizeClass}" title="${tooltip}">
+            <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(facultyObj.name)}" onerror="this.remove();" />
+            <span>${initials}</span>
+          </span>
+        `;
+      }
+      return `<span class="faculty-avatar ${sizeClass}" title="${tooltip}">${initials}</span>`;
+    }
+
+    function renderAvatarStackHtml(facultyList, sizeClass = "") {
+      if (!facultyList.length) return "";
+      return `<span class="avatar-stack">${facultyList.map(f => renderAvatarHtml(f, sizeClass)).join("")}</span>`;
+    }
+
+    function parseTimetableSlot(cellText) {
+      if (!cellText) return { subject: "—", facultyText: "", labText: "" };
+      const match = cellText.match(/^(.+?)\s*\(([^)]+)\)\s*(.*)$/);
+      if (!match) return { subject: cellText, facultyText: "", labText: "" };
+      return {
+        subject: match[1].trim(),
+        facultyText: match[2].trim(),
+        labText: match[3].trim()
+      };
+    }
+
+    function getCurrentStudent() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CURRENT_STUDENT);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function isAdminAuthenticated() {
+      return localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === "true";
+    }
+
+    /* ---------------------------------------------------------
+       4. TOAST NOTIFICATIONS
+       --------------------------------------------------------- */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    /* ---------------------------------------------------------
+       5. NAVIGATION & HEADER UI
+       --------------------------------------------------------- */
+    function navigateTo(view) {
+      if ((view === "courses" || view === "course-detail") && !getCurrentStudent()) {
+        showToast("Please login as a student to access courses.", "error");
+        view = "login";
+      }
+
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const btnView = btn.getAttribute("data-view");
+        btn.classList.toggle("active", btnView === view || (view === "course-detail" && btnView === "courses"));
+      });
+
+      if (view === "courses") {
+        renderCoursesGrid();
+      } else if (view === "admin") {
+        renderAdminView();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeaderUI() {
+      const student = getCurrentStudent();
+      const statusArea = document.getElementById("authStatusArea");
+      const navCoursesBtn = document.getElementById("navCoursesBtn");
+
+      if (student) {
+        navCoursesBtn.classList.remove("hidden");
+        statusArea.innerHTML = `
+          <div class="user-pill">
+            <span class="user-dot"></span>
+            <span>${escapeHtml(student.name)} (${escapeHtml(student.course)})</span>
+          </div>
+          <button class="nav-btn logout-btn" onclick="studentLogout()">Logout</button>
+        `;
+      } else {
+        navCoursesBtn.classList.add("hidden");
+        statusArea.innerHTML = `
+          <span style="font-size: 0.82rem; color: #cbd5e1;">Not Logged In</span>
+        `;
+      }
+    }
+
+    /* ---------------------------------------------------------
+       6. STUDENT REGISTRATION & LOGIN (SYNCED TO GOOGLE SHEETS)
+       --------------------------------------------------------- */
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const name = document.getElementById("regName").value.trim();
+      const roll = document.getElementById("regRoll").value.trim().toUpperCase();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const course = document.getElementById("regCourse").value;
+      const password = document.getElementById("regPassword").value;
+
+      if (!name || !roll || !email || !course || password.length < 4) {
+        showToast("Please fill all fields properly (password min 4 chars).", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Registering...";
+
+      try {
+        const result = await apiPost({
+          action: "register",
+          student: {
+            name,
+            roll,
+            email,
+            course,
+            password,
+            registeredAt: new Date().toLocaleString()
+          }
+        });
+
+        if (!result.ok) {
+          showToast(result.error || "Registration failed.", "error");
+          return;
+        }
+
+        this.reset();
+        showToast("Registration successful! Please login with your credentials.", "success");
+        navigateTo("login");
+      } catch (err) {
+        showToast("Network error. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Complete Registration";
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      try {
+        const result = await apiPost({
+          action: "login",
+          identifier,
+          password,
+          timestamp: new Date().toLocaleString()
+        });
+
+        if (!result.ok) {
+          showToast(result.error || "Invalid Roll Number/Email or Password.", "error");
+          return;
+        }
+
+        localStorage.setItem(STORAGE_KEYS.CURRENT_STUDENT, JSON.stringify(result.student));
+        this.reset();
+        updateHeaderUI();
+        showToast(`Welcome, ${result.student.name}!`, "success");
+        navigateTo("courses");
+      } catch (err) {
+        showToast("Network error. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login to Portal";
+      }
+    });
+
+    async function studentLogout() {
+      const current = getCurrentStudent();
+      if (current) {
+        try {
+          await apiPost({ action: "logout", roll: current.roll });
+        } catch (err) {
+          console.error("Logout sync error:", err);
+        }
+      }
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT);
+      updateHeaderUI();
+      showToast("You have been logged out.", "info");
+      navigateTo("home");
+    }
+
+    /* ---------------------------------------------------------
+       7. COURSES DASHBOARD, FACULTY STRIP, SUBJECTS & TIMETABLE
+       --------------------------------------------------------- */
+    function renderCoursesGrid() {
+      const student = getCurrentStudent();
+      const grid = document.getElementById("coursesGrid");
+
+      grid.innerHTML = COURSES_DATA.map(course => {
+        const isEnrolled = student && student.course === course.id;
+        return `
+          <div class="course-card ${isEnrolled ? "enrolled" : ""}" onclick="openCourseDetail('${escapeAttr(course.id)}')">
+            <div>
+              <div class="course-top">
+                <span class="dept-badge">${escapeHtml(course.department)}</span>
+                ${isEnrolled ? `<span class="enrolled-badge">Your Course</span>` : ""}
+              </div>
+              <h3>${escapeHtml(course.name)}</h3>
+              <p class="course-subtitle">${escapeHtml(course.subtitle)}</p>
+            </div>
+            <div class="course-meta">
+              <span>${course.subjects.length} Subjects • Mon–Sat</span>
+              <span class="action-link">Explore →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCourseFacultyStrip(course) {
+      const uniqueMap = new Map();
+      course.subjects.forEach(sub => {
+        resolveFacultyList(sub.faculty).forEach(fac => {
+          if (!uniqueMap.has(fac.id)) {
+            uniqueMap.set(fac.id, fac);
+          }
+        });
+      });
+
+      const strip = document.getElementById("courseFacultyStrip");
+      strip.innerHTML = Array.from(uniqueMap.values()).map(fac => `
+        <div class="faculty-chip">
+          ${renderAvatarHtml(fac)}
+          <div class="faculty-chip-info">
+            <div class="faculty-chip-name">${escapeHtml(fac.name)}</div>
+            <div class="faculty-chip-meta">${escapeHtml(fac.qualification)} • ${escapeHtml(fac.designation)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCourseDetail(courseId) {
+      const course = COURSES_DATA.find(c => c.id === courseId);
+      if (!course) return;
+      selectedCourseId = courseId;
+
+      document.getElementById("detailDeptBadge").textContent = course.department;
+      document.getElementById("detailCourseTitle").textContent = course.name;
+      document.getElementById("detailCourseSub").textContent = `${course.subtitle} • Mother Theresa Degree College, Palamaner`;
+
+      renderCourseFacultyStrip(course);
+
+      const subjectsGrid = document.getElementById("subjectsGrid");
+      subjectsGrid.innerHTML = course.subjects.map(sub => {
+        const syl = SYLLABUS_DB[sub.key] || {};
+        const typeLabel = getSubjectType(sub.key);
+        const creditsLabel = syl.credits || "SVU IV Sem";
+        const facultyList = resolveFacultyList(sub.faculty);
+        const displayNames = facultyList.map(f => f.name).join(" / ");
+        const displayQual = facultyList.length === 1
+          ? `${facultyList[0].qualification} • ${facultyList[0].designation}`
+          : facultyList.map(f => f.qualification).join(" / ");
+
+        return `
+          <div class="subject-card" onclick="openSyllabusModal('${escapeAttr(sub.key)}', '${escapeAttr(sub.name)}', '${escapeAttr(sub.faculty)}', '${escapeAttr(course.name)}')">
+            <div class="meta-badges">
+              <span class="type-badge">${escapeHtml(typeLabel)}</span>
+              <span class="credit-badge">${escapeHtml(creditsLabel)}</span>
+            </div>
+            <h4>${escapeHtml(sub.name)}</h4>
+            <div class="subject-faculty-row">
+              ${renderAvatarStackHtml(facultyList)}
+              <div class="subject-faculty-text">
+                <strong>${escapeHtml(displayNames)}</strong>
+                <span>${escapeHtml(displayQual)}</span>
+              </div>
+            </div>
+            <div class="subject-tags">
+              ${sub.lab ? `<span class="lab-tag">${escapeHtml(sub.lab)}</span>` : "<span></span>"}
+              <span class="syllabus-cta">View SVU Syllabus →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderTimetable(course);
+      switchCourseTab("subjects");
+      navigateTo("course-detail");
+    }
+
+    function switchCourseTab(tab) {
+      const subjectsTab = document.getElementById("courseTabSubjects");
+      const timetableTab = document.getElementById("courseTabTimetable");
+      const btnSubjects = document.getElementById("tabSubjectsBtn");
+      const btnTimetable = document.getElementById("tabTimetableBtn");
+
+      if (tab === "subjects") {
+        subjectsTab.classList.remove("hidden");
+        timetableTab.classList.add("hidden");
+        btnSubjects.classList.add("active");
+        btnTimetable.classList.remove("active");
+      } else {
+        subjectsTab.classList.add("hidden");
+        timetableTab.classList.remove("hidden");
+        btnSubjects.classList.remove("active");
+        btnTimetable.classList.add("active");
+      }
+    }
+
+    function renderTimetable(course) {
+      const days = [
+        { key: "MON", label: "Monday" },
+        { key: "TUE", label: "Tuesday" },
+        { key: "WED", label: "Wednesday" },
+        { key: "THU", label: "Thursday" },
+        { key: "FRI", label: "Friday" },
+        { key: "SAT", label: "Saturday" }
+      ];
+
+      let html = `
+        <table class="timetable">
+          <thead>
+            <tr>
+              <th>DAY / HOUR</th>
+              <th>HOUR 1<small>9:30 – 10:30</small></th>
+              <th>HOUR 2<small>10:30 – 11:25</small></th>
+              <th>BREAK<small>11:25 – 11:35</small></th>
+              <th>HOUR 3<small>11:35 – 12:35</small></th>
+              <th>HOUR 4<small>12:35 – 1:30</small></th>
+              <th>LUNCH<small>1:30 – 2:20</small></th>
+              <th>HOUR 5<small>2:20 – 3:25</small></th>
+              <th>HOUR 6<small>3:25 – 4:30</small></th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      days.forEach((day, idx) => {
+        const slots = course.timetable[day.key] || [];
+        const renderCell = (text) => {
+          const isLab = /LAB/i.test(text);
+          const parsed = parseTimetableSlot(text);
+          const facultyList = resolveFacultyList(parsed.facultyText);
+          const officialNames = facultyList.length
+            ? facultyList.map(f => f.name).join(" / ")
+            : parsed.facultyText;
+
+          return `
+            <td class="subject-cell ${isLab ? "lab-cell" : ""}" onclick="openSubjectFromCell('${escapeAttr(course.id)}', '${escapeAttr(text)}')">
+              <div class="tt-cell-inner">
+                <div class="tt-subject-title">${escapeHtml(parsed.subject)}${parsed.labText ? ` <small>(${escapeHtml(parsed.labText)})</small>` : ""}</div>
+                ${facultyList.length ? `
+                  <div class="tt-lecturer-row">
+                    ${renderAvatarStackHtml(facultyList, "sm")}
+                    <span>${escapeHtml(officialNames)}</span>
+                  </div>
+                ` : ""}
+              </div>
+            </td>
+          `;
+        };
+
+        html += `<tr>`;
+        html += `<td class="day-col">${day.label}</td>`;
+        html += renderCell(slots[0]);
+        html += renderCell(slots[1]);
+        if (idx === 0) {
+          html += `<td class="break-col" rowspan="6">BREAK</td>`;
+        }
+        html += renderCell(slots[2]);
+        html += renderCell(slots[3]);
+        if (idx === 0) {
+          html += `<td class="lunch-col" rowspan="6">LUNCH BREAK</td>`;
+        }
+        html += renderCell(slots[4]);
+        html += renderCell(slots[5]);
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table>`;
+      document.getElementById("timetableContainer").innerHTML = html;
+    }
+
+    function openSubjectFromCell(courseId, cellText) {
+      const course = COURSES_DATA.find(c => c.id === courseId);
+      if (!course || !cellText) return;
+      const upper = cellText.toUpperCase();
+      const matched = course.subjects.find(sub => upper.includes(sub.key.toUpperCase()));
+      if (matched) {
+        openSyllabusModal(matched.key, matched.name, matched.faculty, course.name);
+      } else {
+        showToast(`Session: ${cellText}`, "info");
+      }
+    }
+
+    function closeSyllabusModal() {
+      document.getElementById("syllabusModal").classList.remove("open");
+    }
+
+    /* ---------------------------------------------------------
+       8. SYLLABUS MODAL (OFFICIAL SVU CURRICULUM + LECTURER AVATAR)
+       --------------------------------------------------------- */
+    function openSyllabusModal(key, displayName, faculty, courseName) {
+      const syl = SYLLABUS_DB[key];
+      const facultyList = resolveFacultyList(faculty);
+      const officialNames = facultyList.length ? facultyList.map(f => f.name).join(" / ") : faculty;
+
+      document.getElementById("modalSubjectTitle").textContent = syl ? syl.fullName : displayName;
+      document.getElementById("modalSubjectMeta").textContent = `Course: ${courseName} • Faculty: ${officialNames}${syl && syl.code ? " • " + syl.code : ""}`;
+
+      let bodyHtml = `
+        <div class="modal-faculty-bar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            ${renderAvatarStackHtml(facultyList)}
+            <div>
+              <div style="font-weight: 700; color: var(--navy); font-size: 0.92rem;">${escapeHtml(officialNames)}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">
+                ${escapeHtml(facultyList.map(f => `${f.qualification} (${f.designation})`).join(" • "))}
+              </div>
+            </div>
+          </div>
+          <a class="svu-link" href="${MTDC_FACULTY_URL}" target="_blank" rel="noopener noreferrer">MTDC Faculty ↗</a>
+        </div>
+
+        <div class="svu-banner">
+          <div>
+            <strong>Sri Venkateswara University (SVU), Tirupati</strong><br />
+            <span>Official IV Semester CBCS Syllabus (${escapeHtml(syl && syl.credits ? syl.credits : "2026–27")})</span>
+          </div>
+          <a class="svu-link" href="${SVU_REF_URL}" target="_blank" rel="noopener noreferrer">Official SVU Syllabus ↗</a>
+        </div>
+      `;
+
+      if (syl && syl.units && syl.units.length) {
+        bodyHtml += syl.units.map(unitText => {
+          const parts = unitText.split(" — ");
+          const heading = parts[0];
+          const details = parts.slice(1).join(" — ");
+          return `
+            <div class="unit-item">
+              <h4>${escapeHtml(heading)}</h4>
+              ${details ? `<p>${escapeHtml(details)}</p>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        if (syl.lab && syl.lab.length) {
+          bodyHtml += `
+            <div class="lab-box">
+              <h4>Practical / Lab Syllabus</h4>
+              <ul>
+                ${syl.lab.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }
+
+        if (syl.textbooks && syl.textbooks.length) {
+          bodyHtml += `
+            <div class="textbook-box">
+              <h4>Recommended Textbooks</h4>
+              <ul>
+                ${syl.textbooks.map(book => `<li>${escapeHtml(book)}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }
+      } else {
+        bodyHtml += `<p style="color: var(--text-muted);">Detailed syllabus will be updated soon.</p>`;
+      }
+
+      document.getElementById("modalSyllabusBody").innerHTML = bodyHtml;
+      document.getElementById("syllabusModal").classList.add("open");
+    }
+
+    /* ---------------------------------------------------------
+       9. ADMIN AUTH, LIVE ANALYTICS & LECTURER PHOTO MANAGER
+       --------------------------------------------------------- */
+    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value;
+
+      if (user === "admin" && pass === "admin123") {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true");
+        this.reset();
+        showToast("Admin login successful.", "success");
+        renderAdminView();
+      } else {
+        showToast("Invalid admin credentials. Try admin / admin123.", "error");
+      }
+    });
+
+    function adminLogout() {
+      localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      showToast("Admin logged out.", "info");
+      renderAdminView();
+    }
+
+    async function renderAdminView() {
+      const loginBox = document.getElementById("adminLoginBox");
+      const dashBox = document.getElementById("adminDashboardBox");
+
+      if (isAdminAuthenticated()) {
+        loginBox.classList.add("hidden");
+        dashBox.classList.remove("hidden");
+        document.getElementById("adminTableBody").innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+              Loading live student data from Google Sheets...
+            </td>
+          </tr>
+        `;
+        await fetchAllStudentsFromServer();
+        renderAdminKPIs();
+        renderAdminTable();
+        renderFacultyPhotoManager();
+      } else {
+        loginBox.classList.remove("hidden");
+        dashBox.classList.add("hidden");
+      }
+    }
+
+    function renderFacultyPhotoManager() {
+      const grid = document.getElementById("facultyPhotoManagerGrid");
+      grid.innerHTML = FACULTY_DIRECTORY.map(fac => {
+        const currentUrl = getFacultyPhotoUrl(fac);
+        const inputVal = currentUrl.startsWith("data:") ? "" : currentUrl;
+        return `
+          <div class="photo-manager-card">
+            <div class="photo-manager-head">
+              ${renderAvatarHtml(fac, "lg")}
+              <div style="min-width: 0;">
+                <div style="font-weight: 700; color: var(--navy); font-size: 0.92rem;">${escapeHtml(fac.name)}</div>
+                <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(fac.qualification)} • ${escapeHtml(fac.department)}</div>
+              </div>
+            </div>
+            <input
+              type="url"
+              id="photoUrl_${escapeAttr(fac.id)}"
+              class="form-control"
+              style="padding: 0.45rem 0.7rem; font-size: 0.82rem;"
+              placeholder="Paste image URL from mtideg.edu.in..."
+              value="${escapeHtml(inputVal)}"
+            />
+            <div class="photo-manager-actions">
+              <button class="btn btn-primary btn-sm" onclick="saveFacultyPhotoUrl('${escapeAttr(fac.id)}')">Save URL</button>
+              <label class="btn btn-outline btn-sm" style="margin: 0;">
+                Upload Photo
+                <input type="file" accept="image/*" style="display: none;" onchange="uploadFacultyPhotoFile('${escapeAttr(fac.id)}', this)" />
+              </label>
+              ${currentUrl ? `<button class="btn btn-outline btn-sm" onclick="clearFacultyPhoto('${escapeAttr(fac.id)}')">Remove</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function saveFacultyPhotoUrl(facultyId) {
+      const input = document.getElementById(`photoUrl_${facultyId}`);
+      const url = (input ? input.value : "").trim();
+      if (!url) {
+        showToast("Please paste a valid image URL first.", "error");
+        return;
+      }
+      const saved = getSavedFacultyPhotos();
+      saved[facultyId] = url;
+      saveFacultyPhotos(saved);
+      renderFacultyPhotoManager();
+      showToast("Lecturer photo updated!", "success");
+    }
+
+    function uploadFacultyPhotoFile(facultyId, fileInput) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024) {
+        showToast("Please choose an image smaller than 1 MB.", "error");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const saved = getSavedFacultyPhotos();
+        saved[facultyId] = e.target.result;
+        saveFacultyPhotos(saved);
+        renderFacultyPhotoManager();
+        showToast("Lecturer photo uploaded!", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFacultyPhoto(facultyId) {
+      const saved = getSavedFacultyPhotos();
+      delete saved[facultyId];
+      saveFacultyPhotos(saved);
+      renderFacultyPhotoManager();
+      showToast("Lecturer photo removed.", "info");
+    }
+
+    function resetAllFacultyPhotos() {
+      localStorage.removeItem(STORAGE_KEYS.FACULTY_PHOTOS);
+      renderFacultyPhotoManager();
+      showToast("All saved lecturer photos reset.", "info");
+    }
+
+    function renderAdminKPIs() {
+      const students = cachedStudents;
+      const activeCount = students.filter(s => s.isActive).length;
+      const loggedEver = students.filter(s => (s.loginCount || 0) > 0).length;
+      const totalSessions = students.reduce((sum, s) => sum + (s.loginCount || 0), 0);
+
+      document.getElementById("kpiRegistered").textContent = students.length;
+      document.getElementById("kpiLoggedIn").textContent = activeCount;
+      document.getElementById("kpiActiveNow").textContent = `${loggedEver} unique student(s) have logged in`;
+      document.getElementById("kpiTotalSessions").textContent = totalSessions;
+    }
+
+    function renderAdminTable() {
+      const students = cachedStudents;
+      const query = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
+      const courseFilter = document.getElementById("adminCourseFilter").value;
+      const statusFilter = document.getElementById("adminStatusFilter").value;
+      const tbody = document.getElementById("adminTableBody");
+
+      const filtered = students.filter(s => {
+        const matchesQuery =
+          !query ||
+          String(s.name || "").toLowerCase().includes(query) ||
+          String(s.roll || "").toLowerCase().includes(query) ||
+          String(s.email || "").toLowerCase().includes(query);
+        const matchesCourse = courseFilter === "ALL" || s.course === courseFilter;
+        const matchesStatus =
+          statusFilter === "ALL" ||
+          (statusFilter === "ACTIVE" && s.isActive) ||
+          (statusFilter === "OUT" && !s.isActive);
+        return matchesQuery && matchesCourse && matchesStatus;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+              No matching student records found.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        let statusHtml = `<span class="status-badge status-never">Never Logged In</span>`;
+        if (s.isActive) {
+          statusHtml = `<span class="status-badge status-active">Logged In</span>`;
+        } else if ((s.loginCount || 0) > 0) {
+          statusHtml = `<span class="status-badge status-logged">Logged Out</span>`;
+        }
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.roll)}</strong></td>
+            <td>${escapeHtml(s.name)}</td>
+            <td>${escapeHtml(s.email)}</td>
+            <td>${escapeHtml(s.course)}</td>
+            <td>${statusHtml}</td>
+            <td>${s.loginCount || 0}</td>
+            <td>${escapeHtml(s.registeredAt || "—")}</td>
+            <td>${escapeHtml(s.lastLogin || "—")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openConfirmClearModal() {
+      document.getElementById("confirmClearModal").classList.add("open");
+    }
+
+    function closeConfirmClearModal() {
+      document.getElementById("confirmClearModal").classList.remove("open");
+    }
+
+    async function confirmClearAllStudents() {
+      try {
+        await apiPost({ action: "clear" });
+        cachedStudents = [];
+        localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT);
+        closeConfirmClearModal();
+        updateHeaderUI();
+        renderAdminKPIs();
+        renderAdminTable();
+        showToast("All student records have been cleared from Google Sheets.", "info");
+      } catch (err) {
+        showToast("Failed to clear data. Please try again.", "error");
+      }
+    }
+
+    /* ---------------------------------------------------------
+       10. SECURITY HELPERS & INITIALIZATION
+       --------------------------------------------------------- */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      if (str === null || str === undefined) return "";
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function populateCourseDropdowns() {
+      const regSelect = document.getElementById("regCourse");
+      const adminFilter = document.getElementById("adminCourseFilter");
+
+      regSelect.innerHTML = `<option value="">-- Choose your IV Semester Course --</option>` +
+        COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)} — ${escapeHtml(c.subtitle)}</option>`).join("");
+
+      adminFilter.innerHTML = `<option value="ALL">All Courses</option>` +
+        COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+    }
+
+    function init() {
+      populateCourseDropdowns();
+      updateHeaderUI();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
