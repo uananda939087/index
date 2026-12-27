@@ -1808,14 +1808,19 @@
           </div>
         </div>
 
+        
         <!-- PAGE 1: MID-1 & MID-2 MARKS -->
         <div id="adminSheetMid" class="marks-sheet-section" style="margin-top: 0.75rem;">
           <div class="section-heading" style="margin-bottom: 0.4rem;">
             <div>
-              <h2 style="font-size: 1.3rem;">MID-1 &amp; MID-2 Marks Entry</h2>
-              <p>Select a student section first, then choose a lecturer &amp; subject to view students and enter MID-1 and MID-2 marks.</p>
+              <h2 style="font-size: 1.3rem;">MID-1 &amp; MID-2 Marks Entry (Each out of 50)</h2>
+              <p>Select a student section first, then choose a lecturer &amp; subject to enter MID-1 and MID-2 marks (max 50 each).</p>
             </div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+              <label style="display: inline-flex; align-items: center; gap: 0.4rem; background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;">
+                <input type="checkbox" id="toggleBestOf1" onchange="renderMidTable()" />
+                Show Best of 1 (out of 15)
+              </label>
               <button class="btn btn-primary btn-sm" onclick="saveMidMarks(true)">Save Marks</button>
               <button class="btn btn-success btn-sm" onclick="downloadMidCSV()">Download MID Sheet (CSV)</button>
               <button class="btn btn-outline btn-sm" onclick="clearMidMarks()">Clear Sheet</button>
@@ -1853,7 +1858,7 @@
             </div>
           </div>
         </div>
-
+        
         <!-- PAGE 2: ATTENDANCE (SEPARATE) -->
         <div id="adminSheetAttendance" class="marks-sheet-section attendance-theme hidden" style="margin-top: 0.75rem;">
           <div class="section-heading" style="margin-bottom: 0.4rem;">
@@ -3570,11 +3575,23 @@
       return `${sec}__${lec}__${sub}`;
     }
 
+    function calcBestOf1OutOf15(mid1, mid2) {
+      const has1 = mid1 !== "" && mid1 !== null && mid1 !== undefined;
+      const has2 = mid2 !== "" && mid2 !== null && mid2 !== undefined;
+      if (!has1 && !has2) return "";
+      const v1 = has1 ? Number(mid1) : -Infinity;
+      const v2 = has2 ? Number(mid2) : -Infinity;
+      const best = Math.max(v1, v2);
+      if (!Number.isFinite(best)) return "";
+      return ((best / 50) * 15).toFixed(2);
+    }
+
     function renderMidTable() {
       const section = document.getElementById("midSectionSelect").value;
       const area = document.getElementById("midContentArea");
       if (!section) return;
 
+      const showBest = Boolean(document.getElementById("toggleBestOf1")?.checked);
       const roster = SECTION_ROSTERS[section] || [];
       const lecId = document.getElementById("midLecturerSelect").value;
       const subKey = document.getElementById("midSubjectSelect").value;
@@ -3602,35 +3619,38 @@
         </div>
         <div class="table-card">
           <div class="table-responsive">
-            <table class="admin-table" style="min-width: 680px;">
+            <table class="admin-table" style="min-width: ${showBest ? "790px" : "680px"};">
               <thead>
                 <tr>
                   <th style="width: 65px;">S.No</th>
                   <th style="width: 150px;">HT NO</th>
                   <th>Name of the Student</th>
-                  <th style="width: 130px; text-align: center;">MID-1</th>
-                  <th style="width: 130px; text-align: center;">MID-2</th>
+                  <th style="width: 130px; text-align: center;">MID-1 (50)</th>
+                  <th style="width: 130px; text-align: center;">MID-2 (50)</th>
+                  ${showBest ? `<th style="width: 150px; text-align: center; background: #fef3c7; color: #92400e;">Best of 1 (15)</th>` : ""}
                 </tr>
               </thead>
               <tbody>
       `;
 
       if (!filtered.length) {
-        html += `<tr><td colspan="5" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No matching students found.</td></tr>`;
+        html += `<tr><td colspan="${showBest ? 6 : 5}" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No matching students found.</td></tr>`;
       } else {
         html += filtered.map(st => {
           const rec = sheetData[st.htno] || { mid1: "", mid2: "" };
+          const best15 = calcBestOf1OutOf15(rec.mid1, rec.mid2);
           return `
             <tr>
               <td><strong>${st.sno}</strong></td>
               <td><code>${escapeHtml(st.htno)}</code></td>
               <td>${escapeHtml(st.name)}</td>
               <td style="text-align: center;">
-                <input type="number" class="marks-input" placeholder="MID-1" value="${escapeAttr(rec.mid1)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid1', this.value)" />
+                <input type="number" class="marks-input" placeholder="/ 50" min="0" max="50" value="${escapeAttr(rec.mid1)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid1', this.value)" />
               </td>
               <td style="text-align: center;">
-                <input type="number" class="marks-input" placeholder="MID-2" value="${escapeAttr(rec.mid2)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid2', this.value)" />
+                <input type="number" class="marks-input" placeholder="/ 50" min="0" max="50" value="${escapeAttr(rec.mid2)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid2', this.value)" />
               </td>
+              ${showBest ? `<td style="text-align: center; font-weight: 800; color: #92400e; background: #fffbeb;" id="best15_${escapeAttr(st.htno)}">${best15 !== "" ? best15 : "—"}</td>` : ""}
             </tr>
           `;
         }).join("");
@@ -3647,6 +3667,13 @@
       if (!store[key][htno]) store[key][htno] = { mid1: "", mid2: "" };
       store[key][htno][field] = value;
       setStore(STORAGE_KEYS.MID_MARKS, store);
+
+      const bestCell = document.getElementById(`best15_${htno}`);
+      if (bestCell) {
+        const rec = store[key][htno];
+        const best15 = calcBestOf1OutOf15(rec.mid1, rec.mid2);
+        bestCell.textContent = best15 !== "" ? best15 : "—";
+      }
     }
 
     function saveMidMarks(showMsg) {
@@ -3676,6 +3703,7 @@
         showToast("Please select a section first.", "error");
         return;
       }
+      const showBest = Boolean(document.getElementById("toggleBestOf1")?.checked);
       const lecId = document.getElementById("midLecturerSelect").value;
       const subKey = document.getElementById("midSubjectSelect").value;
       const entry = getCourseLecturerMap(sec).get(lecId);
@@ -3684,15 +3712,20 @@
       const roster = SECTION_ROSTERS[sec] || [];
       const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
+      const headers = ["S.No", "HT NO", "Name of the Student", "MID-1 (50)", "MID-2 (50)"];
+      if (showBest) headers.push("Best of 1 (15)");
+
       const lines = [
         csvEsc("MOTHER THERESA DEGREE COLLEGE, PALAMANER"),
         [csvEsc(`Section: ${sec}`), csvEsc(`Subject: ${subObj ? subObj.name : subKey}`), csvEsc(`Lecturer: ${entry ? entry.faculty.name : ""}`)].join(","),
         "",
-        ["S.No", "HT NO", "Name of the Student", "MID-1", "MID-2"].map(csvEsc).join(",")
+        headers.map(csvEsc).join(",")
       ];
       roster.forEach(st => {
         const rec = sheetData[st.htno] || { mid1: "", mid2: "" };
-        lines.push([st.sno, st.htno, st.name, rec.mid1, rec.mid2].map(csvEsc).join(","));
+        const row = [st.sno, st.htno, st.name, rec.mid1, rec.mid2];
+        if (showBest) row.push(calcBestOf1OutOf15(rec.mid1, rec.mid2));
+        lines.push(row.map(csvEsc).join(","));
       });
 
       triggerCsvDownload(lines.join("\n"), `${sec.replace(/\s+/g, "_")}_MID1_MID2_${subKey.replace(/[^a-zA-Z0-9]+/g, "_")}.csv`);
