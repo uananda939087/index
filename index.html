@@ -3284,13 +3284,47 @@
           `;
         }).join("");
 
-        if (syl.lab && syl.lab.length) {
+        const normalizedCourse = String(courseName || "").trim().toUpperCase();
+        const isBcaAiPython =
+          key === "PYTHON" &&
+          (normalizedCourse === "II BCA AI A1" || normalizedCourse === "II BCA AI A2");
+
+        const bcaAiPythonLab = [
+          "Display a welcome message using print().",
+          "Declare and use identifiers belonging to strings, integers, floats, and booleans.",
+          "Accept user input (name, age, height, student status) and display each value with its type using type().",
+          "Perform operations like .upper(), .find(), .replace() on strings.",
+          "Write a program to reverse the string, count vowels and words.",
+          "Write a program for slicing, sorting, and list comprehension.",
+          "Program to apply list methods: append(), extend(), insert(), remove(), pop(), sort().",
+          "Create tuples to store student (name, age, course) data and perform\n   a. Accessing elements using indexing and slicing.\n   b. Demonstrate immutability by attempting to modify a tuple.\n   c. Create and navigate nested tuples.",
+          "Create a dictionary with student roll number as keys and names/marks as values.\n   a. Accessing, adding, updating, and deleting key-value pairs.\n   b. Iterating through keys, values, and items.",
+          "Write a program to demonstrate variable length arguments.",
+          "Write a program to illustrate lambda and recursive functions.",
+          "Write a program to demonstrate globals(), locals(), and reload() functions.",
+          "Demonstrate exception handling and assertions in Python.",
+          "Write a Python program to copy the contents of one file into another in reverse order.",
+          "Working with Datasets using Numpy and Pandas",
+          "Write a program to connect to the database and retrieve the required information using SQL commands"
+        ];
+
+        const labItems = isBcaAiPython ? bcaAiPythonLab : (syl.lab || []);
+
+        if (labItems.length) {
+          const listTag = isBcaAiPython ? "ol" : "ul";
+          const listStyle = isBcaAiPython
+            ? ' style="padding-left: 1.5rem; font-size: 0.86rem; color: #1e3a8a;"'
+            : "";
+          const labTitle = isBcaAiPython
+            ? `Practical / Lab Syllabus (${courseName} — 16 Experiments)`
+            : "Practical / Lab Syllabus";
+
           bodyHtml += `
             <div class="lab-box">
-              <h4>Practical / Lab Syllabus</h4>
-              <ul>
-                ${syl.lab.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
-              </ul>
+              <h4>${escapeHtml(labTitle)}</h4>
+              <${listTag}${listStyle}>
+                ${labItems.map(item => `<li style="margin-bottom: 0.35rem; white-space: pre-wrap;">${escapeHtml(item)}</li>`).join("")}
+              </${listTag}>
             </div>
           `;
         }
