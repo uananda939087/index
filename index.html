@@ -4207,9 +4207,13 @@
 
     function renderAdminKPIs() {
       const students = cachedStudents;
+      const safeCount = (val) => {
+        const n = Number(val);
+        return (Number.isFinite(n) && n >= 0 && n < 100000) ? n : 0;
+      };
       const activeCount = students.filter(s => s.isActive).length;
-      const loggedEver = students.filter(s => (s.loginCount || 0) > 0).length;
-      const totalSessions = students.reduce((sum, s) => sum + (s.loginCount || 0), 0);
+      const loggedEver = students.filter(s => safeCount(s.loginCount) > 0).length;
+      const totalSessions = students.reduce((sum, s) => sum + safeCount(s.loginCount), 0);
 
       document.getElementById("kpiRegistered").textContent = students.length;
       document.getElementById("kpiLoggedIn").textContent = activeCount;
@@ -4282,7 +4286,7 @@
             <td>${escapeHtml(s.email)}</td>
             <td>${escapeHtml(s.course)}</td>
             <td>${statusHtml}</td>
-            <td>${s.loginCount || 0}</td>
+            <td>${(Number(s.loginCount) >= 0 && Number(s.loginCount) < 100000) ? Number(s.loginCount) : 0}</td>
             <td>${escapeHtml(s.registeredAt || "—")}</td>
             <td>${escapeHtml(s.lastLogin || "—")}</td>
             <td>
