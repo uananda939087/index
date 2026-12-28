@@ -1904,7 +1904,64 @@
             </div>
           </div>
         </div>
+        <!-- =========================================================
+             LECTURER SUBJECT MATERIAL (PDF) UPLOADER
+             ========================================================= -->
+        <div class="marks-sheet-section" style="border-top-color: #15803d;">
+          <div class="section-heading" style="margin-bottom: 0.4rem;">
+            <div>
+              <h2 style="font-size: 1.3rem;">Subject Study Material (PDF Upload)</h2>
+              <p>Upload PDF notes/materials for any Course &amp; Subject. Students will see them at the bottom of the syllabus with a Download button.</p>
+            </div>
+          </div>
 
+          <div class="marks-controls">
+            <div class="marks-control-group">
+              <label for="matCourseSelect">Select Course / Section</label>
+              <select id="matCourseSelect" class="form-control" onchange="onMatCourseChange()"></select>
+            </div>
+            <div class="marks-control-group">
+              <label for="matSubjectSelect">Select Subject</label>
+              <select id="matSubjectSelect" class="form-control"></select>
+            </div>
+            <div class="marks-control-group">
+              <label for="matTitleInput">Material Title</label>
+              <input type="text" id="matTitleInput" class="form-control" placeholder="e.g., Unit 1 Notes PDF" />
+            </div>
+            <div class="marks-control-group">
+              <label for="matFileInput">Choose PDF File (or paste URL below)</label>
+              <input type="file" id="matFileInput" class="form-control" accept="application/pdf" />
+            </div>
+          </div>
+
+          <div class="marks-controls" style="margin-top: 0;">
+            <div class="marks-control-group" style="flex: 2;">
+              <label for="matUrlInput">OR Paste PDF Link (Google Drive / GitHub PDF URL)</label>
+              <input type="url" id="matUrlInput" class="form-control" placeholder="https://..." />
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button class="btn btn-success" onclick="uploadSubjectMaterial()">Upload Material</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="admin-table" style="min-width: 680px;">
+                <thead>
+                  <tr>
+                    <th>Course</th>
+                    <th>Subject</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="materialsListBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
         <!-- Lecturer Photo Manager -->
         <div class="photo-manager-section">
           <div class="section-heading" style="margin-bottom: 0.5rem;">
@@ -2790,7 +2847,8 @@
       ADMIN_AUTH: "mtdc_admin_auth_v1",
       FACULTY_PHOTOS: "mtdc_faculty_photos_v1",
       MID_MARKS: "mtdc_mid_marks_v2",
-      ATTENDANCE: "mtdc_attendance_v2"
+      ATTENDANCE: "mtdc_attendance_v2",
+      SUBJECT_MATERIALS: "mtdc_subject_materials_v1"
     };
 
     let selectedCourseId = null;
@@ -3404,7 +3462,30 @@
       } else {
         bodyHtml += `<p style="color: var(--text-muted);">Detailed syllabus will be updated soon.</p>`;
       }
-
+      // Append uploaded Subject PDF Materials for Students
+      const allMaterials = getMaterialsStore();
+      const matchedMaterials = allMaterials.filter(m =>
+        m.subjectKey === key && String(m.courseId).toUpperCase() === String(courseName).toUpperCase()
+      );
+      if (matchedMaterials.length) {
+        bodyHtml += `
+          <div class="textbook-box" style="background: #f0fdf4; border-color: #86efac;">
+            <h4 style="color: #15803d;">Subject Study Materials (PDF)</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.5rem;">
+              ${matchedMaterials.map(m => `
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: #ffffff; border: 1px solid #bbf7d0; padding: 0.6rem 0.85rem; border-radius: 8px; flex-wrap: wrap;">
+                  <div>
+                    <strong style="color: var(--navy); font-size: 0.9rem;">${escapeHtml(m.title)}</strong>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Uploaded: ${escapeHtml(m.uploadedAt || "")}</div>
+                  </div>
+                  <a class="btn btn-success btn-sm" href="${escapeAttr(m.dataUrl)}" download="${escapeAttr(m.fileName)}" target="_blank" rel="noopener noreferrer">Download PDF</a>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      
       document.getElementById("modalSyllabusBody").innerHTML = bodyHtml;
       document.getElementById("syllabusModal").classList.add("open");
     }
@@ -3470,6 +3551,7 @@
         renderAdminKPIs();
         renderAdminTable();
         populateSectionSelectors();
+        initMaterialUploader();
         renderFacultyPhotoManager();
       } else {
         loginBox.classList.remove("hidden");
@@ -3920,6 +4002,133 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    }
+
+    /* ---------------- SUBJECT MATERIAL (PDF) UPLOADER ---------------- */
+    function getMaterialsStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SUBJECT_MATERIALS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveMaterialsStore(list) {
+      localStorage.setItem(STORAGE_KEYS.SUBJECT_MATERIALS, JSON.stringify(list));
+    }
+
+    function initMaterialUploader() {
+      const courseSel = document.getElementById("matCourseSelect");
+      if (!courseSel) return;
+      courseSel.innerHTML = COURSES_DATA.map(c =>
+        `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`
+      ).join("");
+      onMatCourseChange();
+      renderMaterialsAdminTable();
+    }
+
+    function onMatCourseChange() {
+      const courseId = document.getElementById("matCourseSelect").value;
+      const subSel = document.getElementById("matSubjectSelect");
+      const course = COURSES_DATA.find(c => c.id === courseId);
+      if (!course) {
+        subSel.innerHTML = "";
+        return;
+      }
+      subSel.innerHTML = course.subjects.map(s =>
+        `<option value="${escapeAttr(s.key)}">${escapeHtml(s.name)}</option>`
+      ).join("");
+    }
+
+    function uploadSubjectMaterial() {
+      const courseId = document.getElementById("matCourseSelect").value;
+      const subjectKey = document.getElementById("matSubjectSelect").value;
+      const title = (document.getElementById("matTitleInput").value || "").trim();
+      const urlInput = (document.getElementById("matUrlInput").value || "").trim();
+      const fileInput = document.getElementById("matFileInput");
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!title) {
+        showToast("Please enter a material title.", "error");
+        return;
+      }
+
+      if (file) {
+        if (file.size > 3.5 * 1024 * 1024) {
+          showToast("PDF too large for browser storage (max ~3.5 MB). Use the PDF URL box instead.", "error");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const list = getMaterialsStore();
+          list.unshift({
+            id: "mat_" + Date.now(),
+            courseId,
+            subjectKey,
+            title,
+            fileName: file.name,
+            type: "PDF Upload",
+            dataUrl: e.target.result,
+            uploadedAt: new Date().toLocaleDateString()
+          });
+          saveMaterialsStore(list);
+          document.getElementById("matTitleInput").value = "";
+          document.getElementById("matUrlInput").value = "";
+          fileInput.value = "";
+          renderMaterialsAdminTable();
+          showToast("PDF material uploaded successfully!", "success");
+        };
+        reader.readAsDataURL(file);
+      } else if (urlInput) {
+        const list = getMaterialsStore();
+        list.unshift({
+          id: "mat_" + Date.now(),
+          courseId,
+          subjectKey,
+          title,
+          fileName: title + ".pdf",
+          type: "PDF Link",
+          dataUrl: urlInput,
+          uploadedAt: new Date().toLocaleDateString()
+        });
+        saveMaterialsStore(list);
+        document.getElementById("matTitleInput").value = "";
+        document.getElementById("matUrlInput").value = "";
+        renderMaterialsAdminTable();
+        showToast("PDF link added successfully!", "success");
+      } else {
+        showToast("Please choose a PDF file or paste a PDF URL.", "error");
+      }
+    }
+
+    function deleteSubjectMaterial(matId) {
+      const list = getMaterialsStore().filter(m => m.id !== matId);
+      saveMaterialsStore(list);
+      renderMaterialsAdminTable();
+      showToast("Material deleted.", "info");
+    }
+
+    function renderMaterialsAdminTable() {
+      const tbody = document.getElementById("materialsListBody");
+      if (!tbody) return;
+      const list = getMaterialsStore();
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:1.25rem; color:var(--text-muted);">No materials uploaded yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(m => `
+        <tr>
+          <td><strong>${escapeHtml(m.courseId)}</strong></td>
+          <td>${escapeHtml(m.subjectKey)}</td>
+          <td>${escapeHtml(m.title)}</td>
+          <td><span class="status-badge status-active">${escapeHtml(m.type)}</span></td>
+          <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="${escapeAttr(m.dataUrl)}" download="${escapeAttr(m.fileName)}" target="_blank" rel="noopener noreferrer">Download</a>
+            <button class="btn btn-danger btn-sm" onclick="deleteSubjectMaterial('${escapeAttr(m.id)}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
     }
 
     /* ---------------- PHOTO MANAGER & ADMIN TABLE ---------------- */
