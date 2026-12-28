@@ -1791,6 +1791,7 @@
                   <th>Logins</th>
                   <th>Registered At</th>
                   <th>Last Login</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody id="adminTableBody"></tbody>
@@ -3542,7 +3543,7 @@
         dashBox.classList.remove("hidden");
         document.getElementById("adminTableBody").innerHTML = `
           <tr>
-            <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+            <td colspan="9" style="text-align: center; padding: 2rem; color: var(--text-muted);">
               Loading live student data from Google Sheets...
             </td>
           </tr>
@@ -4216,6 +4217,24 @@
       document.getElementById("kpiTotalSessions").textContent = totalSessions;
     }
 
+    async function deleteSingleStudent(roll, name) {
+  if (!confirm(`Are you sure you want to delete ${name} (${roll})?`)) return;
+  try {
+    showToast("Deleting student record...", "info");
+    const result = await apiPost({ action: "deleteStudent", roll });
+    if (!result.ok) {
+      showToast(result.error || "Failed to delete student.", "error");
+      return;
+    }
+    await fetchAllStudentsFromServer();
+    renderAdminKPIs();
+    renderAdminTable();
+    showToast(`${name} (${roll}) deleted successfully.`, "success");
+  } catch (err) {
+    showToast("Network error while deleting student.", "error");
+  }
+}
+    
     function renderAdminTable() {
       const students = cachedStudents;
       const query = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
@@ -4266,6 +4285,9 @@
             <td>${s.loginCount || 0}</td>
             <td>${escapeHtml(s.registeredAt || "—")}</td>
             <td>${escapeHtml(s.lastLogin || "—")}</td>
+            <td>
+                <button class="btn btn-danger btn-sm" onclick="deleteSingleStudent('${escapeAttr(s.roll)}', '${escapeAttr(s.name)}')">Delete</button>
+            </td>
           </tr>
         `;
       }).join("");
