@@ -4004,27 +4004,34 @@
       URL.revokeObjectURL(url);
     }
 
-    /* ---------------- SUBJECT MATERIAL (PDF) UPLOADER ---------------- */
+    /* ---------------- SUBJECT MATERIAL (PDF) UPLOADER — SYNCED TO GOOGLE SHEETS ---------------- */
+    let cachedMaterials = [];
+
     function getMaterialsStore() {
+      return cachedMaterials;
+    }
+
+    async function fetchMaterialsFromServer() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.SUBJECT_MATERIALS);
-        return raw ? JSON.parse(raw) : [];
+        const res = await fetch(`${API_URL}?action=listMaterials`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.materials)) {
+          cachedMaterials = data.materials;
+        }
       } catch (err) {
-        return [];
+        console.error("Failed to fetch materials:", err);
       }
+      return cachedMaterials;
     }
 
-    function saveMaterialsStore(list) {
-      localStorage.setItem(STORAGE_KEYS.SUBJECT_MATERIALS, JSON.stringify(list));
-    }
-
-    function initMaterialUploader() {
+    async function initMaterialUploader() {
       const courseSel = document.getElementById("matCourseSelect");
       if (!courseSel) return;
       courseSel.innerHTML = COURSES_DATA.map(c =>
         `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`
       ).join("");
       onMatCourseChange();
+      await fetchMaterialsFromServer();
       renderMaterialsAdminTable();
     }
 
@@ -4041,78 +4048,62 @@
       ).join("");
     }
 
-    function uploadSubjectMaterial() {
+    async function uploadSubjectMaterial() {
       const courseId = document.getElementById("matCourseSelect").value;
       const subjectKey = document.getElementById("matSubjectSelect").value;
       const title = (document.getElementById("matTitleInput").value || "").trim();
       const urlInput = (document.getElementById("matUrlInput").value || "").trim();
-      const fileInput = document.getElementById("matFileInput");
-      const file = fileInput.files && fileInput.files[0];
 
       if (!title) {
         showToast("Please enter a material title.", "error");
         return;
       }
+      if (!urlInput) {
+        showToast("Anni mobiles lo kanipinchalante PDF Google Drive link paste cheyandi.", "error");
+        return;
+      }
 
-      if (file) {
-        if (file.size > 3.5 * 1024 * 1024) {
-          showToast("PDF too large for browser storage (max ~3.5 MB). Use the PDF URL box instead.", "error");
+      const material = {
+        id: "mat_" + Date.now(),
+        courseId,
+        subjectKey,
+        title,
+        dataUrl: urlInput,
+        uploadedAt: new Date().toLocaleDateString()
+      };
+
+      try {
+        showToast("Saving to Google Sheets...", "info");
+        const result = await apiPost({ action: "addMaterial", material });
+        if (!result.ok) {
+          showToast("Failed to save material.", "error");
           return;
         }
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const list = getMaterialsStore();
-          list.unshift({
-            id: "mat_" + Date.now(),
-            courseId,
-            subjectKey,
-            title,
-            fileName: file.name,
-            type: "PDF Upload",
-            dataUrl: e.target.result,
-            uploadedAt: new Date().toLocaleDateString()
-          });
-          saveMaterialsStore(list);
-          document.getElementById("matTitleInput").value = "";
-          document.getElementById("matUrlInput").value = "";
-          fileInput.value = "";
-          renderMaterialsAdminTable();
-          showToast("PDF material uploaded successfully!", "success");
-        };
-        reader.readAsDataURL(file);
-      } else if (urlInput) {
-        const list = getMaterialsStore();
-        list.unshift({
-          id: "mat_" + Date.now(),
-          courseId,
-          subjectKey,
-          title,
-          fileName: title + ".pdf",
-          type: "PDF Link",
-          dataUrl: urlInput,
-          uploadedAt: new Date().toLocaleDateString()
-        });
-        saveMaterialsStore(list);
         document.getElementById("matTitleInput").value = "";
         document.getElementById("matUrlInput").value = "";
+        await fetchMaterialsFromServer();
         renderMaterialsAdminTable();
-        showToast("PDF link added successfully!", "success");
-      } else {
-        showToast("Please choose a PDF file or paste a PDF URL.", "error");
+        showToast("Material saved! Now visible on all mobiles.", "success");
+      } catch (err) {
+        showToast("Network error while saving material.", "error");
       }
     }
 
-    function deleteSubjectMaterial(matId) {
-      const list = getMaterialsStore().filter(m => m.id !== matId);
-      saveMaterialsStore(list);
-      renderMaterialsAdminTable();
-      showToast("Material deleted.", "info");
+    async function deleteSubjectMaterial(matId) {
+      try {
+        await apiPost({ action: "deleteMaterial", id: matId });
+        await fetchMaterialsFromServer();
+        renderMaterialsAdminTable();
+        showToast("Material deleted for all users.", "info");
+      } catch (err) {
+        showToast("Failed to delete material.", "error");
+      }
     }
 
     function renderMaterialsAdminTable() {
       const tbody = document.getElementById("materialsListBody");
       if (!tbody) return;
-      const list = getMaterialsStore();
+      const list = cachedMaterials;
       if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:1.25rem; color:var(--text-muted);">No materials uploaded yet.</td></tr>`;
         return;
@@ -4122,9 +4113,9 @@
           <td><strong>${escapeHtml(m.courseId)}</strong></td>
           <td>${escapeHtml(m.subjectKey)}</td>
           <td>${escapeHtml(m.title)}</td>
-          <td><span class="status-badge status-active">${escapeHtml(m.type)}</span></td>
+          <td><span class="status-badge status-active">Google Sheet Link</span></td>
           <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="${escapeAttr(m.dataUrl)}" download="${escapeAttr(m.fileName)}" target="_blank" rel="noopener noreferrer">Download</a>
+            <a class="btn btn-primary btn-sm" href="${escapeAttr(m.dataUrl)}" target="_blank" rel="noopener noreferrer">Open / Download</a>
             <button class="btn btn-danger btn-sm" onclick="deleteSubjectMaterial('${escapeAttr(m.id)}')">Delete</button>
           </td>
         </tr>
@@ -4335,6 +4326,7 @@
     function init() {
       populateCourseDropdowns();
       updateHeaderUI();
+      fetchMaterialsFromServer();
     }
 
     window.addEventListener("DOMContentLoaded", init);
