@@ -2164,18 +2164,22 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Operating Systems",
         units: [
-          "Unit 1: Introduction to Operating Systems — Evolution, core functions, resource abstraction, types of OS (batch, multiprogramming, time-sharing, real-time, personal device-based), OS structure, system calls, kernel modes.",
-          "Unit 2: Process & Thread Management — Process concepts, PCB, process states, process scheduling, CPU scheduling algorithms (FCFS, SJF, Priority, Round Robin), threads & multithreading models.",
-          "Unit 3: Process Synchronization & Deadlocks — Critical section problem, Peterson's solution, semaphores, classical synchronization problems, inter-process communication (IPC), deadlock characterization, avoidance (Banker's Algorithm), prevention, detection & recovery.",
-          "Unit 4: Memory Management — Physical and Virtual Address Space, Memory Allocation Strategies (Fixed and Variable Partitions, MVT/MFT), Paging, Page Replacement Algorithms (FIFO, LRU, LFU, Optimal), Segmentation, Virtual Memory.",
-          "Unit 5: File & I/O Management — Directory Structure, File Operations, File Allocation Methods, Device Management, Pipes, Buffer, Shared Memory, Disk Scheduling Algorithms (FCFS, SSTF, SCAN), OS-level security features."
+          "Unit 1: Operating System Fundamentals — Operating System Definition, History and Evolution of OS, Basic OS functions, Types of Operating Systems: Multiprogramming Systems, Batch Systems, Time Sharing Systems; Operating Systems for Personal Computers, Workstations and Hand-held Devices, Process Control & Real time Systems.",
+          "Unit 2: Process & Thread — Processor and User Modes, Kernels, System Calls and System Programs, System View of the Process and Resources, Process Abstraction, Process Hierarchy, Threads, Threading Issues, Thread Libraries; Process Scheduling: Non-Preemptive and Preemptive Scheduling Algorithms.",
+          "Unit 3: Process Management — Concurrent and Dependent Processes, Critical Section, Semaphores, Methods for Inter process Communication; Process Synchronization, Classical Process Synchronization Problems: Producer-Consumer, Reader-Writer. Deadlock, Deadlock Characterization, Necessary and Sufficient Conditions for Deadlock, Deadlock Handling Approaches: Deadlock Prevention, Deadlock Avoidance and Deadlock Detection and Recovery.",
+          "Unit 4: Memory Management — Physical and Virtual Address Space; Memory Allocation Strategies: Fixed and Variable Partitions, Paging, Segmentation, Virtual Memory.",
+          "Unit 5: File and I/O Management — Directory Structure, File Operations, File Allocation Methods, Device Management, Pipes, Buffer, Shared Memory, Disk Scheduling algorithms."
         ],
         lab: [
-          "Linux commands (pwd, mkdir, rmdir, grep, chmod, ls, rm, cp)",
-          "CPU Scheduling simulations (FCFS, SJF, Priority, Round Robin)",
-          "MVT & MFT memory allocation simulation",
-          "Banker's Algorithm (Deadlock Avoidance & Prevention)",
-          "Page Replacement algorithms (FIFO, LRU, LFU, Optimal) & Paging simulation"
+          "1. Illustrate the LINUX commands: a) pwd, b) mkdir, c) rmdir, d) grep, e) chmod, f) ls, g) rm, h) cp.",
+          "2. Write a program to calculate average waiting time and turn around time of each process using the following CPU Scheduling algorithms: a) FCFS, b) SJF, c) Priority, d) Round Robin.",
+          "3. Simulate MVT and MFT memory management techniques.",
+          "4. Write a program for Banker's Algorithm for Deadlock Avoidance.",
+          "5. Implement Banker's Algorithm for Deadlock Prevention.",
+          "6. Write a program to simulate Producer-Consumer problem.",
+          "7. Simulate all Page replacement algorithms: a) FIFO, b) LRU, c) LFU, d) Optimal.",
+          "8. Simulate Paging Techniques of memory management.",
+          "9. Simulate the following disk scheduling algorithms: a) FCFS, b) SSTF, c) SCAN, d) CSCAN."
         ],
         textbooks: [
           "Abraham Silberschatz, Peter B. Galvin & Greg Gagne — Operating System Principles",
@@ -2187,17 +2191,25 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Computer Networks",
         units: [
-          "Unit 1: Introduction to Computer Networks — Network hardware, Network software, OSI and TCP/IP Reference Models, Example Networks (ARPANET, Internet); Physical Layer: Guided Transmission Media (twisted pairs, coaxial cable, fiber optics), Wireless transmission.",
-          "Unit 2: Data Link Layer & MAC Sublayer — Design issues, framing, error detection and correction, elementary data link protocols, Sliding Window protocols; Medium Access sublayer: channel allocation, ALOHA, CSMA protocols, Wireless LANs, Data link layer switching.",
-          "Unit 3: Network Layer — Network layer design issues, Routing algorithms (Shortest Path / Dijkstra, Distance Vector, Link State), Congestion control algorithms, Internetworking, Network layer in the Internet (IPv4/IPv6).",
-          "Unit 4: Transport Layer — Transport services, Elements of transport protocols (Addressing, Connection establishment & release, Error control, Flow control, Multiplexing, Crash recovery), TCP and UDP protocols.",
-          "Unit 5: Application Layer — DNS, Electronic Mail (SMTP, POP3, IMAP), World Wide Web (HTTP/HTTPS), FTP, Streaming audio/video, Network security basics."
+          "Unit 1: Introduction to Computer Networks — Network hardware, Network software, OSI, TCP/IP Reference models, Example Networks: ARPANET, Internet. Physical Layer: Guided Transmission media: twisted pairs, coaxial cable, fiber optics, Wireless transmission.",
+          "Unit 2: Data link layer — Design issues, framing, Error detection and correction. Elementary data link protocols, Sliding Window protocols. Medium Access sub layer: The channel allocation problem. Multiple access protocols: ALOHA, Carrier sense multiple access protocols. Wireless LANs, Data link layer switching.",
+          "Unit 3: Network Layer — Design issues, Routing algorithms: shortest path routing, Flooding, Hierarchical routing, Broadcast, Multicast, distance vector routing, Congestion Control Algorithms: Approaches to Congestion Control, Admission Control, load shedding, Quality of Service: traffic shaping, admission control. Internetworking, The Network layer in the internet.",
+          "Unit 4: Transport Layer — Transport Services, Elements of Transport protocols: Addressing, Connection establishment, Connection release, error control and flow control, multiplexing, crash recovery. Transport layer Protocols: TCP and UDP protocols.",
+          "Unit 5: Application Layer — Domain name system (DNS), Electronic Mail, Simple mail transfer protocol, World Wide Web, Hyper Text Transfer Protocol and HTTPS."
         ],
         lab: [
-          "Network cables & topology setup",
-          "Cisco Packet Tracer / NetSim simulation of OSI & TCP/IP models",
-          "Routing algorithms simulation (Dijkstra, Distance Vector)",
-          "Congestion analysis and HTTP/SMTP/DNS protocol demonstration"
+          "1. Understanding various network tools in Windows and Linux.",
+          "2. Study different types of Network devices and Cables.",
+          "3. Building a Local Area Network.",
+          "4. Concept of Network IP Address.",
+          "5. Introduction to Network Simulator - Packet Tracer (PT).",
+          "6. Configuration of a Router using Packet Tracer.",
+          "7. Implementation of a Network using Packet Tracer.",
+          "8. Implementation of Static Routing using Packet Tracer.",
+          "9. Implementation of RIP using Packet Tracer.",
+          "10. Implementation of OSPF using Packet Tracer.",
+          "11. Implement DNS using Packet Tracer.",
+          "12. Implementation of a VLAN using Packet Tracer."
         ],
         textbooks: [
           "Andrew S. Tanenbaum — Computer Networks",
@@ -2209,38 +2221,64 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Python Programming",
         units: [
-          "Unit 1: Basics of Python Programming — Features of python, history of python, Python IDEs, Writing and Executing Python Program, literal constants, variables and identifiers, Data types, input operation- comments, Reserved words, Indentation, Operators and Expressions: Expressions in python, Operations in Strings, Other Data types, Type conversion, Decision control Statements, Iterative Statements, Nested loops, break, Continue, Pass Statements, else statement used with loops.",
-          "Unit 2: Strings: Built-in String Methods and Functions.;Lists: Access values in List, Updating values in Lists, Nested lists, Basic list operations, List Methods.;Tuple: Creating, Accessing, Updating and Deleting Elements in a tuple, Nested tuples.;Dictionaries: Creating a dictionary, Accessing values, Modifying an Entry, Deleting items, Built in Dictionary Functions and Methods.",
-          "Unit 3: Functions and Modules:Function Definition, Function Call, Variable Scope and lifetime, The return statement, Required Arguments, Keyword Arguments, Default Arguments and Variable Length Arguments, Lambda Functions, Recursive Functions.;Importing Libraries, Modules, Packages in python, Standard library modules- Globals(), Locals(), and Reload(), Function Redefinition.",
-          "Unit 4: Exception Handling:Errors and Exceptions, Handling Exceptions, Multiple Except blocks, Multiple Exceptions in a single block, Except Block without Exception, The else clause, Built-in and user-defined Exceptions, The finally block, Re-raising Exception, Assertions in python",
-          "Unit 5: File Handling & Database Connectivity: Types of files in Python, Opening and Closing files, Reading and Writing files: write() and writelines() methods- append() method, read() and readlines() methods, Splitting words, File Positions.;Database connectivity using Python, Executing SQL commands using python, Assimilating SQL command results using python."
+          "Unit 1: Basics of Python Programming — Features of python, history of python, Python IDEs, Writing and Executing Python Program, literal constants, variables and identifiers, Data types, input operation, comments, Reserved words, Indentation. Operators and Expressions: Expressions in python, Operations in Strings, Other Data types, Type conversion, Decision control Statements, Iterative Statements, Nested loops, break, Continue, Pass Statements, else statement used with loops.",
+          "Unit 2: Strings and Collections — Strings: Built-in String Methods and Functions. Lists: Access values in List, Updating values in Lists, Nested lists, Basic list operations, List Methods. Tuple: Creating, Accessing, Updating and Deleting Elements in a tuple, Nested tuples. Dictionaries: Creating a dictionary, Accessing values, Modifying an Entry, Deleting items, Built-in Dictionary Functions and Methods.",
+          "Unit 3: Functions and Modules — Function Definition, Function Call, Variable Scope and lifetime, The return statement, Required Arguments, Keyword Arguments, Default Arguments and Variable Length Arguments, Lambda Functions, Recursive Functions. Importing Libraries, Modules, Packages in python, Standard library modules: Globals(), Locals(), and Reload(), Function Redefinition.",
+          "Unit 4: Exception Handling — Errors and Exceptions, Handling Exceptions, Multiple Except blocks, Multiple Exceptions in a single block, Except Block without Exception, The else clause, Built-in and user-defined Exceptions, The finally block, Re-raising Exception, Assertions in python.",
+          "Unit 5: File Handling & Database Connectivity — Types of files in Python, Opening and Closing files, Reading and Writing files: write() and writelines() methods, append() method, read() and readlines() methods, Splitting words, File Positions. Database connectivity using Python, Executing SQL commands using python, Assimilating SQL command results using python."
         ],
         lab: [
-          "Identifiers & type() demo; Calculator using control flow",
-          "Iterative & recursive factorial; List/Tuple/Dictionary CRUD & Contact manager",
-          "Regex & try-except validator; File copy in reverse",
-          "SQLite DB grade logger; NumPy & Pandas basics"
+          "1. Display a welcome message using print().",
+          "2. Declare and use identifiers belonging to strings, integers, floats, and booleans.",
+          "3. Accept user input (name, age, height, student status) and display each value with its type using type().",
+          "4. Perform operations like .upper(), .find(), .replace() on strings.",
+          "5. Write a program to reverse the string, count vowels and words.",
+          "6. Write a program for slicing, sorting, and list comprehension.",
+          "7. Program to apply list methods: append(), extend(), insert(), remove(), pop(), sort().",
+          "8. Create tuples to store student (name, age, course) data and perform: a. Accessing elements using indexing and slicing. b. Demonstrate immutability by attempting to modify a tuple. c. Create and navigate nested tuples.",
+          "9. Create a dictionary with student roll number as keys and names/marks as values: a. Accessing, adding, updating, and deleting key-value pairs. b. Iterating through keys, values, and items.",
+          "10. Write a program to demonstrate variable length arguments.",
+          "11. Write a program to illustrate lambda and recursive functions.",
+          "12. Write a program to demonstrate globals(), locals(), and reload() functions.",
+          "13. Demonstrate exception handling and assertions in Python.",
+          "14. Write a Python program to copy the contents of one file into another in reverse order.",
+          "15. Working with Datasets using NumPy and Pandas.",
+          "16. Write a program to connect to the database and retrieve the required information using SQL commands."
         ],
         textbooks: [
           "Reema Thareja — Python Programming using Problem Solving Approach (Oxford University Press)"
         ]
       },
-      "PYTHON DAV": {
+     "PYTHON DAV": {
         code: "Course 8 (B.Sc DS)",
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Python for Data Analysis & Visualization",
         units: [
-          "Unit 1: Python Fundamentals for Data Science — Syntax, IDEs, variables, data types, operators, control flow, loops, functions, lambda expressions, recursion, modules & packages.",
-          "Unit 2: Core Data Structures & Text Processing — Strings, Lists, Tuples, Sets, Dictionaries, list comprehensions, exception handling, regular expressions for text cleaning and pattern matching.",
-          "Unit 3: Numerical Computing with NumPy — Ndarrays, array creation, indexing, slicing, broadcasting, vectorized mathematical and statistical operations, linear algebra basics.",
-          "Unit 4: Data Manipulation with Pandas — Series and DataFrame, reading/writing CSV, Excel, JSON, and SQL datasets, indexing & filtering, handling missing values, removing duplicates, GroupBy, merging & joining datasets.",
-          "Unit 5: Data Visualization & File/DB Integration — Matplotlib (line, bar, scatter, histogram, pie, subplots), Seaborn (box plots, heatmaps, pair plots, distribution plots), file handling & SQL database integration."
+          "Unit 1: NumPy Essentials — NumPy ndarray: A Multidimensional Array Object, Creating ndarrays, Data Types for ndarrays, Arithmetic with Arrays, Basic Indexing and Slicing, Boolean Indexing, Fancy Indexing, Transposing Arrays, Swapping Axes, Universal Functions: Element-wise Operations, Basic Mathematical and Statistical Functions, Random Number Generation (basic use).",
+          "Unit 2: Pandas Basics and Data Structures — Series, DataFrame, Index objects, Indexing and Selection, Filtering and Boolean Indexing, Arithmetic and Data Alignment, Sorting and Ranking, Dropping Entries, Handling Duplicate Indexes.",
+          "Unit 3: Data Input, Output, and Cleaning — Reading and Writing Data in Text Format (CSV, TXT), Working with JSON, Reading Microsoft Excel Files, Handling Missing Data, Dropping and Filling Missing Values, Replacing Values, Renaming Axis Indexes, Removing Duplicates, Filtering Outliers, Transforming Data Using Mapping or Functions.",
+          "Unit 4: String Operations and Feature Engineering — String Methods in pandas, Basic Regular Expressions, Vectorized String Functions, Creating Dummy/Indicator Variables, Permutation and Random Sampling.",
+          "Unit 5: Data Wrangling, Reshaping & Visualization — Merging and Joining Datasets, Concatenating Along an Axis, Combining Data with Overlap, Reshaping with Pivot, Stack, and Unstack, Basic Hierarchical Indexing, Summary Statistics by Group or Level. Introduction to matplotlib: plots, customization, styling, Seaborn for statistical data visualization, Plotly for interactive charts and dashboards."
         ],
         lab: [
-          "Python control structures & collections",
-          "NumPy statistical operations",
-          "Pandas DataFrame loading from CSV/Excel & data cleaning",
-          "Exploratory Data Analysis (EDA) & Matplotlib/Seaborn visualization dashboards"
+          "1. Create and Manipulate NumPy ndarrays; Explore Data Types.",
+          "2. Perform Arithmetic Operations and Element-wise Calculations on Arrays.",
+          "3. Practice Indexing, Slicing, Boolean, and Fancy Indexing on ndarrays.",
+          "4. Use Universal Functions and Compute Basic Mathematical/Statistical Functions with NumPy.",
+          "5. Create and Manipulate Pandas Series and DataFrames.",
+          "6. Perform Indexing, Selection, Filtering, and Boolean Indexing in Pandas.",
+          "7. Conduct Arithmetic Operations and Data Alignment in DataFrames.",
+          "8. Sort, Rank, Drop Entries and Handle Duplicate Indexes in Pandas.",
+          "9. Read and Write Data in CSV, TXT, JSON, and Excel Formats.",
+          "10. Handle Missing Data: Detect, Drop, Fill, and Replace Missing Values.",
+          "11. Rename Axis Indexes, Remove Duplicates, and Filter Outliers.",
+          "12. Transform Data Using Mapping Functions and Apply String Operations.",
+          "13. Perform String Operations and Use Regular Expressions on DataFrames.",
+          "14. Create Dummy Variables and Perform Permutations and Random Sampling.",
+          "15. Merge, Join, and Concatenate Datasets Using Pandas.",
+          "16. Reshape Data Using Pivot, Stack, Unstack, and Perform Hierarchical Indexing.",
+          "17. Compute Summary Statistics Grouped by Levels or Categories.",
+          "18. Basic Visualizations using Matplotlib."
         ],
         textbooks: [
           "Wes McKinney — Python for Data Analysis",
@@ -2252,17 +2290,33 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Document Oriented Database",
         units: [
-          "Unit 1: Introduction to NoSQL & Fundamentals of MongoDB — Evolution & characteristics of NoSQL vs RDBMS, Types of NoSQL (Key-Value, Document, Column, Graph), CAP Theorem, BASE properties, MongoDB overview & installation (Shell & Compass).",
-          "Unit 2: MongoDB Architecture & Data Types — Document model, BSON format, MongoDB data types, databases, collections, documents, schema design principles.",
-          "Unit 3: CRUD Operations & Querying — Insert, Find, Update, Delete operations, query selectors, comparison/logical/element/array operators, projection, sorting, limiting, cursors.",
-          "Unit 4: Data Modeling & Aggregation — Embedded vs Normalized (Referenced) document models, one-to-one/one-to-many/many-to-many relationships, Aggregation Pipeline ($match, $group, $project, $sort, $lookup, $unwind).",
-          "Unit 5: Indexing, Optimization & Transactions — Single-field, compound, multikey & text indexes, explain() query optimization, Replication, Sharding overview, Multi-document ACID transactions."
+          "Unit 1: Introduction to NoSQL & Fundamentals of MongoDB — What is NoSQL DB? History & evolution of NoSQL, Features of NoSQL databases, CAP theorem & BASE properties, Types of NoSQL (Key-Value, Document, Column, Graph), Difference between RDBMS & NoSQL, Why and when to use NoSQL?, NoSQL Database misconceptions, Benefits & real-world use cases of NoSQL, Comparison of popular NoSQL systems (Redis, Cassandra, CouchDB, Neo4j), Introduction to JSON & BSON. Installation & Setup: Installing MongoDB locally and using Atlas (MongoDB's cloud service), connecting via Mongo shell or GUI.",
+          "Unit 2: MongoDB Architecture, Data Modeling and Basics — MongoDB Architecture: Database, Collection, Document concepts, BSON format, Advantages of MongoDB over RDBMS, MongoDB Datatypes (String, Number, Date, Boolean, Array, ObjectId, Embedded Documents, Null). Data Modeling in MongoDB: Schema design strategies, Embedded vs Referenced documents. Database & Collection Management: Create & Drop Database, Create & Drop Collection.",
+          "Unit 3: CRUD Operations and Querying in MongoDB — Insert Documents (insertOne, insertMany), Query Documents (find, operators, conditions), Update Documents (updateOne, updateMany, replaceOne), Delete Documents (deleteOne, deleteMany), Query operators ($gt, $lt, $in, $nin, $and, $or, $not), Regular expression queries, Bulk operations, Working with Arrays.",
+          "Unit 4: Data Modelling and Aggregation — Data Models: Introduction to embedded vs normalized models, advantages and trade-offs. Embedded Data Models: Use cases, benefits, and limitations. Normalized Data Models: References between documents, when to normalize data, Relationships Between Documents, Data Model Using an Embedded Document, Data Model Using Document References. Aggregation Basics: Introduction to MongoDB Aggregation Framework, simple pipelines and operators.",
+          "Unit 5: Advanced Query Processing and Optimization in MongoDB — Query Optimization & Operations: Projection, Limiting & Skipping Records, Sorting Records. Indexing in MongoDB (single field, compound, multikey, text index), Aggregation Framework (pipelines, stages, operators), Replication Concepts: Replica sets, failover, consistency."
         ],
         lab: [
-          "MongoDB Shell & Compass setup; CRUD operations & query filters",
-          "Embedded vs Referenced schema for Student-Course Enrollment",
-          "Aggregation pipeline, Indexing & query optimization, Transactions",
-          "Mini-project (Library / E-commerce Cart)"
+          "1. Installation and setup of MongoDB, connecting to Mongo Shell and Compass.",
+          "2. Creating and using databases, creating collections, inserting documents.",
+          "3. Basic queries using find(), filtering with comparison operators.",
+          "4. Using logical operators ($and, $or, $not, $nor) for complex queries.",
+          "5. Updating documents with $set, $unset, $inc, $rename.",
+          "6. Deleting documents using deleteOne() and deleteMany().",
+          "7. Using projection to display selective fields.",
+          "8. Sorting documents, limiting output, skipping records.",
+          "9. Designing an Embedded Data Model for a student-course enrollment system.",
+          "10. Designing a Normalized Data Model using document references.",
+          "11. Modeling relationships: One-to-One, One-to-Many, Many-to-Many in MongoDB.",
+          "12. Implementing schema validation using JSON Schema in MongoDB.",
+          "13. Creating and testing single-field and compound indexes.",
+          "14. Using text search and multikey indexes.",
+          "15. Building aggregation pipelines with $match, $group, $project, $sort.",
+          "16. Advanced aggregation operators: $lookup, $unwind, $bucket.",
+          "17. Configuring and testing replication with a replica set (minimum 3 nodes).",
+          "18. Storing and retrieving large files using GridFS.",
+          "19. Using MongoDB Transactions for multi-document consistency.",
+          "20. Case Study: Developing a mini-application (e.g., Library Management / E-commerce Cart) using MongoDB CRUD, Aggregation, Indexing, and Replication."
         ],
         textbooks: [
           "Shashank Tiwari — Professional NoSQL (Wrox)",
@@ -2274,17 +2328,29 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Data Mining",
         units: [
-          "Unit 1: Data Warehousing — Data Warehouse architecture, multidimensional data model, Star Schema and Snowflake Schema, Fact & Dimension tables, OLAP cube and OLAP operations (Roll-up, Drill-down, Slice, Dice, Pivot).",
-          "Unit 2: Introduction to Data Mining & Preprocessing — Core data mining concepts, tasks, applications & challenges; Data cleaning, handling missing values, data integration, normalization, discretization, dimensionality reduction (PCA), similarity & dissimilarity measures.",
-          "Unit 3: Association Rule Mining — Market Basket Analysis, frequent itemsets, support & confidence, Apriori algorithm, generating association rules, FP-Growth / FP-Tree construction and comparison.",
-          "Unit 4: Classification Techniques — Supervised learning fundamentals, Decision Trees (ID3, C4.5, CART, split criteria: Information Gain, Gini), Rule-based classifiers, Naive Bayesian classifier, K-Nearest Neighbor (KNN), classifier evaluation metrics.",
-          "Unit 5: Clustering Techniques — Clustering paradigms, Partitioning algorithms (K-Means, K-Medoids), Hierarchical clustering, Density-based & scalable methods (DBSCAN, BIRCH), Categorical clustering algorithms (STIRR, ROCK, CACTUS)."
+          "Unit 1: Data Warehousing — Introduction to Data Ware House, Differences between Database systems and Data Ware House, Data Ware House characteristics, Data Ware House Architecture and its components, Data Modeling, Schema Design, star and snow-Flake Schema, Fact Constellation, Fact Table, OLAP cube, OLAP Operations.",
+          "Unit 2: Data Mining — What is Data Mining? Definitions, KDD vs Data Mining, Data Mining Tasks, Data Preprocessing: Data Cleaning, Missing Data, Dimensionality Reduction, Feature Subset Selection, Discretization and Binarization, Data Transformation; Measures of similarity and Dissimilarity Basics. Issues and Challenges in DM, DM Applications - Case Studies.",
+          "Unit 3: Association Analysis — Association Rules: What is an Association Rule?, Methods to Discover Association Rules, A Priori Algorithm, Partition Algorithm, Pincer-Search Algorithm, Dynamic Itemset Counting Algorithms, FP-Tree Growth Algorithm, Generalized Association Rule, Association Rules with Item Constraints.",
+          "Unit 4: Classification — Definition, What is Decision Tree?, Tree Construction Principle, Best Split, Splitting Indices, Splitting Criteria, Decision Tree Construction Algorithms: CART, ID3, C4.5, Method for Comparing Classifiers, Rule Based Classifiers, Nearest Neighbor Classifiers, Bayesian Classifiers.",
+          "Unit 5: Clustering Techniques — Clustering Paradigms, Partitioning Algorithms (K-Means), k-Medoid Algorithms, Hierarchical Clustering: DBSCAN, BIRCH, Categorical Clustering Algorithms: STIRR, ROCK, CACTUS."
         ],
         lab: [
-          "Load ARFF/CSV datasets in WEKA/Python; Data cleaning & missing value filters",
-          "Normalization, discretization, attribute selection & PCA",
-          "Statistical visualization & Apriori association rules",
-          "Decision Tree, Naive Bayes classification; K-Means & DBSCAN clustering"
+          "Recommended datasets: weather.arff, iris.arff, supermarket.arff, vote.arff, contactlenses.arff, or custom CSV datasets.",
+          "1. Load datasets in WEKA and explore data formats (ARFF/CSV).",
+          "2. Perform data cleaning and handle missing values using filters.",
+          "3. Apply normalization and discretization on numeric attributes.",
+          "4. Reduce data using attribute selection and PCA.",
+          "5. Summarize and visualize data using statistical tools and class-wise comparison in WEKA.",
+          "6. Generate association rules using the Apriori algorithm.",
+          "7. Apply multilevel association rule mining using hierarchical attributes.",
+          "8. Apply K-means clustering and interpret the cluster outputs.",
+          "9. Perform hierarchical clustering and visualize results using dendrograms.",
+          "10. Apply Expectation-Maximization (EM) clustering and analyze cluster summaries.",
+          "11. Build a decision tree classifier using J48 and evaluate its performance.",
+          "12. Perform Naive Bayes classification and compare with decision tree results.",
+          "13. Apply rule-based classification using PART or JRip algorithms.",
+          "14. Compare classifiers using confusion matrix, accuracy, and ROC curves.",
+          "15. Perform basic text preprocessing and clustering using TF-IDF and K-means."
         ],
         textbooks: [
           "Jiawei Han, Micheline Kamber & Jian Pei — Data Mining: Concepts and Techniques",
@@ -2296,17 +2362,23 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Prolog Programming",
         units: [
-          "Unit 1: Fundamentals of Logic Programming — Declarative vs procedural paradigm, First-Order Predicate Logic basics, Prolog syntax, Facts, Rules, Queries, Unification, and Proof Search.",
-          "Unit 2: Recursion & Backtracking — Recursive rules, procedural vs declarative meaning, order of clauses and goals, backtracking mechanism, solving classic AI problems (Family Tree, Tower of Hanoi, Map Coloring).",
-          "Unit 3: Lists, Operators & Arithmetic — List representation [Head|Tail], list operations (membership, concatenation, reversal, length, sorting), arithmetic operators, relational operators, structured data & Eight Queens problem.",
-          "Unit 4: Cut, Negation & File Handling — Controlling backtracking with Cut (!), Green vs Red cuts, Negation as Failure (not / \\+), Input/Output predicates, reading & writing external files.",
-          "Unit 5: Advanced Built-in Predicates & Debugging — Term manipulation (functor, arg, =..), dynamic database modification (assert, retract), aggregation predicates (findall, bagof, setof), meta-programming, tracing & debugging techniques."
+          "Unit 1: An example program: defining family relations, Extending the example program by rules, A recursive rule definition, How Prolog answers questions, Declarative and procedural meaning of programs.",
+          "Unit 2: Data objects, Matching, Declarative meaning of Prolog programs, Procedural meaning, Example: monkey and banana, Order of clauses and goals, Remarks on the relation between Prolog and logic.",
+          "Unit 3: Lists, Operators, Arithmetic: Representation of lists, Some operations on lists, Operator notation, Arithmetic. Retrieving structured information from a database, Doing data abstraction, Simulating a non deterministic automaton, Travel planning, The eight queens problem.",
+          "Unit 4: Preventing backtracking, Examples using cut, Negation as failure, Problems with cut and negation. Input and Output: Communication with files, Processing files of terms, Manipulating characters, Constructing and decomposing atoms, Reading programs: consult, reconsult.",
+          "Unit 5: Testing the type of terms, Constructing and decomposing terms: arg, name, Various kinds of equality, Control facilities, bagof, setof and findall. General principles of good programming, How to think about Prolog programs, Programming style, Debugging, Efficiency."
         ],
         lab: [
-          "Knowledge base facts & rules; Recursive mathematical & AI state-space problems",
-          "List manipulation & Eight Queens problem",
-          "Cut & Negation comparison; File I/O",
-          "Dynamic predicates & aggregation queries"
+          "1. Family Relationship Program — Define facts for parent, male, female; extend using rules for father, mother, sibling, grandparent; demonstrate recursive rule for ancestor.",
+          "2. Understanding Prolog Execution — Write a recursive program for factorial or Fibonacci; trace how Prolog answers queries step-by-step.",
+          "3. Monkey and Banana Problem — Implement the classic AI problem using state representation; demonstrate procedural and declarative meaning.",
+          "4. Order of Clauses and Goals — Write a program where changing clause order affects output; demonstrate matching and goal resolution.",
+          "5. List Operations — Write Prolog programs to: find length of a list, reverse a list, and check membership.",
+          "6. Eight Queens Problem — Implement solution using recursion and backtracking.",
+          "7. Using Cut and Negation — Write programs demonstrating Cut (!) and Negation as failure; show how backtracking is prevented.",
+          "8. File Handling in Prolog — Write a program to read terms from a file and write output to another file.",
+          "9. Term Manipulation — Use predicates: arg/3, name/2, =, == etc.; demonstrate different types of equality.",
+          "10. Aggregation Predicates — Write programs using bagof, setof, and findall; compare outputs and explain differences."
         ],
         textbooks: [
           "Ivan Bratko — Prolog Programming for Artificial Intelligence",
@@ -2318,17 +2390,23 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Artificial Intelligence for Games",
         units: [
-          "Unit 1: Introduction to Game AI — Role of AI in game design and development, Game AI model (Movement, Decision Making, Strategy), complexity management, artificial stupidity & intelligent mistakes, 2D/3D rigid body basics.",
-          "Unit 2: Movement & Steering Behaviors — Position Matching (Kinematic & Dynamic), Orientation Matching (Kinematic & Dynamic: Align, Wander), Advanced Movement: Delegation & Combination (Interfaces, Blending, Arbitration).",
-          "Unit 3: Advanced Movement & Group Behaviors — Advanced Position & Orientation Matching (Pursue, Evade, Face, Look Where You Are Going), Group Movement algorithms (Separation, Cohesion, Alignment, Flocking).",
-          "Unit 4: Pathfinding Algorithms — Structure of Pathfinding, Directed Weighted Graphs, Family of Search Algorithms (Dijkstra, A* Search, Heuristics), Abstraction Schemes: Lifting & Grounding (Tile Graph, NavMesh), Path Follow Movement.",
-          "Unit 5: Steering Pipeline & Decision Making — From Pathfinding to Movement: Steering Pipeline, Obstacle & Collision Avoidance; Structure of Decision Making Algorithms: Actions, Action Manager; Decision Trees (Decision & Action Nodes, Design, Performance)."
+          "Unit 1: Introduction to Game AI — Course Overview, Roles of AI in Game design, Game AI Interfaces (Movement, Path finding, Decision Making, Strategy), Complexity (Artificial Stupidity, Intelligent Mistakes), Game AI Inputs, Outputs, and Behaviors: The 2D Rigid body Agent, Steering Output, Variable Matching.",
+          "Unit 2: Position Matching: Kinematic and Dynamic. Orientation Matching: Kinematic and Dynamic: Align, Wander. Advanced Movement: Delegation and Combination: Interfaces, Blending, Arbitration.",
+          "Unit 3: Advanced Position and Orientation Matching: Pursue, Evade, Face, Look Where You Are Going. Group Movement: Separation, Flocking.",
+          "Unit 4: Structure of Path finding Algorithms: Directed Weighted Graphs, The Family of Search Algorithms. Abstraction Schemes: Lifting and Grounding (Tile Graph, Navmesh), Path Follow Movement.",
+          "Unit 5: From Path finding to Movement: The Steering Pipeline, Obstacle and Collision Avoidance. Structure of Decision Making Algorithms: Actions, Action Manager. Decision Trees: Nodes (Decisions, Actions), Design, Performance."
         ],
         lab: [
-          "2D Rigid Body Agent; Kinematic & Dynamic Position/Orientation Matching (Align, Wander)",
-          "Pursue & Evade; Flocking & Separation",
-          "A* Pathfinding on Tile Grid; Obstacle Avoidance via Steering Pipeline",
-          "Enemy AI Decision Tree (Attack/Defend/Patrol)"
+          "1. Implement a 2D Rigid Body Agent with basic movement and steering output (velocity, acceleration control).",
+          "2. Develop a simple AI-controlled character demonstrating artificial stupidity and intelligent mistakes in gameplay.",
+          "3. Implement Position Matching using Kinematic and Dynamic models.",
+          "4. Implement Orientation Matching behaviors such as Align and Wander with blending or arbitration techniques.",
+          "5. Implement Pursue and Evade behaviors between two agents in a 2D environment.",
+          "6. Implement Flocking behavior using Separation and basic Group Movement algorithms.",
+          "7. Implement A* pathfinding using a Directed Weighted Graph.",
+          "8. Implement a Tile-based Graph or Navmesh abstraction and simulate Path Following movement.",
+          "9. Implement Obstacle Avoidance using the Steering Pipeline approach.",
+          "10. Design and implement a Decision Tree for a game character (e.g., enemy AI with attack/defend/patrol states)."
         ],
         textbooks: [
           "Ian Millington & John Funge — Artificial Intelligence for Games (CRC Press)",
@@ -2340,17 +2418,20 @@
         credits: "3 Credits + 1 Credit Lab",
         fullName: "Software Engineering",
         units: [
-          "Unit 1: Introduction & SDLC Models — Software characteristics, Software Engineering layered technology, Process frameworks, SDLC Models (Waterfall, Incremental, Evolutionary, Spiral, Agile & Scrum) and their appropriate use cases.",
-          "Unit 2: Requirements Engineering — Feasibility studies, Requirements elicitation & analysis, Functional vs Non-Functional requirements, Software Requirements Specification (SRS) document structure, Validation & management.",
-          "Unit 3: System Modeling & Software Design — Data modeling (ER Diagrams), Functional modeling (DFDs), Behavioral modeling (State & Sequence diagrams), Design concepts: Modularity, Cohesion, Coupling, Architectural & User Interface design.",
-          "Unit 4: Software Testing & Quality Assurance — Verification vs Validation, Unit, Integration, System & Acceptance testing, Black-box & White-box testing techniques, Cyclomatic complexity, Software Quality Assurance (SQA) & ISO/CMM standards.",
-          "Unit 5: Project Management & Maintenance — Project planning, Effort estimation (COCOMO), Scheduling (Gantt charts, PERT/CPM), Risk management, Software Configuration Management (SCM), Software Maintenance & Re-engineering."
+          "Unit 1: Software Engineering Foundations and Requirements Engineering — Definition of Software engineering, Software life cycle models: Waterfall, prototyping, Evolutionary, Spiral and Agile models. Comparison among development life cycles.",
+          "Unit 2: Requirement Analysis and Specification — Feasibility study, Requirements gathering, Functional and Non-functional requirements, Requirements analysis and specification, design of software requirement specification (SRS).",
+          "Unit 3: Software Design Principles and Development Practices — Introduction to software design, modularity, cohesion, coupling and layering, functional design, and solution design, use of DFD and Structure chart in software design, UML in software design, user interface design. Software Development Basics, Coding standards, Version Control and Code review techniques.",
+          "Unit 4: Software Testing — Fundamentals of testing (verification and validation), White-box, and black-box testing, unit testing, integration testing, system testing, acceptance testing (alpha testing and beta testing), test scenarios and test case design, automation testing and manual testing.",
+          "Unit 5: Software Maintenance — Introduction to software maintenance, corrective maintenance, perfective maintenance, adaptive maintenance, preventive maintenance, challenges in software maintenance, metrics related to software maintenance."
         ],
         lab: [
-          "Prepare SRS document & Gantt Chart",
-          "Draw ER Diagrams (with generalization/specialization) & Level-0/1/2 DFDs",
-          "UML Use Case, Class & Sequence Diagrams",
-          "Test case design (Black-box & White-box) for a mini-application"
+          "1. Select domain of interest (e.g. College Management System) and identify multi-tier software applications (e.g. Online Fee Collection): Develop an SRS document, risk management, and project plan (Gantt chart).",
+          "2. Understanding of System modeling (Data modeling): Draw an ER Diagram including generalization, specialization, and aggregation of specified problem statements.",
+          "3. Understanding of System modeling (Functional modeling): Draw DFD Context Diagram.",
+          "4. Understanding of System modeling: Draw UML Diagrams.",
+          "5. Develop a sample calculator program and perform Black-box Testing: a) Identify test scenarios without viewing the internal code. b) Write test cases for valid and invalid inputs. c) Execute the test cases and record outcomes.",
+          "6. Develop a sample login authentication page and perform White-box Testing: a) Analyze the code for all possible paths, conditions, and loops. b) Apply statement coverage and branch coverage techniques. c) Test internal functions with known inputs.",
+          "7. For the above login authentication page, simulate maintenance activities: a) Corrective Maintenance (fix an existing bug), Perfective Maintenance (add a new user-requested feature), Adaptive Maintenance (adapt to a new platform/library version), Preventive Maintenance (refactor for readability, performance, or security). b) Document each change with Problem description, Type of maintenance, Before and after screenshots, and Change summary."
         ],
         textbooks: [
           "Roger S. Pressman — Software Engineering: A Practitioner's Approach",
@@ -2459,16 +2540,28 @@
           "Gary Dessler — Human Resource Management"
         ]
       },
-      "MINOR1 - DE": {
+     "MINOR1 - DE": {
         code: "Minor Course",
         credits: "4 Credits",
         fullName: "MINOR1 — Digital Electronics (DE)",
         units: [
-          "Unit 1: Number Systems & Boolean Algebra — Binary, Octal, Hexadecimal conversions, Complements, BCD & Gray codes, Logic Gates, Boolean Laws, De Morgan's Theorems, SOP & POS forms, Karnaugh Maps (K-Map) simplification.",
-          "Unit 2: Combinational Logic Circuits — Half & Full Adders, Subtractors, Multiplexers, Demultiplexers, Encoders, Decoders, Comparators.",
-          "Unit 3: Sequential Logic Circuits — Latches & Flip-Flops (SR, JK, D, T, Master-Slave JK), Edge triggering, Shift Registers (SISO, SIPO, PISO, PIPO).",
-          "Unit 4: Counters & Timers — Asynchronous (Ripple) Counters, Synchronous Counters, Up/Down Counters, Mod-N Counters, Ring & Johnson Counters.",
-          "Unit 5: Memories & Converters — Semiconductor Memories (ROM, PROM, EPROM, RAM, PLA/PAL), Digital-to-Analog (DAC) and Analog-to-Digital (ADC) Converters."
+          "Unit 1 (9 Hrs): Number System and Codes — Decimal, Binary, Hexadecimal, Octal. Codes: BCD, Gray and Excess-3 codes, code conversions, Complements (1's, 2's, 9's and 10's), Addition and Subtraction using complement methods.",
+          "Unit 2 (9 Hrs): Boolean Algebra and Theorems — Boolean Theorems, De-Morgan's laws, Digital logic gates, Multi-level NAND & NOR gates, Standard representation of logic functions (SOP and POS), Minimization Techniques (Karnaugh Map Method: 2, 3 variables).",
+          "Unit 3 (9 Hrs): Combinational Digital Circuits — Adders: Half & full adder, Subtractors: Half and full subtractors, Parallel binary adder, Magnitude Comparator, Multiplexers (4:1) and Demultiplexers (1:4), Encoder (8-line-to-3-line) and Decoder (3-line-to-8-line).",
+          "Unit 4 (9 Hrs): Sequential Digital Circuits — Flip Flops: S-R FF, J-K FF, T and D type FFs, Master-Slave FFs, Excitation tables. Registers: Serial In Serial Out and Parallel In Parallel Out. Counters: Asynchronous (Mod-8, Mod-10), Synchronous (4-bit) & Ring counter.",
+          "Unit 5 (9 Hrs): Memory Devices — General Memory Operations, ROM, RAM (Static and Dynamic), PROM, EPROM, EEPROM, EAROM."
+        ],
+        lab: [
+          "1. Verification of IC-logic gates.",
+          "2. Realization of basic gates using discrete components (resistor, diodes & transistor).",
+          "3. Realization of basic gates using Universal gates (NAND & NOR gates).",
+          "4. Verify Half adder and full adder using gates.",
+          "5. Verify Half subtractor and full subtractor using gates.",
+          "6. Verify the truth table of Multiplexer and demultiplexer.",
+          "7. Verify the truth table of Encoder and decoder.",
+          "8. Verify the truth table of RS, JK, T-F/F using NAND gates.",
+          "9. 4-bit binary parallel adder and subtractor using IC 7483.",
+          "10. BCD to Seven Segment Decoder using IC-7447/7448."
         ],
         textbooks: [
           "M. Morris Mano — Digital Logic and Computer Design",
@@ -2480,11 +2573,11 @@
         credits: "4 Credits",
         fullName: "MINOR1 — Organizational Behaviour (OB)",
         units: [
-          "Unit 1: Introduction to Organizational Behaviour — Concept, Nature, Scope & Challenges of OB, Contributing Disciplines, Models of OB.",
-          "Unit 2: Individual Behaviour — Foundations of Individual Behaviour, Perception & Attribution, Attitudes, Job Satisfaction, Personality Traits (Big Five), Learning Theories.",
-          "Unit 3: Motivation & Leadership — Motivation Theories (Maslow, Herzberg, McGregor, Vroom's Expectancy); Leadership Styles & Theories (Trait, Behavioral, Contingency, Transformational).",
-          "Unit 4: Group Dynamics & Communication — Types of Groups, Stages of Group Development, Teams vs Groups, Interpersonal Communication, Conflict Management & Negotiation.",
-          "Unit 5: Organizational Culture & Change — Organizational Culture, Work Stress & Management, Organizational Change (Lewin's Model), Resistance to Change, Organizational Development (OD)."
+          "Unit 1: Organizational Behavior — Meaning, importance and historical development of organizational behavior, Factors influencing organizational behavior. Perception and Attribution: concept, nature and process, Factors influencing perception. Values and Attitudes. Personality: Stages of personality development, Determinants of personality. Concept and theories of learning.",
+          "Unit 2: Motivation — Concept, importance and theories of motivation. Leadership: concept, characteristics, theories and styles of leadership, Managerial grid, Leadership continuum and Leadership effectiveness.",
+          "Unit 3: Group Dynamics — Meaning of groups and group dynamics, Formation, Characteristics and Types of groups, Theories of group dynamics, Group cohesiveness, Factors influencing group cohesiveness, Group decision making process. Types of teams. Analysis of Interpersonal Relationship: Transactional Analysis, Johari Window.",
+          "Unit 4: Management of Change — Meaning and importance of change, Factors contributing to organizational change, Change agents, Resistance to change: causes of and dealing with resistance to change. Organizational Development: meaning and process.",
+          "Unit 5: Organizational Culture — Conflict and Effectiveness: Concept of Organizational Culture, Distinction between organizational culture and organizational climate, Factors influencing organizational culture. Morale: concept and types of morale. Managing conflict. Organizational Effectiveness: Indicators of organizational effectiveness, Achieving organizational effectiveness. Organizational Power and Politics."
         ],
         textbooks: [
           "Stephen P. Robbins — Organizational Behavior",
@@ -2528,14 +2621,14 @@
           "Abraham Silberschatz, Henry F. Korth & S. Sudarshan — Database System Concepts"
         ]
       },
-      "SKILL - ICT": {
+     "SKILL - ICT": {
         code: "Skill Enhancement Course",
         credits: "2 Credits (2 hrs/week)",
         fullName: "SKILL — Information & Communication Technology (ICT)",
         units: [
-          "Unit 1: Fundamentals of Internet & Social Networks — Introduction to ICT, Internet, WWW, Web Browsers, Search Engines, Social Networks & their properties, Online Collaboration, Cyber Safety & Netiquette.",
-          "Unit 2: E-mail & G-Suite Productivity Tools — Definition, advantages & disadvantages of E-mail, User IDs, Passwords, Domain Names, Message Components & Mail Management; G-Suite: Google Drive, Google Docs, Google Sheets, Google Slides, and Google Forms.",
-          "Unit 3: Digital Initiatives & E-Learning Platforms — Massive Open Online Courses (MOOCs), SWAYAM, NPTEL, National Digital Library of India (NDLI), Virtual Labs, Digital Security & Cloud Storage best practices."
+          "Unit 1 (08 hrs): Fundamentals of Internet — What is Internet?, Internet applications, Internet Addressing, Entering a Web Site Address, URL-Components of URL, Searching the Internet, Browser-Types of Browsers. Introduction to Social Networking: Twitter, Tumblr, LinkedIn, Facebook, flickr, Skype, yahoo, YouTube, WhatsApp.",
+          "Unit 2 (08 hrs): E-mail — Definition of E-mail, Advantages and Disadvantages, User Ids, Passwords, Email Addresses, Domain Names, Mailers, Message Components, Message Composition, Mail Management. G-Suite: Google drive, Google documents, Google spread sheets, Google Slides and Google forms.",
+          "Unit 3 (10 hrs): Overview of Internet security, E-mail threats and secure E-mail, Viruses and antivirus software, Firewalls, Cryptography, Digital signatures, Copyright issues. GOI Digital Initiatives in Higher Education: SWAYAM, SwayamPrabha, National Academic Depository, National Digital Library of India, E-Sodh-Sindhu, Virtual labs, e-acharya, e-Yantra and NPTEL."
         ],
         textbooks: [
           "SVU Skill Enhancement Course Manual — Information & Communication Technology (w.e.f. AY 2026-27)"
@@ -2560,9 +2653,9 @@
         credits: "2 Credits (2 hrs/week)",
         fullName: "MDC — Indian Philosophy",
         units: [
-          "Unit 1: Introduction to Indian Philosophical Tradition — Introduction to Philosophy (Metaphysics, Epistemology, Ethics), Vedas, Philosophical Speculations of Upanishads, Darsanas — Orthodox (Astika) and Unorthodox (Nastika) Systems of Philosophy, Metaphysical Diversity Overview.",
-          "Unit 2: Indian Epistemology (Pramanas) — Nature of Knowledge, Sources of Knowledge (Pramanas): Perception (Pratyaksha), Inference (Anumana), Testimony (Sabda), Other Pramanas, Theories of Error, Nyaya Philosophy.",
-          "Unit 3: Indian Ethics & Values — Morality and Ethics, Rita, Hedonism of Materialists (Charvaka), Dharma, Karma, Moksha, Ethics of Renunciation, Nirvana, Pancha Vratas, Purusharthas, Varna & Asrama, Ethics of Bhagavad-Gita (Nishkama Karma, Sthithaprajna)."
+          "Unit 1: Introduction to Philosophy — Metaphysics, Epistemology and Ethics, Indian Philosophical Tradition, Vedas, Philosophical Speculations of Upanishads, Darsanas, Orthodox and Unorthodox Systems of Philosophy, Metaphysical Diversity, Overview.",
+          "Unit 2: Indian Epistemology — Knowledge, Sources of Knowledge (Pramanas), Perception (Pratyaksha), Inference (Anumana), Sabda (Testimony), Other Pramanas, Theories of Error, Nyaya Philosophy.",
+          "Unit 3: Ethics — Morality and Ethics, Significance of Ethics in Indian Philosophy, Rita, Hedonism of Materialists, Dharma, Karma, Moksha, Ethics of Renunciation, Nirvana, Pamcha Vratas, Purusharthas, Duties of a Student, Varna and Asrama, Ethics of Bhagavad-Gita, Nishkama Karma, Sthithaprajna."
         ],
         textbooks: [
           "Satishchandra Chatterjee & D.M. Datta — An Introduction to Indian Philosophy",
