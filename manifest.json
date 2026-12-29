@@ -1,6 +1,6 @@
 {
-  "name": "Mother Theresa Degree College Portal",
-  "short_name": "MTDC Portal",
+  "name": "Students",
+  "short_name": "Students",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
