@@ -1842,7 +1842,13 @@
           </div>
         </div>
 
-        <div class="admin-toolbar">
+        <div style="margin-bottom: 1rem;">
+       <button type="button" id="toggleStudentsTableBtn" class="btn btn-primary" onclick="toggleStudentsTable()">
+         Show Registered Students
+       </button>
+     </div>
+     <div id="studentsTableWrapper" class="hidden">
+     <div class="admin-toolbar">
           <div class="admin-filters">
             <input type="text" id="adminSearchInput" class="form-control" placeholder="Search by name, roll no, or email..." oninput="renderAdminTable()" />
             <select id="adminCourseFilter" class="form-control" onchange="renderAdminTable()">
@@ -1876,7 +1882,12 @@
             </table>
           </div>
         </div>
-
+        <tbody id="adminTableBody"></tbody>
+         </table>
+       </div>
+     </div>
+     </div>
+       
         <!-- =========================================================
              SEPARATE TABS: MID-1 & MID-2 PAGE  |  ATTENDANCE PAGE
              ========================================================= -->
@@ -4820,6 +4831,14 @@
     showToast("Network error while deleting student.", "error");
   }
 }
+
+    function toggleStudentsTable() {
+   const wrap = document.getElementById("studentsTableWrapper");
+   const btn = document.getElementById("toggleStudentsTableBtn");
+   if (!wrap || !btn) return;
+   const isHidden = wrap.classList.toggle("hidden");
+   btn.textContent = isHidden ? "Show Registered Students" : "Hide Registered Students";
+ }
     
     function renderAdminTable() {
       const students = cachedStudents;
