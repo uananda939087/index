@@ -4469,44 +4469,73 @@
       ).join("");
     }
 
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function uploadSubjectMaterial() {
       const courseId = document.getElementById("matCourseSelect").value;
       const subjectKey = document.getElementById("matSubjectSelect").value;
       const title = (document.getElementById("matTitleInput").value || "").trim();
       const urlInput = (document.getElementById("matUrlInput").value || "").trim();
+      const fileInput = document.getElementById("matFileInput");
+      const file = fileInput.files && fileInput.files[0];
 
       if (!title) {
         showToast("Please enter a material title.", "error");
         return;
       }
-      if (!urlInput) {
-        showToast("Anni mobiles lo kanipinchalante PDF Google Drive link paste cheyandi.", "error");
+      if (!file && !urlInput) {
+        showToast("Please choose a PDF file from mobile or paste a Drive link.", "error");
+        return;
+      }
+      if (file && file.size > 10 * 1024 * 1024) {
+        showToast("File too large! Please upload a PDF under 10 MB.", "error");
         return;
       }
 
-      const material = {
-        id: "mat_" + Date.now(),
-        courseId,
-        subjectKey,
-        title,
-        dataUrl: urlInput,
-        uploadedAt: new Date().toLocaleDateString()
-      };
-
       try {
-        showToast("Saving to Google Sheets...", "info");
+        showToast("Uploading material...", "info");
+        let fileData = "";
+        let fileName = "";
+        let mimeType = "";
+
+        if (file) {
+          fileData = await readFileAsBase64(file);
+          fileName = file.name;
+          mimeType = file.type || "application/pdf";
+        }
+
+        const material = {
+          id: "mat_" + Date.now(),
+          courseId,
+          subjectKey,
+          title,
+          dataUrl: urlInput,
+          fileData,
+          fileName,
+          mimeType,
+          uploadedAt: new Date().toLocaleDateString()
+        };
+
         const result = await apiPost({ action: "addMaterial", material });
         if (!result.ok) {
-          showToast("Failed to save material.", "error");
+          showToast(result.error || "Failed to save material.", "error");
           return;
         }
         document.getElementById("matTitleInput").value = "";
         document.getElementById("matUrlInput").value = "";
+        fileInput.value = "";
         await fetchMaterialsFromServer();
         renderMaterialsAdminTable();
-        showToast("Material saved! Now visible on all mobiles.", "success");
+        showToast("Material uploaded! Now visible on all mobiles.", "success");
       } catch (err) {
-        showToast("Network error while saving material.", "error");
+        showToast("Network error while uploading material.", "error");
       }
     }
 
