@@ -1627,7 +1627,15 @@
             <label for="regPassword">Password</label>
             <input type="password" id="regPassword" class="form-control" placeholder="Minimum 4 characters" minlength="4" required />
           </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Registration</button>
+          <button type="button" id="sendRegOtpBtn" class="btn btn-gold" style="width: 100%; margin-bottom: 0.75rem;" onclick="sendRegOTP()">Send Email OTP</button>
+
+          <div id="regOtpSection" class="hidden" style="margin-bottom: 0.9rem; padding: 0.9rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;">
+            <div class="form-group" style="margin-bottom: 0.65rem;">
+              <label for="regOtpInput">Enter 6-Digit Email OTP</label>
+              <input type="text" id="regOtpInput" class="form-control" placeholder="e.g., 123456" maxlength="6" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Verify OTP &amp; Complete Registration</button>
+          </div>
         </form>
         <div class="form-footer">
           Already registered? <a onclick="navigateTo('login')">Login here</a>
@@ -1656,6 +1664,32 @@
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Portal</button>
         </form>
+        <div style="text-align: right; margin-top: 0.65rem;">
+          <a href="javascript:void(0)" onclick="toggleForgotBox()" style="color: var(--royal); font-size: 0.86rem; font-weight: 600; text-decoration: none;">
+            Forgot Password?
+          </a>
+        </div>
+
+        <div id="forgotBox" class="hidden" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;">
+          <h4 style="color: var(--navy); margin-bottom: 0.65rem; font-size: 0.98rem;">Reset Password via Email OTP</h4>
+          <div class="form-group" style="margin-bottom: 0.65rem;">
+            <label for="resetEmail">Registered Email Address</label>
+            <input type="email" id="resetEmail" class="form-control" placeholder="Enter your registered email" />
+          </div>
+          <button type="button" id="sendResetOtpBtn" class="btn btn-gold btn-sm" style="width: 100%;" onclick="sendResetOTP()">Send Reset OTP</button>
+
+          <div id="resetOtpSection" class="hidden" style="margin-top: 0.85rem;">
+            <div class="form-group" style="margin-bottom: 0.65rem;">
+              <label for="resetOtpInput">Enter 6-Digit OTP</label>
+              <input type="text" id="resetOtpInput" class="form-control" placeholder="123456" maxlength="6" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0.65rem;">
+              <label for="newPasswordInput">New Password</label>
+              <input type="password" id="newPasswordInput" class="form-control" placeholder="Minimum 4 characters" minlength="4" />
+            </div>
+            <button type="button" id="updatePassBtn" class="btn btn-success btn-sm" style="width: 100%;" onclick="submitNewPassword()">Update Password</button>
+          </div>
+        </div>
         <div class="form-footer">
           New student? <a onclick="navigateTo('register')">Register an account</a>
         </div>
@@ -3151,9 +3185,8 @@
     /* ---------------------------------------------------------
        6. STUDENT REGISTRATION & LOGIN
        --------------------------------------------------------- */
-    document.getElementById("registerForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const btn = this.querySelector('button[type="submit"]');
+    async function sendRegOTP() {
+      const btn = document.getElementById("sendRegOtpBtn");
       const name = document.getElementById("regName").value.trim();
       const roll = document.getElementById("regRoll").value.trim().toUpperCase();
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
@@ -3166,37 +3199,141 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "Registering...";
+      btn.textContent = "Sending OTP...";
+
+      try {
+        const result = await apiPost({ action: "sendRegOTP", roll, name, email });
+        if (result.status === "error") {
+          showToast(result.message || "Failed to send OTP.", "error");
+          return;
+        }
+        document.getElementById("regOtpSection").classList.remove("hidden");
+        showToast(result.message || "OTP sent to your email!", "success");
+      } catch (err) {
+        showToast("Network error while sending OTP.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Resend Email OTP";
+      }
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const name = document.getElementById("regName").value.trim();
+      const roll = document.getElementById("regRoll").value.trim().toUpperCase();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const course = document.getElementById("regCourse").value;
+      const password = document.getElementById("regPassword").value;
+      const otp = document.getElementById("regOtpInput").value.trim();
+
+      if (!otp) {
+        showToast("Please enter the 6-digit OTP sent to your email.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
 
       try {
         const result = await apiPost({
-          action: "register",
-          student: {
-            name,
-            roll,
-            email,
-            course,
-            password,
-            registeredAt: new Date().toLocaleString()
-          }
+          action: "verifyRegOTP",
+          name,
+          roll,
+          email,
+          course,
+          password,
+          otp,
+          registeredAt: new Date().toLocaleString()
         });
 
-        if (!result.ok) {
-          showToast(result.error || "Registration failed.", "error");
+        if (result.status === "error") {
+          showToast(result.message || "Invalid or expired OTP.", "error");
           return;
         }
 
         this.reset();
+        document.getElementById("regOtpSection").classList.add("hidden");
+        document.getElementById("sendRegOtpBtn").textContent = "Send Email OTP";
         showToast("Registration successful! Please login with your credentials.", "success");
         navigateTo("login");
       } catch (err) {
         showToast("Network error. Please try again.", "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Complete Registration";
+        btn.textContent = "Verify OTP & Complete Registration";
       }
     });
 
+    function toggleForgotBox() {
+      document.getElementById("forgotBox").classList.toggle("hidden");
+    }
+
+    async function sendResetOTP() {
+      const btn = document.getElementById("sendResetOtpBtn");
+      const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      if (!email) {
+        showToast("Please enter your registered email address.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Sending OTP...";
+
+      try {
+        const result = await apiPost({ action: "sendResetOTP", email });
+        if (result.status === "error") {
+          showToast(result.message || "Email not registered.", "error");
+          return;
+        }
+        document.getElementById("resetOtpSection").classList.remove("hidden");
+        showToast(result.message || "Reset OTP sent to your email!", "success");
+      } catch (err) {
+        showToast("Network error while sending reset OTP.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Resend Reset OTP";
+      }
+    }
+
+    async function submitNewPassword() {
+      const btn = document.getElementById("updatePassBtn");
+      const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      const otp = document.getElementById("resetOtpInput").value.trim();
+      const newPassword = document.getElementById("newPasswordInput").value;
+
+      if (!otp || newPassword.length < 4) {
+        showToast("Enter valid OTP and new password (min 4 chars).", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        const result = await apiPost({
+          action: "resetPassword",
+          email,
+          otp,
+          newPassword
+        });
+        if (result.status === "error") {
+          showToast(result.message || "Invalid or expired OTP.", "error");
+          return;
+        }
+        showToast(result.message || "Password updated successfully!", "success");
+        document.getElementById("forgotBox").classList.add("hidden");
+        document.getElementById("resetOtpSection").classList.add("hidden");
+        document.getElementById("resetEmail").value = "";
+        document.getElementById("resetOtpInput").value = "";
+        document.getElementById("newPasswordInput").value = "";
+      } catch (err) {
+        showToast("Network error while updating password.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Password";
+      }
+    }
     document.getElementById("loginForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       const btn = this.querySelector('button[type="submit"]');
