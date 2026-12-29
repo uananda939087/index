@@ -1764,6 +1764,33 @@
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">Access Admin Dashboard</button>
         </form>
+        <div style="text-align: right; margin-top: 0.65rem;">
+          <a href="javascript:void(0)" onclick="toggleAdminResetBox()" style="color: var(--royal); font-size: 0.86rem; font-weight: 600; text-decoration: none;">
+            Forgot / Change Admin Password?
+          </a>
+        </div>
+
+        <div id="adminResetBox" class="hidden" style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;">
+          <h4 style="color: var(--navy); margin-bottom: 0.5rem; font-size: 0.96rem;">Verify via Admin Email OTP</h4>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem;">OTP will be sent only to the registered Admin Gmail.</p>
+          <button type="button" id="sendAdminOtpBtn" class="btn btn-gold btn-sm" style="width: 100%;" onclick="sendAdminResetOTP()">Send OTP to Admin Mail</button>
+
+          <div id="adminOtpSection" class="hidden" style="margin-top: 0.85rem;">
+            <div class="form-group" style="margin-bottom: 0.6rem;">
+              <label for="adminOtpInput">Enter 6-Digit OTP</label>
+              <input type="text" id="adminOtpInput" class="form-control" placeholder="123456" maxlength="6" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0.6rem;">
+              <label for="newAdminUserInput">New Username (Optional)</label>
+              <input type="text" id="newAdminUserInput" class="form-control" placeholder="Leave blank to keep current" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0.6rem;">
+              <label for="newAdminPassInput">New Password</label>
+              <input type="password" id="newAdminPassInput" class="form-control" placeholder="Minimum 6 characters" minlength="6" />
+            </div>
+            <button type="button" id="updateAdminPassBtn" class="btn btn-success btn-sm" style="width: 100%;" onclick="submitAdminPasswordUpdate()">Update Admin Password</button>
+          </div>
+        </div>
       </div>
 
       <!-- Admin Dashboard Content -->
@@ -3728,20 +3755,91 @@
     /* ---------------------------------------------------------
        9. ADMIN AUTH, SEPARATE MID & ATTENDANCE PAGES
        --------------------------------------------------------- */
-    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+    document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
       e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
       const user = document.getElementById("adminUser").value.trim();
       const pass = document.getElementById("adminPass").value;
 
-      if (user === "admin" && pass === "admin123") {
-        localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true");
-        this.reset();
-        showToast("Admin login successful.", "success");
-        renderAdminView();
-      } else {
-        showToast("Invalid admin credentials. Try admin / admin123.", "error");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+
+      try {
+        const result = await apiPost({ action: "adminLogin", user, pass });
+        if (result.ok) {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true");
+          this.reset();
+          showToast("Admin login successful.", "success");
+          renderAdminView();
+        } else {
+          showToast(result.error || "Invalid admin credentials.", "error");
+        }
+      } catch (err) {
+        showToast("Network error. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Access Admin Dashboard";
       }
     });
+
+    function toggleAdminResetBox() {
+      document.getElementById("adminResetBox").classList.toggle("hidden");
+    }
+
+    async function sendAdminResetOTP() {
+      const btn = document.getElementById("sendAdminOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending OTP...";
+
+      try {
+        const result = await apiPost({ action: "sendAdminOTP" });
+        if (result.ok) {
+          document.getElementById("adminOtpSection").classList.remove("hidden");
+          showToast(result.message || "OTP sent to Admin email!", "success");
+        } else {
+          showToast(result.message || "Failed to send OTP.", "error");
+        }
+      } catch (err) {
+        showToast("Network error while sending OTP.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Resend OTP to Admin Mail";
+      }
+    }
+
+    async function submitAdminPasswordUpdate() {
+      const btn = document.getElementById("updateAdminPassBtn");
+      const otp = document.getElementById("adminOtpInput").value.trim();
+      const newUser = document.getElementById("newAdminUserInput").value.trim();
+      const newPass = document.getElementById("newAdminPassInput").value;
+
+      if (!otp || newPass.length < 6) {
+        showToast("Enter 6-digit OTP and new password (min 6 chars).", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        const result = await apiPost({ action: "updateAdminPassword", otp, newUser, newPass });
+        if (result.ok) {
+          showToast(result.message || "Admin password updated!", "success");
+          document.getElementById("adminResetBox").classList.add("hidden");
+          document.getElementById("adminOtpSection").classList.add("hidden");
+          document.getElementById("adminOtpInput").value = "";
+          document.getElementById("newAdminUserInput").value = "";
+          document.getElementById("newAdminPassInput").value = "";
+        } else {
+          showToast(result.message || "Invalid or expired OTP.", "error");
+        }
+      } catch (err) {
+        showToast("Network error while updating password.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Admin Password";
+      }
+    }
 
     function adminLogout() {
       localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
