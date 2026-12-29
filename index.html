@@ -1556,6 +1556,19 @@
         </div>
       </div>
 
+      <!-- Student Notifications Dashboard (Exam Fees & Updates) -->
+      <div class="resources-section" style="margin-top: 2rem;">
+        <div class="resources-heading">
+          <h3>Notifications &amp; Exam Updates</h3>
+          <p>Click any notification below to view the full exam fee or exam schedule notice.</p>
+        </div>
+        <div id="homeNotificationsGrid" class="overview-grid">
+          <div class="info-card" style="text-align: center; color: var(--text-muted);">
+            Loading notifications...
+          </div>
+        </div>
+      </div>
+      
       <!-- Academic Resources & External Links -->
       <div class="resources-section">
         <div class="resources-heading">
@@ -2027,7 +2040,52 @@
             </div>
           </div>
         </div>
-        
+        <!-- ADMIN NOTIFICATIONS (EXAM FEES & UPDATES IMAGE UPLOAD) -->
+        <div class="marks-sheet-section" style="border-top-color: #d97706;">
+          <div class="section-heading" style="margin-bottom: 0.4rem;">
+            <div>
+              <h2 style="font-size: 1.3rem;">Notifications Upload (Exam Fees &amp; Updates)</h2>
+              <p>Upload an exam fee / exam update notice image. Students will see it in the Notifications dashboard on the Home page.</p>
+            </div>
+          </div>
+
+          <div class="marks-controls">
+            <div class="marks-control-group">
+              <label for="notifTitleInput">Notification Title</label>
+              <input type="text" id="notifTitleInput" class="form-control" placeholder="e.g., IV Sem Exam Fee Notice" />
+            </div>
+            <div class="marks-control-group">
+              <label for="notifFileInput">Choose Image (Phone / PC)</label>
+              <input type="file" id="notifFileInput" class="form-control" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="marks-controls" style="margin-top: 0;">
+            <div class="marks-control-group" style="flex: 2;">
+              <label for="notifUrlInput">OR Paste Image Link (Google Drive / GitHub Image URL)</label>
+              <input type="url" id="notifUrlInput" class="form-control" placeholder="https://..." />
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button type="button" id="uploadNotifBtn" class="btn btn-gold" onclick="uploadNotificationImage()">Publish Notification</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="admin-table" style="min-width: 600px;">
+                <thead>
+                  <tr>
+                    <th>Preview</th>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminNotificationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
         <!-- Lecturer Photo Manager -->
         <div class="photo-manager-section">
           <div class="section-heading" style="margin-bottom: 0.5rem;">
@@ -2089,7 +2147,25 @@
       </div>
     </div>
   </div>
-
+  <!-- NOTIFICATION FULL IMAGE MODAL -->
+  <div id="notifModal" class="modal-backdrop" onclick="if(event.target === this) closeNotifModal()">
+    <div class="modal-box" style="max-width: 820px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="notifModalTitle">Notification</h3>
+          <p id="notifModalDate">Exam Update</p>
+        </div>
+        <button class="modal-close" onclick="closeNotifModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; background: #0f172a; padding: 1rem;">
+        <img id="notifModalImg" src="" alt="Notification Notice" style="max-width: 100%; max-height: 70vh; border-radius: 8px; object-fit: contain;" />
+      </div>
+      <div class="modal-footer">
+        <a id="notifModalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Full Size</a>
+        <button class="btn btn-primary" onclick="closeNotifModal()">Close</button>
+      </div>
+    </div>
+  </div>
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container"></div>
 
@@ -3885,6 +3961,7 @@
         renderAdminTable();
         populateSectionSelectors();
         initMaterialUploader();
+        fetchNotificationsFromServer();
         renderFacultyPhotoManager();
       } else {
         loginBox.classList.remove("hidden");
@@ -4455,6 +4532,179 @@
       `).join("");
     }
 
+    /* ---------------- NOTIFICATIONS (EXAM FEES & UPDATES IMAGES) ---------------- */
+    let cachedNotifications = [];
+
+    function normalizeDriveImageUrl(url) {
+      if (!url) return "";
+      const match = String(url).match(/\/file\/d\/([^/]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1200`;
+      }
+      return url;
+    }
+
+    async function fetchNotificationsFromServer() {
+      try {
+        const res = await fetch(`${API_URL}?action=listNotifications`);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.notifications)) {
+          cachedNotifications = data.notifications;
+        }
+      } catch (err) {
+        console.error("Failed to fetch notifications:", err);
+      }
+      renderHomeNotifications();
+      renderAdminNotificationsTable();
+      return cachedNotifications;
+    }
+
+    function renderHomeNotifications() {
+      const grid = document.getElementById("homeNotificationsGrid");
+      if (!grid) return;
+      if (!cachedNotifications.length) {
+        grid.innerHTML = `<div class="info-card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">No new notifications at the moment.</div>`;
+        return;
+      }
+
+      grid.innerHTML = cachedNotifications.map(n => {
+        const imgSrc = normalizeDriveImageUrl(n.imageUrl);
+        return `
+          <div class="info-card" style="cursor: pointer; border-top: 4px solid var(--gold); padding: 1rem;" onclick="openNotifModal('${escapeAttr(n.id)}')">
+            <div style="width: 100%; height: 150px; border-radius: 8px; overflow: hidden; background: #f1f5f9; margin-bottom: 0.85rem; border: 1px solid var(--border);">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(n.title)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.25rem;">${escapeHtml(n.title)}</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">Posted: ${escapeHtml(n.date || "")}</p>
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--royal);">View Full Notice →</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminNotificationsTable() {
+      const tbody = document.getElementById("adminNotificationsBody");
+      if (!tbody) return;
+      if (!cachedNotifications.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:1.25rem; color:var(--text-muted);">No notifications uploaded yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = cachedNotifications.map(n => {
+        const imgSrc = normalizeDriveImageUrl(n.imageUrl);
+        return `
+          <tr>
+            <td><img src="${escapeHtml(imgSrc)}" alt="" style="width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);" /></td>
+            <td><strong>${escapeHtml(n.title)}</strong></td>
+            <td>${escapeHtml(n.date || "")}</td>
+            <td>
+              <button class="btn btn-primary btn-sm" onclick="openNotifModal('${escapeAttr(n.id)}')">View</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteNotification('${escapeAttr(n.id)}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openNotifModal(id) {
+      const n = cachedNotifications.find(item => item.id === id);
+      if (!n) return;
+      const imgSrc = normalizeDriveImageUrl(n.imageUrl);
+      document.getElementById("notifModalTitle").textContent = n.title;
+      document.getElementById("notifModalDate").textContent = `Posted on: ${n.date || ""}`;
+      document.getElementById("notifModalImg").src = imgSrc;
+      document.getElementById("notifModalOpenBtn").href = n.imageUrl || imgSrc;
+      document.getElementById("notifModal").classList.add("open");
+    }
+
+    function closeNotifModal() {
+      document.getElementById("notifModal").classList.remove("open");
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const maxW = 700;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.55));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadNotificationImage() {
+      const btn = document.getElementById("uploadNotifBtn");
+      const title = (document.getElementById("notifTitleInput").value || "").trim();
+      const urlInput = (document.getElementById("notifUrlInput").value || "").trim();
+      const fileInput = document.getElementById("notifFileInput");
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!title) {
+        showToast("Please enter a notification title.", "error");
+        return;
+      }
+      if (!urlInput && !file) {
+        showToast("Please choose an image or paste an image link.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+
+      try {
+        let finalImageUrl = urlInput;
+        if (!finalImageUrl && file) {
+          finalImageUrl = await compressImageToDataUrl(file);
+        }
+
+        const notification = {
+          id: "notif_" + Date.now(),
+          title,
+          imageUrl: finalImageUrl,
+          date: new Date().toLocaleDateString()
+        };
+
+        const result = await apiPost({ action: "addNotification", notification });
+        if (!result.ok) {
+          showToast("Failed to save notification.", "error");
+          return;
+        }
+
+        document.getElementById("notifTitleInput").value = "";
+        document.getElementById("notifUrlInput").value = "";
+        fileInput.value = "";
+        await fetchNotificationsFromServer();
+        showToast("Notification published to Home page!", "success");
+      } catch (err) {
+        showToast("Error uploading image. Try pasting a Google Drive link.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Notification";
+      }
+    }
+
+    async function deleteNotification(id) {
+      if (!confirm("Delete this notification?")) return;
+      try {
+        await apiPost({ action: "deleteNotification", id });
+        await fetchNotificationsFromServer();
+        showToast("Notification deleted.", "info");
+      } catch (err) {
+        showToast("Failed to delete notification.", "error");
+      }
+    }
+    
     /* ---------------- PHOTO MANAGER & ADMIN TABLE ---------------- */
     function renderFacultyPhotoManager() {
       const grid = document.getElementById("facultyPhotoManagerGrid");
@@ -4685,6 +4935,7 @@
       populateCourseDropdowns();
       updateHeaderUI();
       fetchMaterialsFromServer();
+      fetchNotificationsFromServer();
     }
 
     window.addEventListener("DOMContentLoaded", init);
