@@ -3377,7 +3377,7 @@
       btn.textContent = "Sending OTP...";
 
       try {
-        const result = await apiPost({ action: "sendRegOTP", roll, name, email });
+        const result = await apiPost({ action: "sendRegOTP", roll, name, email, course });
         if (result.status === "error") {
           showToast(result.message || "Failed to send OTP.", "error");
           return;
