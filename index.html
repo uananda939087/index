@@ -1986,6 +1986,27 @@
               <label for="attStudentSearch">Search Student</label>
               <input type="text" id="attStudentSearch" class="form-control" placeholder="Search by HT No or Name..." oninput="renderAttTable()" disabled />
             </div>
+            <div class="marks-control-group">
+              <label for="attMonthSelect">Select Month</label>
+              <select id="attMonthSelect" class="form-control" onchange="renderAttTable()" disabled>
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="attWorkingDays">Working Days (Month)</label>
+              <input type="number" id="attWorkingDays" class="form-control" placeholder="e.g., 24" min="1" max="31" oninput="onWorkingDaysChange(this.value)" disabled />
+            </div>
           </div>
 
           <div id="attContentArea">
@@ -4235,12 +4256,14 @@
       showToast("MID-1 & MID-2 sheet downloaded!", "success");
     }
 
-    /* ---------------- PAGE 2: ATTENDANCE LOGIC ---------------- */
+    /* ---------------- PAGE 2: ATTENDANCE LOGIC (MONTH + WORKING DAYS + AUTO %) ---------------- */
     function onAttSectionChange() {
       const section = document.getElementById("attSectionSelect").value;
       const lecSel = document.getElementById("attLecturerSelect");
       const subSel = document.getElementById("attSubjectSelect");
       const search = document.getElementById("attStudentSearch");
+      const monthSel = document.getElementById("attMonthSelect");
+      const workDaysInp = document.getElementById("attWorkingDays");
       const area = document.getElementById("attContentArea");
 
       if (!section) {
@@ -4249,6 +4272,8 @@
         lecSel.disabled = true;
         subSel.disabled = true;
         search.disabled = true;
+        monthSel.disabled = true;
+        workDaysInp.disabled = true;
         area.innerHTML = `<div class="empty-prompt">Please select a <strong>Student Section</strong> above to display the lecturer list and student data.</div>`;
         return;
       }
@@ -4259,6 +4284,8 @@
       ).join("");
       lecSel.disabled = false;
       search.disabled = false;
+      monthSel.disabled = false;
+      workDaysInp.disabled = false;
       onAttLecturerChange();
     }
 
@@ -4286,7 +4313,25 @@
       const sec = document.getElementById("attSectionSelect").value;
       const lec = document.getElementById("attLecturerSelect").value;
       const sub = document.getElementById("attSubjectSelect").value;
-      return `${sec}__${lec}__${sub}`;
+      const month = document.getElementById("attMonthSelect").value || "January";
+      return `${sec}__${lec}__${sub}__${month}`;
+    }
+
+    function calcAttPercent(presentDays, workingDays) {
+      const w = Number(workingDays);
+      if (presentDays === "" || presentDays === null || presentDays === undefined || !w || w <= 0) return "";
+      const p = Number(presentDays);
+      if (!Number.isFinite(p) || p < 0) return "";
+      return ((p / w) * 100).toFixed(2) + "%";
+    }
+
+    function onWorkingDaysChange(val) {
+      const store = getStore(STORAGE_KEYS.ATTENDANCE);
+      const key = getAttSheetKey();
+      if (!store[key]) store[key] = { workingDays: "", students: {} };
+      store[key].workingDays = val;
+      setStore(STORAGE_KEYS.ATTENDANCE, store);
+      renderAttTable();
     }
 
     function renderAttTable() {
@@ -4297,15 +4342,20 @@
       const roster = SECTION_ROSTERS[section] || [];
       const lecId = document.getElementById("attLecturerSelect").value;
       const subKey = document.getElementById("attSubjectSelect").value;
+      const month = document.getElementById("attMonthSelect").value || "January";
       const query = (document.getElementById("attStudentSearch").value || "").trim().toLowerCase();
       const lecMap = getCourseLecturerMap(section);
       const entry = lecMap.get(lecId);
       const subObj = entry ? entry.subjects.find(s => s.key === subKey) : null;
 
       const store = getStore(STORAGE_KEYS.ATTENDANCE);
-      const sheetData = store[getAttSheetKey()] || {};
-      const updatedCount = Object.values(sheetData).filter(val => val !== "" && val !== undefined).length;
+      const sheetObj = store[getAttSheetKey()] || { workingDays: "", students: {} };
+      const workingDays = sheetObj.workingDays ?? "";
+      const studentsData = sheetObj.students || {};
 
+      document.getElementById("attWorkingDays").value = workingDays;
+
+      const updatedCount = Object.values(studentsData).filter(val => val !== "" && val !== undefined).length;
       const filtered = roster.filter(st =>
         !query || st.htno.toLowerCase().includes(query) || st.name.toLowerCase().includes(query)
       );
@@ -4314,6 +4364,8 @@
         <div class="marks-meta-bar">
           <div>
             <strong>Section:</strong> ${escapeHtml(section)} &nbsp;|&nbsp;
+            <strong>Month:</strong> ${escapeHtml(month)} &nbsp;|&nbsp;
+            <strong>Working Days:</strong> ${escapeHtml(workingDays || "Not Set")} &nbsp;|&nbsp;
             <strong>Lecturer:</strong> ${escapeHtml(entry ? entry.faculty.name : "")} &nbsp;|&nbsp;
             <strong>Subject:</strong> ${escapeHtml(subObj ? subObj.name : subKey)}
           </div>
@@ -4321,31 +4373,36 @@
         </div>
         <div class="table-card">
           <div class="table-responsive">
-            <table class="admin-table" style="min-width: 600px;">
+            <table class="admin-table" style="min-width: 720px;">
               <thead>
                 <tr>
                   <th style="width: 65px;">S.No</th>
-                  <th style="width: 150px;">HT NO</th>
+                  <th style="width: 140px;">HT NO</th>
                   <th>Name of the Student</th>
-                  <th style="width: 160px; text-align: center;">Attendance (%)</th>
+                  <th style="width: 130px; text-align: center;">Working Days</th>
+                  <th style="width: 140px; text-align: center;">Present Days</th>
+                  <th style="width: 150px; text-align: center; background: #dbeafe; color: var(--navy);">Attendance (%)</th>
                 </tr>
               </thead>
               <tbody>
       `;
 
       if (!filtered.length) {
-        html += `<tr><td colspan="4" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No matching students found.</td></tr>`;
+        html += `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">No matching students found.</td></tr>`;
       } else {
         html += filtered.map(st => {
-          const val = sheetData[st.htno] ?? "";
+          const present = studentsData[st.htno] ?? "";
+          const pct = calcAttPercent(present, workingDays);
           return `
             <tr>
               <td><strong>${st.sno}</strong></td>
               <td><code>${escapeHtml(st.htno)}</code></td>
               <td>${escapeHtml(st.name)}</td>
+              <td style="text-align: center; font-weight: 700; color: var(--text-muted);">${escapeHtml(workingDays || "—")}</td>
               <td style="text-align: center;">
-                <input type="number" class="marks-input" placeholder="%" min="0" max="100" value="${escapeAttr(val)}" oninput="updateAttCell('${escapeAttr(st.htno)}', this.value)" />
+                <input type="number" class="marks-input" placeholder="Days" min="0" max="${escapeAttr(workingDays || 31)}" value="${escapeAttr(present)}" oninput="updateAttCell('${escapeAttr(st.htno)}', this.value)" />
               </td>
+              <td style="text-align: center; font-weight: 800; color: var(--royal); background: #eff6ff;" id="attPct_${escapeAttr(st.htno)}">${pct || "—"}</td>
             </tr>
           `;
         }).join("");
@@ -4358,9 +4415,16 @@
     function updateAttCell(htno, value) {
       const store = getStore(STORAGE_KEYS.ATTENDANCE);
       const key = getAttSheetKey();
-      if (!store[key]) store[key] = {};
-      store[key][htno] = value;
+      if (!store[key]) store[key] = { workingDays: document.getElementById("attWorkingDays").value || "", students: {} };
+      if (!store[key].students) store[key].students = {};
+      store[key].students[htno] = value;
       setStore(STORAGE_KEYS.ATTENDANCE, store);
+
+      const pctCell = document.getElementById(`attPct_${htno}`);
+      if (pctCell) {
+        const pct = calcAttPercent(value, store[key].workingDays);
+        pctCell.textContent = pct || "—";
+      }
     }
 
     function saveAttendance(showMsg) {
@@ -4381,7 +4445,7 @@
       delete store[getAttSheetKey()];
       setStore(STORAGE_KEYS.ATTENDANCE, store);
       renderAttTable();
-      showToast("Cleared attendance sheet.", "info");
+      showToast("Cleared attendance sheet for this month.", "info");
     }
 
     function downloadAttendanceCSV() {
@@ -4392,27 +4456,39 @@
       }
       const lecId = document.getElementById("attLecturerSelect").value;
       const subKey = document.getElementById("attSubjectSelect").value;
+      const month = document.getElementById("attMonthSelect").value || "January";
       const entry = getCourseLecturerMap(sec).get(lecId);
       const subObj = entry ? entry.subjects.find(s => s.key === subKey) : null;
-      const sheetData = getStore(STORAGE_KEYS.ATTENDANCE)[getAttSheetKey()] || {};
+      const sheetObj = getStore(STORAGE_KEYS.ATTENDANCE)[getAttSheetKey()] || { workingDays: "", students: {} };
+      const workingDays = sheetObj.workingDays ?? "";
+      const studentsData = sheetObj.students || {};
       const roster = SECTION_ROSTERS[sec] || [];
       const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 
       const lines = [
         csvEsc("MOTHER THERESA DEGREE COLLEGE, PALAMANER"),
-        [csvEsc(`Section: ${sec}`), csvEsc(`Subject: ${subObj ? subObj.name : subKey}`), csvEsc(`Lecturer: ${entry ? entry.faculty.name : ""}`)].join(","),
+        [
+          csvEsc(`Section: ${sec}`),
+          csvEsc(`Month: ${month}`),
+          csvEsc(`Working Days: ${workingDays}`),
+          csvEsc(`Subject: ${subObj ? subObj.name : subKey}`),
+          csvEsc(`Lecturer: ${entry ? entry.faculty.name : ""}`)
+        ].join(","),
         "",
-        ["S.No", "HT NO", "Name of the Student", "Attendance (%)"].map(csvEsc).join(",")
+        ["S.No", "HT NO", "Name of the Student", "Working Days", "Present Days", "Attendance (%)"].map(csvEsc).join(",")
       ];
       roster.forEach(st => {
-        const val = sheetData[st.htno] ?? "";
-        lines.push([st.sno, st.htno, st.name, val].map(csvEsc).join(","));
+        const present = studentsData[st.htno] ?? "";
+        const pct = calcAttPercent(present, workingDays);
+        lines.push([st.sno, st.htno, st.name, workingDays, present, pct].map(csvEsc).join(","));
       });
 
-      triggerCsvDownload(lines.join("\n"), `${sec.replace(/\s+/g, "_")}_ATTENDANCE_${subKey.replace(/[^a-zA-Z0-9]+/g, "_")}.csv`);
-      showToast("Attendance sheet downloaded!", "success");
+      triggerCsvDownload(
+        lines.join("\n"),
+        `${sec.replace(/\s+/g, "_")}_${month}_ATTENDANCE_${subKey.replace(/[^a-zA-Z0-9]+/g, "_")}.csv`
+      );
+      showToast(`${month} attendance sheet downloaded!`, "success");
     }
-
     function triggerCsvDownload(csvText, fileName) {
       const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
