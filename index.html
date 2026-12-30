@@ -1628,6 +1628,16 @@
             <label for="regRoll">Roll Number</label>
             <input type="text" id="regRoll" class="form-control" placeholder="e.g., 25MTDC001" required />
           </div>
+          <div class="form-group" style="text-align: center; background: #f8fafc; padding: 0.75rem; border-radius: 8px; border: 1px dashed #cbd5e1;">
+            <label style="margin-bottom: 0.5rem;">Capture Profile Photo (Camera)</label>
+            <video id="regCameraVideo" autoplay playsinline style="width: 100%; max-width: 240px; border-radius: 8px; display: none; margin: 0 auto 0.5rem;"></video>
+            <canvas id="regCameraCanvas" style="display: none;"></canvas>
+            <img id="regCapturedImg" src="" alt="Captured Photo" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; display: none; margin: 0 auto 0.5rem; border: 2px solid var(--royal);" />
+            <div style="display: flex; gap: 0.5rem; justify-content: center;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="startRegCamera()">Open Camera</button>
+              <button type="button" id="capturePhotoBtn" class="btn btn-gold btn-sm hidden" onclick="captureRegPhoto()">Take Photo</button>
+            </div>
+          </div>
           <div class="form-group">
             <label for="regEmail">Email Address</label>
             <input type="email" id="regEmail" class="form-control" placeholder="student@mtdc.edu.in" required />
@@ -2195,6 +2205,31 @@
       <div class="modal-footer">
         <a id="notifModalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Full Size</a>
         <button class="btn btn-primary" onclick="closeNotifModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT MARKS & PROFILE PHOTO MODAL -->
+  <div id="studentMarksModal" class="modal-backdrop" onclick="if(event.target === this) document.getElementById('studentMarksModal').classList.remove('open')">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="smName">Student Profile &amp; Marks</h3>
+          <p id="smMeta">MID-1 &amp; MID-2 Subject-wise Marks</p>
+        </div>
+        <button class="modal-close" onclick="document.getElementById('studentMarksModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">
+          <img id="smProfileImg" src="" alt="Profile" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid var(--royal); background:#e2e8f0;" />
+          <div>
+            <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+              Change Profile Photo
+              <input type="file" accept="image/*" capture="user" style="display:none;" onchange="changeStudentProfilePhoto(this)" />
+            </label>
+          </div>
+        </div>
+        <div id="smMarksContainer" style="font-size:0.9rem; color:var(--text-muted);">Loading marks...</div>
       </div>
     </div>
   </div>
@@ -3302,11 +3337,16 @@
 
       if (student) {
         navCoursesBtn.classList.remove("hidden");
+        const avatarSrc = student.photo || "";
+        const avatarTag = avatarSrc
+          ? `<img src="${escapeHtml(avatarSrc)}" alt="Photo" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid #fff;" />`
+          : `<span class="user-dot"></span>`;
         statusArea.innerHTML = `
-          <div class="user-pill">
-            <span class="user-dot"></span>
+          <div class="user-pill" style="cursor:pointer;" onclick="openStudentMarksModal()" title="View Marks & Profile">
+            ${avatarTag}
             <span>${escapeHtml(student.name)} (${escapeHtml(student.course)})</span>
           </div>
+          <button class="nav-btn" style="background:#d97706; color:#fff; padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="openStudentMarksModal()">Marks</button>
           <button class="nav-btn logout-btn" onclick="studentLogout()">Logout</button>
         `;
       } else {
@@ -5053,6 +5093,95 @@
 
       adminFilter.innerHTML = `<option value="ALL">All Courses</option>` +
         COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+    }
+    let regCameraStream = null;
+    let regCapturedPhotoBase64 = "";
+
+    async function startRegCamera() {
+      const video = document.getElementById("regCameraVideo");
+      const capBtn = document.getElementById("capturePhotoBtn");
+      try {
+        regCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        video.srcObject = regCameraStream;
+        video.style.display = "block";
+        capBtn.classList.remove("hidden");
+      } catch (err) {
+        showToast("Camera permission deny ayyindhi. Allow chesi malli try cheyandi.", "error");
+      }
+    }
+
+    function captureRegPhoto() {
+      const video = document.getElementById("regCameraVideo");
+      const canvas = document.getElementById("regCameraCanvas");
+      const img = document.getElementById("regCapturedImg");
+      canvas.width = 200;
+      canvas.height = 200;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, 200, 200);
+      regCapturedPhotoBase64 = canvas.toDataURL("image/jpeg", 0.6);
+      img.src = regCapturedPhotoBase64;
+      img.style.display = "block";
+      if (regCameraStream) {
+        regCameraStream.getTracks().forEach(t => t.stop());
+      }
+      video.style.display = "none";
+      document.getElementById("capturePhotoBtn").classList.add("hidden");
+      showToast("Photo captured!", "success");
+    }
+
+    async function changeStudentProfilePhoto(fileInput) {
+      const file = fileInput.files && fileInput.files[0];
+      const student = getCurrentStudent();
+      if (!file || !student) return;
+      const compressed = await compressImageToDataUrl(file);
+      const res = await apiPost({ action: "updatePhoto", roll: student.roll, photo: compressed });
+      if (res.ok) {
+        student.photo = compressed;
+        localStorage.setItem(STORAGE_KEYS.CURRENT_STUDENT, JSON.stringify(student));
+        document.getElementById("smProfileImg").src = compressed;
+        updateHeaderUI();
+        showToast("Profile photo updated!", "success");
+      } else {
+        showToast("Failed to update photo.", "error");
+      }
+    }
+
+    async function openStudentMarksModal() {
+      const student = getCurrentStudent();
+      if (!student) return;
+      document.getElementById("smName").textContent = student.name;
+      document.getElementById("smMeta").textContent = `HT No: ${student.roll} • ${student.course}`;
+      document.getElementById("smProfileImg").src = student.photo || "";
+      document.getElementById("studentMarksModal").classList.add("open");
+      const box = document.getElementById("smMarksContainer");
+      box.innerHTML = "Loading MID-1 & MID-2 marks...";
+
+      try {
+        const res = await fetch(`${API_URL}?action=getStudentDashboard&htno=${encodeURIComponent(student.roll)}`);
+        const data = await res.json();
+        if (!data.ok || !data.marks || !data.marks.length) {
+          box.innerHTML = "No marks uploaded yet by your lecturers.";
+          return;
+        }
+        box.innerHTML = `
+          <table class="admin-table" style="min-width:100%;">
+            <thead>
+              <tr><th>Subject</th><th>MID-1 (50)</th><th>MID-2 (50)</th></tr>
+            </thead>
+            <tbody>
+              ${data.marks.map(m => `
+                <tr>
+                  <td><strong>${escapeHtml(m.subject)}</strong></td>
+                  <td>${escapeHtml(m.mid1 || "—")}</td>
+                  <td>${escapeHtml(m.mid2 || "—")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        box.innerHTML = "Failed to load marks.";
+      }
     }
 
     function init() {
