@@ -2218,11 +2218,12 @@
       <div class="modal-body">
         <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">
           <img id="smProfileImg" src="" alt="Profile" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid var(--royal); background:#e2e8f0;" />
-          <div>
-            <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
-              Change Profile Photo
-              <input type="file" accept="image/*" capture="user" style="display:none;" onchange="changeStudentProfilePhoto(this)" />
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <label class="btn btn-primary btn-sm" style="margin:0; cursor:pointer;">
+              Upload / Change Photo
+              <input type="file" accept="image/*" style="display:none;" onchange="changeStudentProfilePhoto(this)" />
             </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudentProfilePhoto()">Delete Photo</button>
           </div>
         </div>
         <div id="smMarksContainer" style="font-size:0.9rem; color:var(--text-muted);">Loading marks...</div>
@@ -4236,14 +4237,39 @@
       }
     }
 
-    function saveMidMarks(showMsg) {
-      if (!document.getElementById("midSectionSelect").value) {
+    async function saveMidMarks(showMsg) {
+      const sec = document.getElementById("midSectionSelect").value;
+      if (!sec) {
         showToast("Please select a section first.", "error");
         return;
       }
-      if (showMsg) {
-        renderMidTable();
-        showToast("MID-1 & MID-2 marks saved!", "success");
+      const subKey = document.getElementById("midSubjectSelect").value;
+      const store = getStore(STORAGE_KEYS.MID_MARKS);
+      const sheetData = store[getMidSheetKey()] || {};
+      const entries = Object.keys(sheetData).map(htno => ({
+        course: sec,
+        htno,
+        subject: subKey,
+        mid1: sheetData[htno].mid1 ?? "",
+        mid2: sheetData[htno].mid2 ?? ""
+      }));
+
+      if (!entries.length) {
+        showToast("No marks entered to save.", "info");
+        return;
+      }
+
+      try {
+        if (showMsg) showToast("Saving marks to Google Sheets...", "info");
+        const res = await apiPost({ action: "saveMidMarks", entries });
+        if (res.ok) {
+          renderMidTable();
+          if (showMsg) showToast("Marks saved! Students can now see them in their Profile.", "success");
+        } else {
+          showToast("Failed to save marks to server.", "error");
+        }
+      } catch (err) {
+        showToast("Network error while saving marks.", "error");
       }
     }
 
@@ -5142,6 +5168,24 @@
       }
     }
 
+    async function deleteStudentProfilePhoto() {
+      const student = getCurrentStudent();
+      if (!student || !confirm("Mee profile photo delete cheyala?")) return;
+      try {
+        const res = await apiPost({ action: "updatePhoto", roll: student.roll, photo: "" });
+        if (res.ok) {
+          student.photo = "";
+          localStorage.setItem(STORAGE_KEYS.CURRENT_STUDENT, JSON.stringify(student));
+          document.getElementById("smProfileImg").src = "";
+          updateHeaderUI();
+          showToast("Profile photo deleted.", "info");
+        } else {
+          showToast("Failed to delete photo.", "error");
+        }
+      } catch (err) {
+        showToast("Network error while deleting photo.", "error");
+      }
+    }
     async function openStudentMarksModal() {
       const student = getCurrentStudent();
       if (!student) return;
