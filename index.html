@@ -2124,6 +2124,92 @@
             </div>
           </div>
         </div>
+        <!-- =========================================================
+             UNIT-WISE QUIZ UPLOADER (50 MARKS) & SCORES
+             ========================================================= -->
+        <div class="marks-sheet-section" style="border-top-color: #7c3aed;">
+          <div class="section-heading" style="margin-bottom: 0.4rem;">
+            <div>
+              <h2 style="font-size: 1.3rem;">Unit-Wise Quiz Upload (50 Marks • Only Once Attempt)</h2>
+              <p>Upload quizzes for any Section, Subject &amp; Unit (Unit 1–5). Students attempt once, see answers, and download their certificate.</p>
+            </div>
+          </div>
+
+          <div class="marks-controls">
+            <div class="marks-control-group">
+              <label for="quizCourseSelect">Select Section / Course</label>
+              <select id="quizCourseSelect" class="form-control" onchange="onQuizCourseChange()"></select>
+            </div>
+            <div class="marks-control-group">
+              <label for="quizSubjectSelect">Select Subject</label>
+              <select id="quizSubjectSelect" class="form-control"></select>
+            </div>
+            <div class="marks-control-group">
+              <label for="quizUnitSelect">Select Unit</label>
+              <select id="quizUnitSelect" class="form-control">
+                <option value="Unit 1">Unit 1</option>
+                <option value="Unit 2">Unit 2</option>
+                <option value="Unit 3">Unit 3</option>
+                <option value="Unit 4">Unit 4</option>
+                <option value="Unit 5">Unit 5</option>
+              </select>
+            </div>
+            <div class="marks-control-group">
+              <label for="quizTitleInput">Quiz Title</label>
+              <input type="text" id="quizTitleInput" class="form-control" placeholder="e.g., Unit 1 Quiz (50 Marks)" />
+            </div>
+          </div>
+
+          <div class="marks-controls" style="margin-top: 0; flex-direction: column; align-items: stretch;">
+            <label style="font-size: 0.78rem; font-weight: 700; color: var(--navy); text-transform: uppercase;">
+              Paste Questions (One per line format: <code>Question | OptA | OptB | OptC | OptD | CorrectLetter(A/B/C/D)</code>)
+            </label>
+            <textarea id="quizQuestionsInput" class="form-control" rows="5" placeholder="What is Python? | Language | Snake | OS | DB | A&#10;Which keyword defines a function? | func | def | fn | function | B"></textarea>
+            <div style="display: flex; gap: 0.6rem; align-items: center; margin-top: 0.5rem; flex-wrap: wrap;">
+              <input type="number" id="quizTotalMarksInput" class="form-control" style="max-width: 160px;" value="50" min="1" placeholder="Total Marks" />
+              <button type="button" class="btn btn-primary" onclick="uploadNewQuiz()">Publish Quiz</button>
+            </div>
+          </div>
+
+          <h4 style="color: var(--navy); margin: 1rem 0 0.5rem;">Published Quizzes</h4>
+          <div class="table-card" style="margin-bottom: 1.5rem;">
+            <div class="table-responsive">
+              <table class="admin-table" style="min-width: 650px;">
+                <thead>
+                  <tr>
+                    <th>Section</th>
+                    <th>Subject</th>
+                    <th>Unit</th>
+                    <th>Title</th>
+                    <th>Questions</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminQuizzesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <h4 style="color: var(--navy); margin: 1rem 0 0.5rem;">Student Quiz Scores</h4>
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="admin-table" style="min-width: 650px;">
+                <thead>
+                  <tr>
+                    <th>HT No</th>
+                    <th>Student Name</th>
+                    <th>Section</th>
+                    <th>Subject</th>
+                    <th>Unit</th>
+                    <th>Score</th>
+                    <th>Submitted At</th>
+                  </tr>
+                </thead>
+                <tbody id="adminQuizScoresBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
         <!-- Lecturer Photo Manager -->
         <div class="photo-manager-section">
           <div class="section-heading" style="margin-bottom: 0.5rem;">
@@ -2230,6 +2316,21 @@
       </div>
     </div>
   </div>
+  <!-- QUIZ ATTEMPT & REVIEW MODAL -->
+  <div id="quizModal" class="modal-backdrop" onclick="if(event.target === this) document.getElementById('quizModal').classList.remove('open')">
+    <div class="modal-box" style="max-width: 720px;">
+      <div class="modal-header" style="background: #5b21b6;">
+        <div>
+          <h3 id="qmTitle">Unit Quiz</h3>
+          <p id="qmMeta">50 Marks • Only Once Attempt</p>
+        </div>
+        <button class="modal-close" onclick="document.getElementById('quizModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body" id="qmBody"></div>
+      <div class="modal-footer" id="qmFooter"></div>
+    </div>
+  </div>
+  <canvas id="certCanvas" width="1200" height="800" style="display:none;"></canvas>
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container"></div>
 
@@ -3943,6 +4044,41 @@
           </div>
         `;
       }
+      // Append Unit-Wise Quizzes for Students
+      const studentNow = getCurrentStudent();
+      const matchedQuizzes = cachedQuizzes.filter(q =>
+        q.subjectKey === key && String(q.courseId).toUpperCase() === String(courseName).toUpperCase()
+      );
+      if (matchedQuizzes.length) {
+        bodyHtml += `
+          <div class="textbook-box" style="background: #f5f3ff; border-color: #c4b5fd;">
+            <h4 style="color: #5b21b6;">Unit-Wise Quizzes (50 Marks • Only Once Attempt)</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.5rem;">
+              ${matchedQuizzes.map(q => {
+                const attempt = studentNow ? cachedQuizAttempts.find(a =>
+                  a.quizId === q.id && String(a.htno).toUpperCase() === String(studentNow.roll).toUpperCase()
+                ) : null;
+                return `
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; background:#fff; border:1px solid #ddd6fe; padding:0.65rem 0.85rem; border-radius:8px; flex-wrap:wrap;">
+                    <div>
+                      <strong style="color:var(--navy); font-size:0.9rem;">${escapeHtml(q.unit)} — ${escapeHtml(q.title)}</strong>
+                      <div style="font-size:0.76rem; color:var(--text-muted);">
+                        ${attempt ? `Completed • Score: ${attempt.score} / ${attempt.totalMarks}` : `Not Attempted • Total: ${q.totalMarks} Marks`}
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                      <button class="btn ${attempt ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="openQuizModal('${escapeAttr(q.id)}')">
+                        ${attempt ? 'View Answers' : 'Start Quiz'}
+                      </button>
+                      ${attempt ? `<button class="btn btn-gold btn-sm" onclick="downloadQuizCertificate('${escapeAttr(q.id)}')">Download Certificate</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
       
       document.getElementById("modalSyllabusBody").innerHTML = bodyHtml;
       document.getElementById("syllabusModal").classList.add("open");
@@ -4082,6 +4218,8 @@
         await loadSavedSectionNames();
         populateSectionSelectors();
         initMaterialUploader();
+        initQuizUploader();
+        fetchQuizzesFromServer();
         fetchNotificationsFromServer();
         renderFacultyPhotoManager();
       } else {
@@ -5282,11 +5420,282 @@
       }
     }
 
+    let cachedQuizzes = [];
+    let cachedQuizAttempts = [];
+
+    async function fetchQuizzesFromServer() {
+      try {
+        const [qRes, aRes] = await Promise.all([
+          fetch(`${API_URL}?action=listQuizzes`),
+          fetch(`${API_URL}?action=listQuizAttempts`)
+        ]);
+        const qData = await qRes.json();
+        const aData = await aRes.json();
+        if (qData.ok && Array.isArray(qData.quizzes)) cachedQuizzes = qData.quizzes;
+        if (aData.ok && Array.isArray(aData.attempts)) cachedQuizAttempts = aData.attempts;
+      } catch (err) {
+        console.error("Failed to fetch quizzes:", err);
+      }
+      renderAdminQuizzesAndScores();
+    }
+
+    function initQuizUploader() {
+      const sel = document.getElementById("quizCourseSelect");
+      if (!sel) return;
+      sel.innerHTML = COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+      onQuizCourseChange();
+      renderAdminQuizzesAndScores();
+    }
+
+    function onQuizCourseChange() {
+      const cid = document.getElementById("quizCourseSelect").value;
+      const subSel = document.getElementById("quizSubjectSelect");
+      const course = COURSES_DATA.find(c => c.id === cid);
+      subSel.innerHTML = course ? course.subjects.map(s => `<option value="${escapeAttr(s.key)}">${escapeHtml(s.name)}</option>`).join("") : "";
+    }
+
+    async function uploadNewQuiz() {
+      const courseId = document.getElementById("quizCourseSelect").value;
+      const subjectKey = document.getElementById("quizSubjectSelect").value;
+      const unit = document.getElementById("quizUnitSelect").value;
+      const title = (document.getElementById("quizTitleInput").value || "").trim() || `${unit} Quiz`;
+      const totalMarks = Number(document.getElementById("quizTotalMarksInput").value) || 50;
+      const raw = (document.getElementById("quizQuestionsInput").value || "").trim();
+
+      const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+      const questions = [];
+      for (const line of lines) {
+        const parts = line.split("|").map(p => p.trim());
+        if (parts.length < 6) {
+          showToast("Format error! Use: Question | OptA | OptB | OptC | OptD | A", "error");
+          return;
+        }
+        questions.push({ q: parts[0], A: parts[1], B: parts[2], C: parts[3], D: parts[4], ans: parts[5].toUpperCase() });
+      }
+      if (!questions.length) {
+        showToast("Please enter at least 1 question.", "error");
+        return;
+      }
+
+      const quiz = {
+        id: "quiz_" + Date.now(),
+        courseId, subjectKey, unit, title, totalMarks, questions,
+        createdAt: new Date().toLocaleDateString()
+      };
+      const res = await apiPost({ action: "addQuiz", quiz });
+      if (res.ok) {
+        document.getElementById("quizTitleInput").value = "";
+        document.getElementById("quizQuestionsInput").value = "";
+        await fetchQuizzesFromServer();
+        showToast("Quiz published successfully!", "success");
+      } else {
+        showToast("Failed to publish quiz.", "error");
+      }
+    }
+
+    async function deleteQuiz(id) {
+      if (!confirm("Delete this quiz?")) return;
+      await apiPost({ action: "deleteQuiz", id });
+      await fetchQuizzesFromServer();
+      showToast("Quiz deleted.", "info");
+    }
+
+    function renderAdminQuizzesAndScores() {
+      const qBody = document.getElementById("adminQuizzesBody");
+      if (qBody) {
+        qBody.innerHTML = cachedQuizzes.length ? cachedQuizzes.map(q => {
+          let count = 0;
+          try { count = JSON.parse(q.questionsJson || "[]").length; } catch (e) {}
+          return `
+            <tr>
+              <td><strong>${escapeHtml(q.courseId)}</strong></td>
+              <td>${escapeHtml(q.subjectKey)}</td>
+              <td>${escapeHtml(q.unit)}</td>
+              <td>${escapeHtml(q.title)}</td>
+              <td>${count} Qs (${q.totalMarks} M)</td>
+              <td><button class="btn btn-danger btn-sm" onclick="deleteQuiz('${escapeAttr(q.id)}')">Delete</button></td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No quizzes uploaded yet.</td></tr>`;
+      }
+
+      const sBody = document.getElementById("adminQuizScoresBody");
+      if (sBody) {
+        sBody.innerHTML = cachedQuizAttempts.length ? cachedQuizAttempts.map(a => `
+          <tr>
+            <td><code>${escapeHtml(a.htno)}</code></td>
+            <td><strong>${escapeHtml(a.studentName)}</strong></td>
+            <td>${escapeHtml(a.courseId)}</td>
+            <td>${escapeHtml(a.subjectKey)}</td>
+            <td>${escapeHtml(a.unit)}</td>
+            <td><span class="status-badge status-active">${a.score} / ${a.totalMarks}</span></td>
+            <td>${escapeHtml(a.submittedAt)}</td>
+          </tr>
+        `).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No student attempts yet.</td></tr>`;
+      }
+    }
+
+    function openQuizModal(quizId) {
+      const quiz = cachedQuizzes.find(q => q.id === quizId);
+      const student = getCurrentStudent();
+      if (!quiz || !student) return;
+
+      const questions = JSON.parse(quiz.questionsJson || "[]");
+      const attempt = cachedQuizAttempts.find(a =>
+        a.quizId === quiz.id && String(a.htno).toUpperCase() === String(student.roll).toUpperCase()
+      );
+      const savedAns = attempt ? JSON.parse(attempt.answersJson || "{}") : {};
+
+      document.getElementById("qmTitle").textContent = `${quiz.unit} — ${quiz.title}`;
+      document.getElementById("qmMeta").textContent = `${quiz.courseId} • ${quiz.subjectKey} • ${quiz.totalMarks} Marks`;
+
+      const body = document.getElementById("qmBody");
+      const footer = document.getElementById("qmFooter");
+
+      if (attempt) {
+        body.innerHTML = `
+          <div class="svu-banner" style="background:#dcfce7; border-color:#86efac; color:#166534;">
+            <strong>Quiz Completed! Your Score: ${attempt.score} / ${attempt.totalMarks}</strong>
+            <button class="btn btn-gold btn-sm" onclick="downloadQuizCertificate('${escapeAttr(quiz.id)}')">Download Certificate</button>
+          </div>
+          ${questions.map((item, idx) => {
+            const chosen = savedAns[idx] || "Not Answered";
+            const isCorrect = chosen === item.ans;
+            return `
+              <div class="unit-item" style="border-left:4px solid ${isCorrect ? '#15803d' : '#b91c1c'};">
+                <h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4>
+                <p style="margin-top:0.35rem;"><strong>Your Answer:</strong> ${escapeHtml(chosen)} ${chosen !== "Not Answered" ? `(${escapeHtml(item[chosen] || "")})` : ""}</p>
+                <p style="color:#15803d; font-weight:700;"><strong>Correct Answer:</strong> ${escapeHtml(item.ans)} (${escapeHtml(item[item.ans] || "")})</p>
+              </div>
+            `;
+          }).join("")}
+        `;
+        footer.innerHTML = `<button class="btn btn-primary" onclick="document.getElementById('quizModal').classList.remove('open')">Close</button>`;
+      } else {
+        body.innerHTML = questions.map((item, idx) => `
+          <div class="unit-item">
+            <h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4>
+            <div style="display:flex; flex-direction:column; gap:0.35rem; margin-top:0.5rem;">
+              ${["A", "B", "C", "D"].map(opt => `
+                <label style="cursor:pointer; font-size:0.88rem; color:var(--text-main);">
+                  <input type="radio" name="qz_${idx}" value="${opt}" /> <strong>${opt}.</strong> ${escapeHtml(item[opt])}
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+        footer.innerHTML = `
+          <button class="btn btn-outline" onclick="document.getElementById('quizModal').classList.remove('open')">Cancel</button>
+          <button class="btn btn-success" onclick="submitQuizAttempt('${escapeAttr(quiz.id)}')">Submit Quiz</button>
+        `;
+      }
+      document.getElementById("quizModal").classList.add("open");
+    }
+
+    async function submitQuizAttempt(quizId) {
+      const quiz = cachedQuizzes.find(q => q.id === quizId);
+      const student = getCurrentStudent();
+      if (!quiz || !student) return;
+
+      const questions = JSON.parse(quiz.questionsJson || "[]");
+      const answers = {};
+      let correctCount = 0;
+      questions.forEach((item, idx) => {
+        const picked = document.querySelector(`input[name="qz_${idx}"]:checked`);
+        const val = picked ? picked.value : "";
+        answers[idx] = val;
+        if (val === item.ans) correctCount++;
+      });
+
+      const score = questions.length ? Math.round((correctCount / questions.length) * quiz.totalMarks) : 0;
+      const attempt = {
+        quizId: quiz.id,
+        courseId: quiz.courseId,
+        subjectKey: quiz.subjectKey,
+        unit: quiz.unit,
+        htno: student.roll,
+        studentName: student.name,
+        score,
+        totalMarks: quiz.totalMarks,
+        answers,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const res = await apiPost({ action: "submitQuiz", attempt });
+      if (!res.ok) {
+        showToast(res.error || "Already submitted or error.", "error");
+        return;
+      }
+      await fetchQuizzesFromServer();
+      showToast(`Quiz submitted! Score: ${score} / ${quiz.totalMarks}`, "success");
+      openQuizModal(quiz.id);
+    }
+
+    function downloadQuizCertificate(quizId) {
+      const quiz = cachedQuizzes.find(q => q.id === quizId);
+      const student = getCurrentStudent();
+      const attempt = cachedQuizAttempts.find(a =>
+        a.quizId === quizId && String(a.htno).toUpperCase() === String(student.roll).toUpperCase()
+      );
+      if (!quiz || !student || !attempt) return;
+
+      const canvas = document.getElementById("certCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1200, 800);
+
+      ctx.strokeStyle = "#0f294a";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(30, 30, 1140, 740);
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(52, 52, 1096, 696);
+
+      ctx.fillStyle = "#0f294a";
+      ctx.textAlign = "center";
+      ctx.font = "bold 38px Arial";
+      ctx.fillText("MOTHER THERESA DEGREE COLLEGE, PALAMANER", 600, 140);
+      ctx.font = "22px Arial";
+      ctx.fillStyle = "#475569";
+      ctx.fillText("Affiliated to Sri Venkateswara University, Tirupati", 600, 180);
+
+      ctx.fillStyle = "#d97706";
+      ctx.font = "bold 52px Georgia";
+      ctx.fillText("CERTIFICATE OF ACHIEVEMENT", 600, 270);
+
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "26px Arial";
+      ctx.fillText("This certificate is proudly presented to", 600, 350);
+
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 44px Georgia";
+      ctx.fillText(student.name, 600, 420);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "24px Arial";
+      ctx.fillText(`Hall Ticket No: ${student.roll}  |  Section: ${quiz.courseId}`, 600, 470);
+      ctx.fillText(`for completing the ${quiz.unit} Quiz in ${quiz.subjectKey}`, 600, 520);
+
+      ctx.fillStyle = "#15803d";
+      ctx.font = "bold 34px Arial";
+      ctx.fillText(`SCORE OBTAINED: ${attempt.score} / ${attempt.totalMarks}`, 600, 595);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "20px Arial";
+      ctx.fillText(`Date: ${attempt.submittedAt}`, 600, 665);
+
+      const link = document.createElement("a");
+      link.download = `${student.roll}_${quiz.subjectKey}_${quiz.unit}_Certificate.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Certificate downloaded!", "success");
+    }
     function init() {
       populateCourseDropdowns();
       updateHeaderUI();
       fetchMaterialsFromServer();
       fetchNotificationsFromServer();
+      fetchQuizzesFromServer();
     }
 
     window.addEventListener("DOMContentLoaded", init);
