@@ -2358,6 +2358,57 @@
       ]
     };
 
+    function buildEmptyRoster(startNum, endNum) {
+      const list = [];
+      for (let n = startNum, sno = 1; n <= endNum; n++, sno++) {
+        list.push({ sno, htno: "0" + String(n), name: "" });
+      }
+      return list;
+    }
+    SECTION_ROSTERS["II BCA AI A1"] = buildEmptyRoster(426040001, 426040076);
+    SECTION_ROSTERS["II BCA A1"] = buildEmptyRoster(426040153, 426040193);
+    SECTION_ROSTERS["II BCA A2"] = buildEmptyRoster(426040194, 426040239);
+
+    let savedStudentNamesMap = {};
+    async function loadSavedSectionNames() {
+      try {
+        const res = await fetch(`${API_URL}?action=getSectionNames`);
+        const data = await res.json();
+        if (data.ok && data.names) {
+          savedStudentNamesMap = data.names;
+          Object.keys(SECTION_ROSTERS).forEach(sec => {
+            SECTION_ROSTERS[sec].forEach(st => {
+              if (savedStudentNamesMap[st.htno]) {
+                st.name = savedStudentNamesMap[st.htno];
+              }
+            });
+          });
+        }
+      } catch (err) {
+        console.error("Could not load saved names:", err);
+      }
+    }
+
+    function updateStudentNameCell(htno, val) {
+      savedStudentNamesMap[htno] = val;
+      Object.keys(SECTION_ROSTERS).forEach(sec => {
+        const found = SECTION_ROSTERS[sec].find(s => s.htno === htno);
+        if (found) found.name = val;
+      });
+    }
+
+    async function saveAllEditedNames() {
+      try {
+        showToast("Saving student names...", "info");
+        const res = await apiPost({ action: "saveSectionNames", names: savedStudentNamesMap });
+        if (res.ok) {
+          showToast("Student names saved permanently!", "success");
+        }
+      } catch (err) {
+        showToast("Network error while saving names.", "error");
+      }
+    }
+
     /* ---------------------------------------------------------
        1. OFFICIAL SVU IV-SEMESTER SYLLABI DATABASE
        --------------------------------------------------------- */
@@ -4028,6 +4079,7 @@
         await fetchAllStudentsFromServer();
         renderAdminKPIs();
         renderAdminTable();
+        await loadSavedSectionNames();
         populateSectionSelectors();
         initMaterialUploader();
         fetchNotificationsFromServer();
@@ -4204,7 +4256,12 @@
             <tr>
               <td><strong>${st.sno}</strong></td>
               <td><code>${escapeHtml(st.htno)}</code></td>
-              <td>${escapeHtml(st.name)}</td>
+              <td>
+                ${section === "II BCA AI A2"
+                  ? escapeHtml(st.name)
+                  : `<input type="text" class="form-control" style="min-width:190px;padding:0.35rem 0.55rem;font-size:0.84rem;" placeholder="Enter Student Name..." value="${escapeAttr(savedStudentNamesMap[st.htno] ?? st.name)}" oninput="updateStudentNameCell('${escapeAttr(st.htno)}', this.value)" />`
+                }
+              </td>
               <td style="text-align: center;">
                 <input type="number" class="marks-input" placeholder="/ 50" min="0" max="50" value="${escapeAttr(rec.mid1)}" oninput="updateMidCell('${escapeAttr(st.htno)}', 'mid1', this.value)" />
               </td>
@@ -4261,6 +4318,7 @@
 
       try {
         if (showMsg) showToast("Saving marks to Google Sheets...", "info");
+        await apiPost({ action: "saveSectionNames", names: savedStudentNamesMap });
         const res = await apiPost({ action: "saveMidMarks", entries });
         if (res.ok) {
           renderMidTable();
