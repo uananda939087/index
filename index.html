@@ -2033,7 +2033,8 @@
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
               <button class="btn btn-primary btn-sm" onclick="saveAttendance(true)">Save Attendance</button>
               <button class="btn btn-success btn-sm" onclick="downloadAttendanceCSV()">Download Attendance (CSV)</button>
-              <button class="btn btn-outline btn-sm" onclick="clearAttendance()">Reset to Present</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="bulkMarkAttendance('P')">Mark All Present</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="bulkMarkAttendance('A')">Mark All Absent</button>
             </div>
           </div>
 
@@ -2065,7 +2066,10 @@
               <input type="date" id="attDateInput" class="form-control" onchange="loadDailyAttendanceFromServer()" disabled />
             </div>
           </div>
-
+          <div id="attMarkedDatesBar" class="hidden" style="margin-bottom:0.85rem; padding:0.75rem 1rem; background:#f8fafc; border:1px solid var(--border); border-radius:8px;">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--navy); margin-bottom:0.4rem;">ALREADY MARKED DATES (Click any date to view/edit):</div>
+            <div id="attMarkedDatesList" style="display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+          </div>
           <div id="attContentArea">
             <div class="empty-prompt">
               Please select a <strong>Student Section</strong> above to mark daily attendance.
@@ -3178,6 +3182,7 @@
         if (data.ok && data.records) Object.keys(data.records).forEach(htno => { dailyAttState[htno] = data.records[htno]; });
       } catch (err) { console.error(err); }
       renderAttTable();
+      loadMarkedDatesBar();
     }
 
     function toggleAttStatus(htno) {
@@ -3220,7 +3225,10 @@
       try {
         if (showMsg) showToast(`Saving ${dateStr} attendance...`, "info");
         const res = await apiPost({ action: "saveDailyAttendance", date: dateStr, course: sec, subject: subKey, records: dailyAttState });
-        if (res.ok && showMsg) showToast(`Attendance saved for ${dateStr}!`, "success");
+        if (res.ok && showMsg) {
+          showToast(`Attendance saved for ${dateStr}!`, "success");
+          loadMarkedDatesBar();
+        }
       } catch (e) { showToast("Network error while saving attendance.", "error"); }
     }
 
@@ -3229,6 +3237,35 @@
       if (!sec) return;
       (SECTION_ROSTERS[sec] || []).forEach(st => { dailyAttState[st.htno] = "P"; });
       renderAttTable(); showToast("Reset all to Present. Click Save to update.", "info");
+    }
+    function bulkMarkAttendance(status) {
+      const sec = document.getElementById("attSectionSelect").value;
+      if (!sec) return showToast("Please select a section first.", "error");
+      (SECTION_ROSTERS[sec] || []).forEach(st => { dailyAttState[st.htno] = status; });
+      renderAttTable();
+      showToast(status === "P" ? "All marked Present! Click Save to update." : "All marked Absent! Click Save to update.", "info");
+    }
+
+    async function loadMarkedDatesBar() {
+      const sec = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const bar = document.getElementById("attMarkedDatesBar");
+      const list = document.getElementById("attMarkedDatesList");
+      if (!sec || !subKey || !bar || !list) return;
+      try {
+        const res = await fetch(`${API_URL}?action=getMarkedDates&course=${encodeURIComponent(sec)}&subject=${encodeURIComponent(subKey)}`);
+        const data = await res.json();
+        if (data.ok && data.dates && data.dates.length) {
+          bar.classList.remove("hidden");
+          list.innerHTML = data.dates.slice(0, 15).map(dt =>
+            `<button type="button" class="btn btn-outline btn-sm" style="padding:0.25rem 0.6rem; font-size:0.76rem;" onclick="document.getElementById('attDateInput').value='${escapeAttr(dt)}'; loadDailyAttendanceFromServer();">${escapeHtml(dt)}</button>`
+          ).join("");
+        } else {
+          bar.classList.add("hidden");
+        }
+      } catch (e) {
+        bar.classList.add("hidden");
+      }
     }
 
     function downloadAttendanceCSV() {
@@ -3505,8 +3542,36 @@
       filtered.forEach(a => lines.push([a.htno, a.studentName, a.courseId, a.subjectKey, a.unit, a.score, a.totalMarks, a.submittedAt].map(csvEsc).join(",")));
       triggerCsvDownload(lines.join("\n"), `${course}_Quiz_Scores.csv`);
     }
+    let quizTimerInterval = null;
+    function stopQuizTimer() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+    function startQuizTimer(quizId, seconds) {
+      stopQuizTimer();
+      let remaining = seconds;
+      const meta = document.getElementById("qmMeta");
+      const baseText = meta ? meta.textContent : "";
+      const tick = () => {
+        const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const s = String(remaining % 60).padStart(2, "0");
+        if (meta) meta.textContent = `${baseText.split(" • Time:")[0]} • Time Left: ${m}:${s}`;
+        if (remaining <= 0) {
+          stopQuizTimer();
+          showToast("Time's up! Auto-submitting your quiz...", "info");
+          submitQuizAttempt(quizId);
+        }
+        remaining--;
+      };
+      tick();
+      quizTimerInterval = setInterval(tick, 1000);
+    }
+
     function openQuizModal(quizId) {
-      const quiz = cachedQuizzes.find(q => q.id === quizId), student = getCurrentStudent(); if (!quiz || !student) return;
+      const quiz = cachedQuizzes.find(q => q.id === quizId), student = getCurrentStudent();
+      if (!quiz || !student) return;
       const questions = JSON.parse(quiz.questionsJson || "[]");
       const attempt = cachedQuizAttempts.find(a => a.quizId === quiz.id && String(a.htno).toUpperCase() === String(student.roll).toUpperCase());
       const savedAns = attempt ? JSON.parse(attempt.answersJson || "{}") : {};
@@ -3514,15 +3579,19 @@
       document.getElementById("qmMeta").textContent = `${quiz.courseId} • ${quiz.subjectKey} • ${quiz.totalMarks} Marks`;
       const body = document.getElementById("qmBody"), footer = document.getElementById("qmFooter");
       if (attempt) {
+        stopQuizTimer();
         body.innerHTML = `<div class="svu-banner" style="background:#dcfce7;border-color:#86efac;color:#166534;"><strong>Score: ${attempt.score} / ${attempt.totalMarks}</strong><button class="btn btn-gold btn-sm" onclick="downloadQuizCertificate('${escapeAttr(quiz.id)}')">Download Certificate</button></div>` + questions.map((item, idx) => `<div class="unit-item" style="border-left:4px solid ${(savedAns[idx] === item.ans) ? '#15803d' : '#b91c1c'};"><h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4><p><strong>Your Answer:</strong> ${escapeHtml(savedAns[idx] || "Not Answered")}</p><p style="color:#15803d;"><strong>Correct Answer:</strong> ${escapeHtml(item.ans)} (${escapeHtml(item[item.ans] || "")})</p></div>`).join("");
         footer.innerHTML = `<button class="btn btn-primary" onclick="document.getElementById('quizModal').classList.remove('open')">Close</button>`;
       } else {
         body.innerHTML = questions.map((item, idx) => `<div class="unit-item"><h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4><div style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.5rem;">${["A", "B", "C", "D"].map(o => `<label><input type="radio" name="qz_${idx}" value="${o}" /> <strong>${o}.</strong> ${escapeHtml(item[o])}</label>`).join("")}</div></div>`).join("");
-        footer.innerHTML = `<button class="btn btn-outline" onclick="document.getElementById('quizModal').classList.remove('open')">Cancel</button><button class="btn btn-success" onclick="submitQuizAttempt('${escapeAttr(quiz.id)}')">Submit Quiz</button>`;
+        footer.innerHTML = `<button class="btn btn-outline" onclick="stopQuizTimer(); document.getElementById('quizModal').classList.remove('open')">Cancel</button><button class="btn btn-success" onclick="submitQuizAttempt('${escapeAttr(quiz.id)}')">Submit Quiz</button>`;
+        const totalSecs = Math.max(5, questions.length) * 60;
+        startQuizTimer(quiz.id, totalSecs);
       }
       document.getElementById("quizModal").classList.add("open");
     }
     async function submitQuizAttempt(quizId) {
+      stopQuizTimer();
       const quiz = cachedQuizzes.find(q => q.id === quizId), student = getCurrentStudent(); if (!quiz || !student) return;
       const questions = JSON.parse(quiz.questionsJson || "[]"); const answers = {}; let correct = 0;
       questions.forEach((item, idx) => { const p = document.querySelector(`input[name="qz_${idx}"]:checked`); const v = p ? p.value : ""; answers[idx] = v; if (v === item.ans) correct++; });
