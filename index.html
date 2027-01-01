@@ -3944,12 +3944,31 @@
       box.innerHTML = `<div style="margin-bottom:0.5rem;"><strong>${escapeHtml(student.course)}</strong> • <strong>${todayKey}</strong></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.6rem;">${slots.map((s, idx) => `<div style="padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-slate);"><div style="font-size:0.75rem;font-weight:700;color:var(--royal);">${timings[idx] || ("Hour " + (idx + 1))}</div><div style="font-weight:600;color:var(--text-main);font-size:0.84rem;margin-top:2px;">${escapeHtml(s)}</div></div>`).join("")}</div>`;
     }
 
+    async function loadHomeDataFast() {
+      try {
+        const res = await fetch(`${API_URL}?action=getHomeData`);
+        const data = await res.json();
+        if (data.ok) {
+          cachedMaterials = data.materials || [];
+          cachedNotifications = data.notifications || [];
+          cachedQuizzes = data.quizzes || [];
+          cachedQuizAttempts = data.attempts || [];
+          renderHomeNotifications();
+          renderAdminNotificationsTable();
+          renderAdminQuizzesAndScores();
+        }
+      } catch (e) {
+        fetchMaterialsFromServer();
+        fetchNotificationsFromServer();
+        fetchQuizzesFromServer();
+      }
+    }
+
     function init() {
       populateCourseDropdowns();
       updateHeaderUI();
-      fetchMaterialsFromServer();
-      fetchNotificationsFromServer();
-      fetchQuizzesFromServer();
+      applySavedDarkMode();
+      loadHomeDataFast();
     }
     window.addEventListener("DOMContentLoaded", init);
   </script>
