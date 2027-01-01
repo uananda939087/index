@@ -2064,25 +2064,8 @@
               <input type="text" id="attStudentSearch" class="form-control" placeholder="Search by HT No or Name..." oninput="renderAttTable()" disabled />
             </div>
             <div class="marks-control-group">
-              <label for="attMonthSelect">Select Month</label>
-              <select id="attMonthSelect" class="form-control" onchange="renderAttTable()" disabled>
-                <option value="January">January</option>
-                <option value="February">February</option>
-                <option value="March">March</option>
-                <option value="April">April</option>
-                <option value="May">May</option>
-                <option value="June">June</option>
-                <option value="July">July</option>
-                <option value="August">August</option>
-                <option value="September">September</option>
-                <option value="October">October</option>
-                <option value="November">November</option>
-                <option value="December">December</option>
-              </select>
-            </div>
-            <div class="marks-control-group">
-              <label for="attWorkingDays">Working Days (Month)</label>
-              <input type="number" id="attWorkingDays" class="form-control" placeholder="e.g., 24" min="1" max="31" oninput="onWorkingDaysChange(this.value)" disabled />
+              <label for="attDateInput">Select Date (Today / Missed Date)</label>
+              <input type="date" id="attDateInput" class="form-control" onchange="loadDailyAttendanceFromServer()" disabled />
             </div>
           </div>
 
@@ -4657,6 +4640,226 @@
       showToast("MID-1 & MID-2 sheet downloaded!", "success");
     }
 
+    /* ---------------- PAGE 2: DAILY HOUR-WISE ATTENDANCE (P / A) ---------------- */
+    let dailyAttState = {}; // { htno: "P" or "A" }
+
+    function getTodayDateISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function onAttSectionChange() {
+      const section = document.getElementById("attSectionSelect").value;
+      const lecSel = document.getElementById("attLecturerSelect");
+      const subSel = document.getElementById("attSubjectSelect");
+      const search = document.getElementById("attStudentSearch");
+      const dateInp = document.getElementById("attDateInput");
+      const area = document.getElementById("attContentArea");
+
+      if (!section) {
+        lecSel.innerHTML = `<option value="">-- Select Section First --</option>`;
+        subSel.innerHTML = `<option value="">-- Select Lecturer First --</option>`;
+        lecSel.disabled = true;
+        subSel.disabled = true;
+        search.disabled = true;
+        dateInp.disabled = true;
+        area.innerHTML = `<div class="empty-prompt">Please select a <strong>Student Section</strong> above to mark daily attendance.</div>`;
+        return;
+      }
+
+      if (!dateInp.value) dateInp.value = getTodayDateISO();
+      dateInp.disabled = false;
+
+      const lecMap = getCourseLecturerMap(section);
+      lecSel.innerHTML = Array.from(lecMap.values()).map(item =>
+        `<option value="${escapeAttr(item.faculty.id)}">${escapeHtml(item.faculty.name)} — ${escapeHtml(item.subjects.map(s => s.key).join(", "))}</option>`
+      ).join("");
+      lecSel.disabled = false;
+      search.disabled = false;
+      onAttLecturerChange();
+    }
+
+    function onAttLecturerChange() {
+      const section = document.getElementById("attSectionSelect").value;
+      const lecId = document.getElementById("attLecturerSelect").value;
+      const subSel = document.getElementById("attSubjectSelect");
+      const lecMap = getCourseLecturerMap(section);
+      const entry = lecMap.get(lecId);
+
+      if (!entry) {
+        subSel.innerHTML = "";
+        subSel.disabled = true;
+        return;
+      }
+
+      subSel.innerHTML = entry.subjects.map(s =>
+        `<option value="${escapeAttr(s.key)}">${escapeHtml(s.name)}</option>`
+      ).join("");
+      subSel.disabled = false;
+      subSel.onchange = loadDailyAttendanceFromServer;
+      loadDailyAttendanceFromServer();
+    }
+
+    async function loadDailyAttendanceFromServer() {
+      const section = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const dateStr = document.getElementById("attDateInput").value;
+      if (!section || !subKey || !dateStr) return;
+
+      const roster = SECTION_ROSTERS[section] || [];
+      dailyAttState = {};
+      roster.forEach(st => { dailyAttState[st.htno] = "P"; });
+
+      try {
+        const res = await fetch(`${API_URL}?action=getDailyAttendance&course=${encodeURIComponent(section)}&subject=${encodeURIComponent(subKey)}&date=${encodeURIComponent(dateStr)}`);
+        const data = await res.json();
+        if (data.ok && data.records) {
+          Object.keys(data.records).forEach(htno => {
+            dailyAttState[htno] = data.records[htno];
+          });
+        }
+      } catch (err) {
+        console.error("Failed to fetch daily attendance:", err);
+      }
+      renderAttTable();
+    }
+
+    function toggleAttStatus(htno) {
+      dailyAttState[htno] = (dailyAttState[htno] === "A") ? "P" : "A";
+      const btn = document.getElementById(`attBtn_${htno}`);
+      if (btn) {
+        const isPresent = dailyAttState[htno] === "P";
+        btn.textContent = isPresent ? "P (Present)" : "A (Absent)";
+        btn.className = isPresent ? "btn btn-success btn-sm" : "btn btn-danger btn-sm";
+      }
+      updateAttSummaryBar();
+    }
+
+    function updateAttSummaryBar() {
+      const vals = Object.values(dailyAttState);
+      const pCount = vals.filter(v => v === "P").length;
+      const aCount = vals.filter(v => v === "A").length;
+      const badge = document.getElementById("attLiveSummary");
+      if (badge) badge.textContent = `Present: ${pCount} | Absent: ${aCount}`;
+    }
+
+    function renderAttTable() {
+      const section = document.getElementById("attSectionSelect").value;
+      const area = document.getElementById("attContentArea");
+      if (!section) return;
+
+      const roster = SECTION_ROSTERS[section] || [];
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const dateStr = document.getElementById("attDateInput").value;
+      const query = (document.getElementById("attStudentSearch").value || "").trim().toLowerCase();
+
+      const filtered = roster.filter(st =>
+        !query || st.htno.toLowerCase().includes(query) || st.name.toLowerCase().includes(query)
+      );
+
+      let html = `
+        <div class="marks-meta-bar">
+          <div>
+            <strong>Section:</strong> ${escapeHtml(section)} &nbsp;|&nbsp;
+            <strong>Subject:</strong> ${escapeHtml(subKey)} &nbsp;|&nbsp;
+            <strong>Date:</strong> ${escapeHtml(dateStr)}
+          </div>
+          <span id="attLiveSummary" class="status-badge status-active"></span>
+        </div>
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="admin-table" style="min-width: 600px;">
+              <thead>
+                <tr>
+                  <th style="width: 65px;">S.No</th>
+                  <th style="width: 150px;">HT NO</th>
+                  <th>Name of the Student</th>
+                  <th style="width: 170px; text-align: center;">Status (Click to Toggle)</th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      html += filtered.map(st => {
+        const status = dailyAttState[st.htno] || "P";
+        const isPresent = status === "P";
+        return `
+          <tr>
+            <td><strong>${st.sno}</strong></td>
+            <td><code>${escapeHtml(st.htno)}</code></td>
+            <td>${escapeHtml(savedStudentNamesMap[st.htno] || st.name || "—")}</td>
+            <td style="text-align: center;">
+              <button type="button" id="attBtn_${escapeAttr(st.htno)}" class="btn ${isPresent ? "btn-success" : "btn-danger"} btn-sm" style="min-width:110px;" onclick="toggleAttStatus('${escapeAttr(st.htno)}')">
+                ${isPresent ? "P (Present)" : "A (Absent)"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      html += `</tbody></table></div></div>`;
+      area.innerHTML = html;
+      updateAttSummaryBar();
+    }
+
+    async function saveAttendance(showMsg) {
+      const sec = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const dateStr = document.getElementById("attDateInput").value;
+      if (!sec || !subKey || !dateStr) {
+        showToast("Please select Section, Subject & Date.", "error");
+        return;
+      }
+
+      try {
+        if (showMsg) showToast(`Saving ${dateStr} attendance...`, "info");
+        const res = await apiPost({
+          action: "saveDailyAttendance",
+          date: dateStr,
+          course: sec,
+          subject: subKey,
+          records: dailyAttState
+        });
+        if (res.ok && showMsg) {
+          showToast(`Attendance saved for ${dateStr}! Students profile updated.`, "success");
+        }
+      } catch (err) {
+        showToast("Network error while saving attendance.", "error");
+      }
+    }
+
+    function clearAttendance() {
+      const section = document.getElementById("attSectionSelect").value;
+      if (!section) return;
+      (SECTION_ROSTERS[section] || []).forEach(st => { dailyAttState[st.htno] = "P"; });
+      renderAttTable();
+      showToast("Reset all to Present for this view. Click Save to update.", "info");
+    }
+
+    function downloadAttendanceCSV() {
+      const sec = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const dateStr = document.getElementById("attDateInput").value;
+      if (!sec || !subKey || !dateStr) {
+        showToast("Please select Section, Subject & Date first.", "error");
+        return;
+      }
+      const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        csvEsc("MOTHER THERESA DEGREE COLLEGE, PALAMANER"),
+        [csvEsc(`Section: ${sec}`), csvEsc(`Subject: ${subKey}`), csvEsc(`Date: ${dateStr}`)].join(","),
+        "",
+        ["S.No", "HT NO", "Name of the Student", "Status"].map(csvEsc).join(",")
+      ];
+      (SECTION_ROSTERS[sec] || []).forEach(st => {
+        lines.push([st.sno, st.htno, savedStudentNamesMap[st.htno] || st.name, dailyAttState[st.htno] || "P"].map(csvEsc).join(","));
+      });
+      triggerCsvDownload(lines.join("\n"), `${sec.replace(/\s+/g, "_")}_${subKey}_${dateStr}.csv`);
+      showToast("Daily attendance CSV downloaded!", "success");
+    }
     /* ---------------- PAGE 2: ATTENDANCE LOGIC (MONTH + WORKING DAYS + AUTO %) ---------------- */
     function onAttSectionChange() {
       const section = document.getElementById("attSectionSelect").value;
@@ -5563,8 +5766,6 @@
       box.innerHTML = "Loading MID-1 & MID-2 marks...";
 
       try {
-        const res = await fetch(`${API_URL}?action=getStudentDashboard&htno=${encodeURIComponent(student.roll)}`);
-        const data = await res.json();
         let html = "";
         if (data.marks && data.marks.length) {
           html += `
@@ -5590,28 +5791,37 @@
         }
 
         if (data.attendance && data.attendance.length) {
+          const ov = data.overallAttendance || { total: 0, present: 0, percent: "0.00%" };
+          const ovNum = parseFloat(ov.percent);
+          const ovColor = (!isNaN(ovNum) && ovNum < 75) ? "#b91c1c" : "#15803d";
+          const ovBg = (!isNaN(ovNum) && ovNum < 75) ? "#fee2e2" : "#dcfce7";
+
           html += `
-            <h4 style="color:var(--navy); margin-bottom:0.4rem;">Attendance (%)</h4>
-            <table class="admin-table" style="min-width:100%;">
+            <h4 style="color:var(--navy); margin-bottom:0.4rem;">Subject-Wise Attendance</h4>
+            <table class="admin-table" style="min-width:100%; margin-bottom:0.75rem;">
               <thead>
-                <tr><th>Subject</th><th>Month</th><th>Present / Working</th><th>Percent</th></tr>
+                <tr><th>Subject</th><th>Attended / Total</th><th>Percent</th></tr>
               </thead>
               <tbody>
                 ${data.attendance.map(a => {
                   const numPct = parseFloat(a.percent);
-                  const badgeCls = (!isNaN(numPct) && numPct < 75) ? "status-badge" : "status-badge status-active";
-                  const badgeStyle = (!isNaN(numPct) && numPct < 75) ? "background:#fee2e2;color:#b91c1c;" : "";
+                  const badgeStyle = (!isNaN(numPct) && numPct < 75)
+                    ? "background:#fee2e2;color:#b91c1c;"
+                    : "background:#dcfce7;color:#15803d;";
                   return `
                     <tr>
                       <td><strong>${escapeHtml(a.subject)}</strong></td>
-                      <td>${escapeHtml(a.month)}</td>
-                      <td>${escapeHtml(a.presentDays)} / ${escapeHtml(a.workingDays)}</td>
-                      <td><span class="${badgeCls}" style="${badgeStyle}">${escapeHtml(a.percent || "—")}</span></td>
+                      <td>${escapeHtml(a.present)} / ${escapeHtml(a.total)}</td>
+                      <td><span class="status-badge" style="${badgeStyle}">${escapeHtml(a.percent)}</span></td>
                     </tr>
                   `;
                 }).join("")}
               </tbody>
             </table>
+            <div style="background:${ovBg}; color:${ovColor}; padding:0.75rem 1rem; border-radius:8px; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
+              <span>Overall Attendance (${escapeHtml(ov.present)} / ${escapeHtml(ov.total)} Classes)</span>
+              <span style="font-size:1.1rem;">${escapeHtml(ov.percent)}</span>
+            </div>
           `;
         }
         box.innerHTML = html;
