@@ -5672,7 +5672,26 @@
       showToast("Quiz deleted.", "info");
     }
 
-    const filterSel = document.getElementById("quizScoresCourseFilter");
+    function renderAdminQuizzesAndScores() {
+      const qBody = document.getElementById("adminQuizzesBody");
+      if (qBody) {
+        qBody.innerHTML = cachedQuizzes.length ? cachedQuizzes.map(q => {
+          let count = 0;
+          try { count = JSON.parse(q.questionsJson || "[]").length; } catch (e) {}
+          return `
+            <tr>
+              <td><strong>${escapeHtml(q.courseId)}</strong></td>
+              <td>${escapeHtml(q.subjectKey)}</td>
+              <td>${escapeHtml(q.unit)}</td>
+              <td>${escapeHtml(q.title)}</td>
+              <td>${count} Qs (${q.totalMarks} M)</td>
+              <td><button class="btn btn-danger btn-sm" onclick="deleteQuiz('${escapeAttr(q.id)}')">Delete</button></td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No quizzes uploaded yet.</td></tr>`;
+      }
+
+      const filterSel = document.getElementById("quizScoresCourseFilter");
       if (filterSel && filterSel.options.length <= 1) {
         filterSel.innerHTML = `<option value="">-- Select Course to View --</option>` +
           COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join("");
@@ -5721,21 +5740,6 @@
           <td>${escapeHtml(a.submittedAt)}</td>
         </tr>
       `).join("") : `<tr><td colspan="7" style="text-align:center; padding:1.25rem; color:var(--text-muted);">No attempts found for ${escapeHtml(course)} yet.</td></tr>`;
-
-      const sBody = document.getElementById("adminQuizScoresBody");
-      if (sBody) {
-        sBody.innerHTML = cachedQuizAttempts.length ? cachedQuizAttempts.map(a => `
-          <tr>
-            <td><code>${escapeHtml(a.htno)}</code></td>
-            <td><strong>${escapeHtml(a.studentName)}</strong></td>
-            <td>${escapeHtml(a.courseId)}</td>
-            <td>${escapeHtml(a.subjectKey)}</td>
-            <td>${escapeHtml(a.unit)}</td>
-            <td><span class="status-badge status-active">${a.score} / ${a.totalMarks}</span></td>
-            <td>${escapeHtml(a.submittedAt)}</td>
-          </tr>
-        `).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No student attempts yet.</td></tr>`;
-      }
     }
 
     function openQuizModal(quizId) {
