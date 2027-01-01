@@ -1490,6 +1490,77 @@
       .form-wrapper { padding: 1.4rem; }
       .brand-text h1 { font-size: 1.1rem; }
     }
+    /* =========================================================
+       CIRCLE REVEAL PAGE TRANSITION (VIDEO STYLE)
+       ========================================================= */
+    #pageTransitionOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(9, 26, 48, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #pageTransitionOverlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .transition-circle {
+      width: 100vmax;
+      height: 100vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, #173b6c 0%, #091a30 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transform: scale(0.05);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    #pageTransitionOverlay.active .transition-circle {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    .transition-crest {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #091a30;
+      font-weight: 800;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+
+    .transition-circle h2 {
+      color: #ffffff;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.4rem;
+    }
+
+    .transition-circle p {
+      color: #fde68a;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -2331,6 +2402,17 @@
     </div>
   </div>
   <canvas id="certCanvas" width="1200" height="800" style="display:none;"></canvas>
+  <!-- CIRCLE REVEAL TRANSITION OVERLAY -->
+  <div id="pageTransitionOverlay" aria-hidden="true">
+    <div class="transition-circle">
+      <div class="transition-crest">MT</div>
+      <h2>Mother Theresa Degree College, Palamaner</h2>
+      <p id="transitionPageLabel">Loading...</p>
+      <a href="https://www.google.com/search?q=mtdc+palamaner&oq=mtdc&gs_lcrp=EgZjaHJvbWUqBggDECMYJzIGCAAQRRg8MhMIARAuGIMBGMcBGLEDGNEDGIAEMgYIAhBFGDsyBggDECMYJzINCAQQABiDARixAxiABDINCAUQABiDARixAxiABDINCAYQABiDARixAxiABDIHCAcQABiABDIGCAgQRRg8Mg0ICRAAGIMBGLEDGIAEMgcIChAAGIAEMgcICxAAGIAEMgcIDBAAGIAEMgcIDRAAGIAEMgcIDhAAGIAE0gEINDMzMGowajeoAhSwAgE&client=ms-android-vivo-terr1-rso2&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8#ebo=0" target="_blank" rel="noopener noreferrer" style="color:#cbd5e1; font-size:0.78rem; margin-top:0.5rem; pointer-events:auto;">
+        mtdc palamaner ↗
+      </a>
+    </div>
+  </div>
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container"></div>
 
@@ -3455,28 +3537,54 @@
     /* ---------------------------------------------------------
        5. NAVIGATION & HEADER UI
        --------------------------------------------------------- */
+    let isTransitioning = false;
+
     function navigateTo(view) {
       if ((view === "courses" || view === "course-detail") && !getCurrentStudent()) {
         showToast("Please login as a student to access courses.", "error");
         view = "login";
       }
 
-      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
-      const target = document.getElementById(`view-${view}`);
-      if (target) target.classList.add("active");
+      if (isTransitioning) return;
+      isTransitioning = true;
 
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        const btnView = btn.getAttribute("data-view");
-        btn.classList.toggle("active", btnView === view || (view === "course-detail" && btnView === "courses"));
-      });
+      const overlay = document.getElementById("pageTransitionOverlay");
+      const label = document.getElementById("transitionPageLabel");
+      const viewNames = {
+        "home": "Home",
+        "register": "Student Registration",
+        "login": "Student Login",
+        "courses": "IV Semester Courses",
+        "course-detail": "Subjects & Syllabus",
+        "admin": "Admin Dashboard"
+      };
 
-      if (view === "courses") {
-        renderCoursesGrid();
-      } else if (view === "admin") {
-        renderAdminView();
-      }
+      if (label) label.textContent = viewNames[view] || "Mother Theresa Degree College";
+      if (overlay) overlay.classList.add("active");
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+        const target = document.getElementById(`view-${view}`);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          const btnView = btn.getAttribute("data-view");
+          btn.classList.toggle("active", btnView === view || (view === "course-detail" && btnView === "courses"));
+        });
+
+        if (view === "courses") {
+          renderCoursesGrid();
+        } else if (view === "admin") {
+          renderAdminView();
+        }
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        setTimeout(() => {
+          if (overlay) overlay.classList.remove("active");
+          isTransitioning = false;
+        }, 280);
+      }, 420);
     }
 
     function updateHeaderUI() {
