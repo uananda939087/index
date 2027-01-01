@@ -1561,6 +1561,66 @@
       font-size: 0.92rem;
       font-weight: 600;
     }
+    /* DARK MODE THEME */
+    body.dark-mode {
+      --bg-slate: #0b1120;
+      --surface: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --lab-bg: #172554;
+      --lab-border: #1d4ed8;
+      --lab-text: #bfdbfe;
+    }
+    body.dark-mode .info-card,
+    body.dark-mode .course-card,
+    body.dark-mode .subject-card,
+    body.dark-mode .table-card,
+    body.dark-mode .form-wrapper,
+    body.dark-mode .marks-sheet-section,
+    body.dark-mode .photo-manager-section,
+    body.dark-mode .modal-box,
+    body.dark-mode .unit-item,
+    body.dark-mode .textbook-box {
+      background: #1e293b;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    body.dark-mode .form-control {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-color: #475569;
+    }
+    body.dark-mode .admin-table thead th,
+    body.dark-mode .timetable tbody td.day-col {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    body.dark-mode .marks-controls,
+    body.dark-mode .modal-footer,
+    body.dark-mode .faculty-chip,
+    body.dark-mode .subject-faculty-row,
+    body.dark-mode .modal-faculty-bar {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    body.dark-mode .marks-meta-bar,
+    body.dark-mode .svu-banner {
+      background: #172554;
+      border-color: #1d4ed8;
+      color: #e2e8f0;
+    }
+    body.dark-mode h2,
+    body.dark-mode h3,
+    body.dark-mode h4,
+    body.dark-mode strong,
+    body.dark-mode .kpi-value,
+    body.dark-mode .tt-subject-title,
+    body.dark-mode .faculty-chip-name,
+    body.dark-mode .form-group label,
+    body.dark-mode .marks-control-group label {
+      color: #f8fafc;
+    }
   </style>
 </head>
 <body>
@@ -1585,6 +1645,7 @@
         <button class="nav-btn" data-view="login" onclick="navigateTo('login')">Student Login</button>
         <button class="nav-btn hidden" id="navCoursesBtn" data-view="courses" onclick="navigateTo('courses')">Courses</button>
         <button class="nav-btn" data-view="admin" onclick="navigateTo('admin')">Admin Panel</button>
+        <button type="button" id="darkModeToggleBtn" class="nav-btn" style="margin-left:auto;" onclick="toggleDarkMode()">🌙 Dark</button>
       </div>
     </nav>
   </header>
@@ -1847,6 +1908,10 @@
           <h2>IV Semester Courses (2026–27)</h2>
           <p>Select any course below to explore its subjects, 5-unit syllabi, faculty profiles, and weekly timetable.</p>
         </div>
+      </div>
+      <div id="todaysClassesBox" class="info-card" style="margin-bottom: 1.5rem; border-top: 4px solid var(--gold);">
+        <h3 style="margin-bottom: 0.6rem;">Today's Classes (Your Section)</h3>
+        <div id="todaysClassesContent" style="font-size: 0.9rem; color: var(--text-muted);">Loading today's schedule...</div>
       </div>
       <div id="coursesGrid" class="courses-grid"></div>
     </section>
@@ -2986,6 +3051,7 @@
     }
 
     function renderCoursesGrid() {
+      renderTodaysClasses();
       const student = getCurrentStudent();
       document.getElementById("coursesGrid").innerHTML = COURSES_DATA.map(course => {
         const isEnrolled = student && student.course === course.id;
@@ -3516,7 +3582,7 @@
     }
     function openConfirmClearModal() { document.getElementById("confirmClearModal").classList.add("open"); }
     function closeConfirmClearModal() { document.getElementById("confirmClearModal").classList.remove("open"); }
-    async function confirmClearAllStudents() { await apiPost({ action: "clear" }); cachedStudents = []; localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT); closeConfirmClearModal(); updateHeaderUI(); renderAdminKPIs(); renderAdminTable(); showToast("Cleared.", "info"); }
+    async function confirmClearAllStudents() { await apiPost({ action: "clear" }); cachedStudents = []; localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT); closeConfirmClearModal(); updateHeaderUI(); applySavedDarkMode(); renderAdminKPIs(); renderAdminTable(); showToast("Cleared.", "info"); }
 
     function escapeHtml(str) { return str == null ? "" : String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     function escapeAttr(str) { return str == null ? "" : String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
@@ -3750,7 +3816,12 @@
           box.innerHTML = `<div class="svu-banner" style="background:#dcfce7;color:#166534;">No students below 75% in ${escapeHtml(course)}!</div>`;
           return;
         }
-        box.innerHTML = `<div class="table-card"><table class="admin-table" style="min-width:100%;"><thead><tr><th>HT No</th><th>Name</th><th>Attended / Total</th><th>Percent</th></tr></thead><tbody>${data.lowList.map(s => `<tr><td><code>${escapeHtml(s.htno)}</code></td><td>${escapeHtml(savedStudentNamesMap[s.htno] || (SECTION_ROSTERS[course].find(x => x.htno === s.htno)?.name) || "—")}</td><td>${s.present} / ${s.total}</td><td><span class="status-badge" style="background:#fee2e2;color:#b91c1c;">${s.percent}%</span></td></tr>`).join("")}</tbody></table></div>`;
+        box.innerHTML = `<div class="table-card"><div class="table-responsive"><table class="admin-table" style="min-width:100%;"><thead><tr><th>HT No</th><th>Name</th><th>Attended / Total</th><th>Percent</th><th>Parent Alert</th></tr></thead><tbody>${data.lowList.map(s => {
+          const stName = savedStudentNamesMap[s.htno] || (SECTION_ROSTERS[course].find(x => x.htno === s.htno)?.name) || s.htno;
+          const waMsg = `Dear Parent, your ward ${stName} (${s.htno}, ${course}) has low attendance of ${s.percent}% (${s.present}/${s.total} classes) at Mother Theresa Degree College, Palamaner. Please ensure regular attendance.`;
+          const waUrl = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+          return `<tr><td><code>${escapeHtml(s.htno)}</code></td><td>${escapeHtml(stName)}</td><td>${s.present} / ${s.total}</td><td><span class="status-badge" style="background:#fee2e2;color:#b91c1c;">${s.percent}%</span></td><td><a class="btn btn-success btn-sm" style="padding:0.25rem 0.65rem;font-size:0.76rem;" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp Alert</a></td></tr>`;
+        }).join("")}</tbody></table></div></div>`;
       } catch (e) { box.innerHTML = "Failed to load low attendance list."; }
     }
 
@@ -3833,6 +3904,44 @@
       } catch (e) {
         showToast("Network error while submitting.", "error");
       }
+    }
+    function applySavedDarkMode() {
+      const isDark = localStorage.getItem("mtdc_dark_mode") === "true";
+      document.body.classList.toggle("dark-mode", isDark);
+      const btn = document.getElementById("darkModeToggleBtn");
+      if (btn) btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.body.classList.contains("dark-mode");
+      document.body.classList.toggle("dark-mode", isDark);
+      localStorage.setItem("mtdc_dark_mode", String(isDark));
+      const btn = document.getElementById("darkModeToggleBtn");
+      if (btn) btn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function renderTodaysClasses() {
+      const student = getCurrentStudent();
+      const box = document.getElementById("todaysClassesContent");
+      if (!box) return;
+      if (!student) {
+        box.innerHTML = "Login to view today's classes.";
+        return;
+      }
+      const course = COURSES_DATA.find(c => c.id === student.course);
+      const dayKeys = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      const todayKey = dayKeys[new Date().getDay()];
+      if (todayKey === "SUN") {
+        box.innerHTML = "<strong>Today is Sunday!</strong> Enjoy your holiday 🎉";
+        return;
+      }
+      const slots = (course && course.timetable && course.timetable[todayKey]) ? course.timetable[todayKey] : [];
+      if (!slots.length) {
+        box.innerHTML = `No timetable found for ${escapeHtml(student.course)}.`;
+        return;
+      }
+      const timings = ["9:30–10:30", "10:30–11:25", "11:35–12:35", "12:35–1:30", "2:20–3:25", "3:25–4:30"];
+      box.innerHTML = `<div style="margin-bottom:0.5rem;"><strong>${escapeHtml(student.course)}</strong> • <strong>${todayKey}</strong></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.6rem;">${slots.map((s, idx) => `<div style="padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-slate);"><div style="font-size:0.75rem;font-weight:700;color:var(--royal);">${timings[idx] || ("Hour " + (idx + 1))}</div><div style="font-weight:600;color:var(--text-main);font-size:0.84rem;margin-top:2px;">${escapeHtml(s)}</div></div>`).join("")}</div>`;
     }
 
     function init() {
