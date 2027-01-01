@@ -2289,6 +2289,7 @@
                 <option value="">-- Select Course to View --</option>
               </select>
               <span id="quizScoresCountBadge" class="status-badge status-never">0 Attempted</span>
+              <button type="button" class="btn btn-success btn-sm" onclick="downloadQuizScoresCSV()">Export CSV</button>
             </div>
           </div>
 
@@ -4827,14 +4828,41 @@
       }
     }
 
-    function saveAttendance(showMsg) {
-      if (!document.getElementById("attSectionSelect").value) {
+    async function saveAttendance(showMsg) {
+      const sec = document.getElementById("attSectionSelect").value;
+      if (!sec) {
         showToast("Please select a section first.", "error");
         return;
       }
-      if (showMsg) {
-        renderAttTable();
-        showToast("Attendance saved successfully!", "success");
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const month = document.getElementById("attMonthSelect").value || "January";
+      const sheetObj = getStore(STORAGE_KEYS.ATTENDANCE)[getAttSheetKey()] || { workingDays: "", students: {} };
+      const workingDays = sheetObj.workingDays ?? "";
+      const studentsData = sheetObj.students || {};
+      const entries = Object.keys(studentsData).map(htno => ({
+        course: sec,
+        htno,
+        subject: subKey,
+        month,
+        workingDays,
+        presentDays: studentsData[htno] ?? "",
+        percent: calcAttPercent(studentsData[htno], workingDays)
+      }));
+
+      if (!entries.length) {
+        showToast("No attendance entered to save.", "info");
+        return;
+      }
+
+      try {
+        if (showMsg) showToast("Saving attendance to Google Sheets...", "info");
+        const res = await apiPost({ action: "saveAttendance", entries });
+        if (res.ok) {
+          renderAttTable();
+          if (showMsg) showToast("Attendance saved! Students can view it in their Profile.", "success");
+        }
+      } catch (err) {
+        showToast("Network error while saving attendance.", "error");
       }
     }
 
@@ -5537,26 +5565,56 @@
       try {
         const res = await fetch(`${API_URL}?action=getStudentDashboard&htno=${encodeURIComponent(student.roll)}`);
         const data = await res.json();
-        if (!data.ok || !data.marks || !data.marks.length) {
-          box.innerHTML = "No marks uploaded yet by your lecturers.";
-          return;
+        let html = "";
+        if (data.marks && data.marks.length) {
+          html += `
+            <h4 style="color:var(--navy); margin-bottom:0.4rem;">MID-1 &amp; MID-2 Marks</h4>
+            <table class="admin-table" style="min-width:100%; margin-bottom:1.25rem;">
+              <thead>
+                <tr><th>Subject</th><th>MID-1 (50)</th><th>MID-2 (50)</th><th style="color:#92400e;">Best of 1 (15)</th></tr>
+              </thead>
+              <tbody>
+                ${data.marks.map(m => `
+                  <tr>
+                    <td><strong>${escapeHtml(m.subject)}</strong></td>
+                    <td>${escapeHtml(m.mid1 || "—")}</td>
+                    <td>${escapeHtml(m.mid2 || "—")}</td>
+                    <td style="font-weight:800; color:#92400e;">${escapeHtml(calcBestOf1OutOf15(m.mid1, m.mid2) || "—")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        } else {
+          html += `<p style="margin-bottom:1rem;">No marks uploaded yet by your lecturers.</p>`;
         }
-        box.innerHTML = `
-          <table class="admin-table" style="min-width:100%;">
-            <thead>
-              <tr><th>Subject</th><th>MID-1 (50)</th><th>MID-2 (50)</th></tr>
-            </thead>
-            <tbody>
-              ${data.marks.map(m => `
-                <tr>
-                  <td><strong>${escapeHtml(m.subject)}</strong></td>
-                  <td>${escapeHtml(m.mid1 || "—")}</td>
-                  <td>${escapeHtml(m.mid2 || "—")}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
+
+        if (data.attendance && data.attendance.length) {
+          html += `
+            <h4 style="color:var(--navy); margin-bottom:0.4rem;">Attendance (%)</h4>
+            <table class="admin-table" style="min-width:100%;">
+              <thead>
+                <tr><th>Subject</th><th>Month</th><th>Present / Working</th><th>Percent</th></tr>
+              </thead>
+              <tbody>
+                ${data.attendance.map(a => {
+                  const numPct = parseFloat(a.percent);
+                  const badgeCls = (!isNaN(numPct) && numPct < 75) ? "status-badge" : "status-badge status-active";
+                  const badgeStyle = (!isNaN(numPct) && numPct < 75) ? "background:#fee2e2;color:#b91c1c;" : "";
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(a.subject)}</strong></td>
+                      <td>${escapeHtml(a.month)}</td>
+                      <td>${escapeHtml(a.presentDays)} / ${escapeHtml(a.workingDays)}</td>
+                      <td><span class="${badgeCls}" style="${badgeStyle}">${escapeHtml(a.percent || "—")}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+        box.innerHTML = html;
       } catch (err) {
         box.innerHTML = "Failed to load marks.";
       }
@@ -5742,6 +5800,32 @@
       `).join("") : `<tr><td colspan="7" style="text-align:center; padding:1.25rem; color:var(--text-muted);">No attempts found for ${escapeHtml(course)} yet.</td></tr>`;
     }
 
+    function downloadQuizScoresCSV() {
+      const course = (document.getElementById("quizScoresCourseFilter")?.value || "").trim();
+      if (!course) {
+        showToast("Please select a Course / Section first.", "error");
+        return;
+      }
+      const filtered = cachedQuizAttempts.filter(a =>
+        String(a.courseId || "").trim().toUpperCase() === course.toUpperCase()
+      );
+      if (!filtered.length) {
+        showToast(`No attempts to export for ${course}.`, "info");
+        return;
+      }
+      const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        csvEsc("MOTHER THERESA DEGREE COLLEGE, PALAMANER"),
+        csvEsc(`Course: ${course} — Unit Quiz Scores`),
+        "",
+        ["HT No", "Student Name", "Section", "Subject", "Unit", "Score", "Total Marks", "Submitted At"].map(csvEsc).join(",")
+      ];
+      filtered.forEach(a => {
+        lines.push([a.htno, a.studentName, a.courseId, a.subjectKey, a.unit, a.score, a.totalMarks, a.submittedAt].map(csvEsc).join(","));
+      });
+      triggerCsvDownload(lines.join("\n"), `${course.replace(/\s+/g, "_")}_Quiz_Scores.csv`);
+      showToast("Quiz scores CSV downloaded!", "success");
+    }
     function openQuizModal(quizId) {
       const quiz = cachedQuizzes.find(q => q.id === quizId);
       const student = getCurrentStudent();
