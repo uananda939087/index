@@ -3074,6 +3074,19 @@
         }).join("")}</div></div>`;
       }
 
+      // Student Assignment / Lab Record Submit Form
+      if (studentNow) {
+        bodyHtml += `
+          <div class="textbook-box" style="background:#eff6ff; border-color:#93c5fd;">
+            <h4 style="color:var(--navy); margin-bottom:0.5rem;">Submit Assignment / Lab Record</h4>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <input type="text" id="asgnTitleInput" class="form-control" placeholder="Title (e.g., Python Lab Record)" />
+              <input type="url" id="asgnLinkInput" class="form-control" placeholder="Paste Google Drive PDF Link (https://...)" />
+              <button type="button" class="btn btn-primary btn-sm" style="align-self:flex-start;" onclick="studentSubmitAssignment('${escapeAttr(courseName)}', '${escapeAttr(key)}')">Submit Assignment</button>
+            </div>
+          </div>
+        `;
+      }
       document.getElementById("modalSyllabusBody").innerHTML = bodyHtml;
       document.getElementById("syllabusModal").classList.add("open");
     }
@@ -3797,6 +3810,37 @@
       }).catch(() => {
         showToast("Could not copy. Please select manually.", "error");
       });
+    }
+    async function studentSubmitAssignment(course, subject) {
+      const student = getCurrentStudent();
+      if (!student) return showToast("Please login first.", "error");
+      const title = (document.getElementById("asgnTitleInput")?.value || "").trim();
+      const link = (document.getElementById("asgnLinkInput")?.value || "").trim();
+      if (!title || !link) return showToast("Please enter title and paste your Drive link.", "error");
+      try {
+        showToast("Submitting assignment...", "info");
+        const res = await apiPost({
+          action: "submitAssignment",
+          assignment: { htno: student.roll, studentName: student.name, course, subject, title, link }
+        });
+        if (res.ok) {
+          document.getElementById("asgnTitleInput").value = "";
+          document.getElementById("asgnLinkInput").value = "";
+          showToast("Assignment submitted! Staff can now see it.", "success");
+        } else {
+          showToast("Failed to submit. Try again.", "error");
+        }
+      } catch (e) {
+        showToast("Network error while submitting.", "error");
+      }
+    }
+
+    function init() {
+      populateCourseDropdowns();
+      updateHeaderUI();
+      fetchMaterialsFromServer();
+      fetchNotificationsFromServer();
+      fetchQuizzesFromServer();
     }
     window.addEventListener("DOMContentLoaded", init);
   </script>
