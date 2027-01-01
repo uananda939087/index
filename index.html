@@ -2282,8 +2282,21 @@
             </div>
           </div>
 
-          <h4 style="color: var(--navy); margin: 1rem 0 0.5rem;">Student Quiz Scores</h4>
-          <div class="table-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin: 1rem 0 0.65rem;">
+            <h4 style="color: var(--navy); margin: 0;">Student Quiz Scores</h4>
+            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+              <select id="quizScoresCourseFilter" class="form-control" style="min-width: 220px;" onchange="renderAdminQuizScoresFiltered()">
+                <option value="">-- Select Course to View --</option>
+              </select>
+              <span id="quizScoresCountBadge" class="status-badge status-never">0 Attempted</span>
+            </div>
+          </div>
+
+          <div id="quizScoresPrompt" class="empty-prompt" style="padding: 1.5rem 1rem;">
+            Please select a <strong>Course / Section</strong> above to see how many students attempted and their scores.
+          </div>
+
+          <div id="quizScoresTableWrapper" class="table-card hidden">
             <div class="table-responsive">
               <table class="admin-table" style="min-width: 650px;">
                 <thead>
@@ -5659,24 +5672,55 @@
       showToast("Quiz deleted.", "info");
     }
 
-    function renderAdminQuizzesAndScores() {
-      const qBody = document.getElementById("adminQuizzesBody");
-      if (qBody) {
-        qBody.innerHTML = cachedQuizzes.length ? cachedQuizzes.map(q => {
-          let count = 0;
-          try { count = JSON.parse(q.questionsJson || "[]").length; } catch (e) {}
-          return `
-            <tr>
-              <td><strong>${escapeHtml(q.courseId)}</strong></td>
-              <td>${escapeHtml(q.subjectKey)}</td>
-              <td>${escapeHtml(q.unit)}</td>
-              <td>${escapeHtml(q.title)}</td>
-              <td>${count} Qs (${q.totalMarks} M)</td>
-              <td><button class="btn btn-danger btn-sm" onclick="deleteQuiz('${escapeAttr(q.id)}')">Delete</button></td>
-            </tr>
-          `;
-        }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No quizzes uploaded yet.</td></tr>`;
+    const filterSel = document.getElementById("quizScoresCourseFilter");
+      if (filterSel && filterSel.options.length <= 1) {
+        filterSel.innerHTML = `<option value="">-- Select Course to View --</option>` +
+          COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join("");
       }
+      renderAdminQuizScoresFiltered();
+    }
+
+    function renderAdminQuizScoresFiltered() {
+      const course = (document.getElementById("quizScoresCourseFilter")?.value || "").trim();
+      const promptBox = document.getElementById("quizScoresPrompt");
+      const wrap = document.getElementById("quizScoresTableWrapper");
+      const sBody = document.getElementById("adminQuizScoresBody");
+      const badge = document.getElementById("quizScoresCountBadge");
+      if (!sBody || !wrap || !promptBox) return;
+
+      if (!course) {
+        wrap.classList.add("hidden");
+        promptBox.classList.remove("hidden");
+        if (badge) {
+          badge.textContent = "Select Course";
+          badge.className = "status-badge status-never";
+        }
+        return;
+      }
+
+      const filtered = cachedQuizAttempts.filter(a =>
+        String(a.courseId || "").trim().toUpperCase() === course.toUpperCase()
+      );
+
+      promptBox.classList.add("hidden");
+      wrap.classList.remove("hidden");
+
+      if (badge) {
+        badge.textContent = `${filtered.length} Attempted`;
+        badge.className = filtered.length ? "status-badge status-active" : "status-badge status-never";
+      }
+
+      sBody.innerHTML = filtered.length ? filtered.map(a => `
+        <tr>
+          <td><code>${escapeHtml(a.htno)}</code></td>
+          <td><strong>${escapeHtml(a.studentName)}</strong></td>
+          <td>${escapeHtml(a.courseId)}</td>
+          <td>${escapeHtml(a.subjectKey)}</td>
+          <td>${escapeHtml(a.unit)}</td>
+          <td><span class="status-badge status-active">${a.score} / ${a.totalMarks}</span></td>
+          <td>${escapeHtml(a.submittedAt)}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" style="text-align:center; padding:1.25rem; color:var(--text-muted);">No attempts found for ${escapeHtml(course)} yet.</td></tr>`;
 
       const sBody = document.getElementById("adminQuizScoresBody");
       if (sBody) {
