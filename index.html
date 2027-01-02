@@ -4065,6 +4065,7 @@
       restrictSelectToAllowedSections("lowAttCourseSelect", defaultSec);
       if (typeof onMatCourseChange === "function") onMatCourseChange();
       if (typeof onQuizCourseChange === "function") onQuizCourseChange();
+      enforceQuizScoresScopeForStaff();
     }
 
     const _origUploadNewQuiz = uploadNewQuiz;
@@ -4083,6 +4084,66 @@
         return showToast(`Access Denied: You can only upload PDFs for ${getActiveLecturerRole().sections.join(", ")}.`, "error");
       }
       return await _origUploadSubjectMaterial();
+    };
+    function enforceQuizScoresScopeForStaff() {
+      const lec = getActiveLecturerRole();
+      const filterSel = document.getElementById("quizScoresCourseFilter");
+      if (!lec || !filterSel) return;
+
+      restrictSelectToAllowedSections("quizScoresCourseFilter", lec.sections[0] || "");
+      if (!lec.sections.includes(filterSel.value) && lec.sections.length) {
+        filterSel.value = lec.sections[0];
+      }
+      if (typeof renderAdminQuizScoresFiltered === "function") {
+        renderAdminQuizScoresFiltered();
+      }
+    }
+
+    const _origRenderAdminQuizScoresFiltered = renderAdminQuizScoresFiltered;
+    renderAdminQuizScoresFiltered = function () {
+      const lec = getActiveLecturerRole();
+      const filterSel = document.getElementById("quizScoresCourseFilter");
+
+      if (lec && filterSel) {
+        const selectedCourse = (filterSel.value || "").trim().toUpperCase();
+        if (selectedCourse && !lec.sections.map(s => s.toUpperCase()).includes(selectedCourse)) {
+          filterSel.value = lec.sections[0] || "";
+        }
+      }
+
+      _origRenderAdminQuizScoresFiltered();
+
+      if (!lec) return;
+      const allowedSecs = new Set(lec.sections.map(s => s.toUpperCase()));
+      const allowedSubs = new Set((lec.subjects || []).map(s => s.toUpperCase()));
+      const sBody = document.getElementById("adminQuizScoresBody");
+      const badge = document.getElementById("quizScoresCountBadge");
+      if (!sBody) return;
+
+      const filtered = cachedQuizAttempts.filter(a => {
+        const secOk = allowedSecs.has(String(a.courseId || "").trim().toUpperCase());
+        const subOk = !allowedSubs.size || allowedSubs.has(String(a.subjectKey || "").trim().toUpperCase());
+        return secOk && subOk;
+      });
+
+      if (badge) {
+        badge.textContent = `${filtered.length} Attempted`;
+        badge.className = filtered.length ? "status-badge status-active" : "status-badge status-never";
+      }
+
+      sBody.innerHTML = filtered.length
+        ? filtered.map(a => `<tr><td><code>${escapeHtml(a.htno)}</code></td><td><strong>${escapeHtml(a.studentName)}</strong></td><td>${escapeHtml(a.courseId)}</td><td>${escapeHtml(a.subjectKey)}</td><td>${escapeHtml(a.unit)}</td><td><span class="status-badge status-active">${a.score} / ${a.totalMarks}</span></td><td>${escapeHtml(a.submittedAt)}</td></tr>`).join("")
+        : `<tr><td colspan="7" style="text-align:center;">No quiz attempts for your assigned sections/subjects yet.</td></tr>`;
+    };
+
+    const _origDownloadQuizScoresCSV = downloadQuizScoresCSV;
+    downloadQuizScoresCSV = function () {
+      const lec = getActiveLecturerRole();
+      const course = (document.getElementById("quizScoresCourseFilter")?.value || "").trim();
+      if (lec && course && !isSectionAllowedForStaff(course)) {
+        return showToast(`Access Denied: You can only export scores for ${lec.sections.join(", ")}.`, "error");
+      }
+      return _origDownloadQuizScoresCSV();
     };
 
     const _origRenderAdminView_Scope = renderAdminView;
