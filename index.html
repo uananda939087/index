@@ -4102,7 +4102,7 @@
       const ctx = c.getContext("2d");
 
       const certImg = new Image();
-      certImg.src = "mtdc-cert-v3.png?v=" + Date.now();
+      certImg.src = "mtdc-cert-v4.png?v=" + Date.now();
 
       certImg.onload = function () {
         ctx.drawImage(certImg, 0, 0, 1600, 1200);
@@ -4118,32 +4118,31 @@
           hour12: true
         });
 
-        // 1. Student Name (below "This is to certify that")
+        // 1. Student Name
         ctx.fillStyle = "#1d4ed8";
         ctx.textAlign = "center";
-        ctx.font = "bold 54px Georgia, 'Times New Roman', serif";
-        ctx.fillText(student.name, 800, 560);
+        ctx.font = "bold 56px Georgia, 'Times New Roman', serif";
+        ctx.fillText(student.name, 800, 545);
 
         // 2. Hall Ticket No & Section
-        ctx.fillStyle = "#475569";
-        ctx.textAlign = "center";
-        ctx.font = "italic 28px Georgia, 'Times New Roman', serif";
-        ctx.fillText(`Hall Ticket No: ${student.roll}  |  Section: ${student.course}`, 800, 650);
-
-        // 3. Course / Unit / Subject
         ctx.fillStyle = "#334155";
         ctx.font = "italic 28px Georgia, 'Times New Roman', serif";
-        ctx.fillText(`for completing the ${quiz.unit} — ${quiz.title} in ${quiz.subjectKey}`, 800, 730);
+        ctx.fillText(`Hall Ticket No: ${student.roll}  |  Section: ${student.course}`, 800, 625);
+
+        // 3. Course / Unit / Quiz Title
+        ctx.fillStyle = "#334155";
+        ctx.font = "italic 28px Georgia, 'Times New Roman', serif";
+        ctx.fillText(`for completing the ${quiz.unit} — ${quiz.title} in ${quiz.subjectKey}`, 800, 695);
 
         // 4. Score
         ctx.fillStyle = "#15803d";
         ctx.font = "bold 42px Georgia, 'Times New Roman', serif";
-        ctx.fillText(`SCORE OBTAINED: ${attempt.score} / ${attempt.totalMarks}`, 800, 845);
+        ctx.fillText(`SCORE OBTAINED: ${attempt.score} / ${attempt.totalMarks}`, 800, 795);
 
         // 5. Auto Live Date & Time
-        ctx.fillStyle = "#64748b";
+        ctx.fillStyle = "#475569";
         ctx.font = "24px Georgia, 'Times New Roman', serif";
-        ctx.fillText(`Date: ${dateTimeStr}`, 800, 965);
+        ctx.fillText(`Date: ${dateTimeStr}`, 800, 905);
 
         try {
           const a = document.createElement("a");
