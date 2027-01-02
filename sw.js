@@ -1,4 +1,4 @@
-const CACHE_NAME = "mtdc-portal-v7";
+const CACHE_NAME = "mtdc-portal-v8";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
