@@ -1956,6 +1956,10 @@
         <h3 style="margin-bottom: 0.6rem;">Today's Classes (Your Section)</h3>
         <div id="todaysClassesContent" style="font-size: 0.9rem; color: var(--text-muted);">Loading today's schedule...</div>
       </div>
+      <div id="quizDeadlineAlertBox" class="info-card hidden" style="margin-bottom: 1.5rem; border-top: 4px solid #7c3aed;">
+        <h3 style="margin-bottom: 0.45rem;">Active Quiz Deadlines (Your Section)</h3>
+        <div id="quizDeadlineAlertList" style="display:flex; flex-direction:column; gap:0.55rem; font-size:0.88rem;"></div>
+      </div>
       <div class="overview-grid" style="margin-bottom: 1.5rem;">
         <div class="info-card" style="border-top: 4px solid #7c3aed;">
           <h3 style="margin-bottom: 0.35rem;">Exam Countdown</h3>
@@ -2392,6 +2396,10 @@
               <label for="quizTitleInput">Quiz Title</label>
               <input type="text" id="quizTitleInput" class="form-control" placeholder="e.g., Unit 1 Quiz (50 Marks)" />
             </div>
+            <div class="marks-control-group">
+              <label for="quizDeadlineInput">Deadline (Date &amp; Time)</label>
+              <input type="datetime-local" id="quizDeadlineInput" class="form-control" />
+            </div>
           </div>
 
           <div class="marks-controls" style="margin-top: 0; flex-direction: column; align-items: stretch;">
@@ -2437,6 +2445,7 @@
                     <th>Unit</th>
                     <th>Title</th>
                     <th>Questions</th>
+                    <th>Deadline</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -4145,6 +4154,177 @@
       }
       return _origDownloadQuizScoresCSV();
     };
+    function parseQuizDeadlineMs(quiz) {
+      const raw = quiz?.deadline || quiz?.deadlineIso || quiz?.dueAt || "";
+      if (!raw) return null;
+      const ms = Date.parse(raw);
+      return Number.isFinite(ms) ? ms : null;
+    }
+
+    function formatQuizDeadline(quiz) {
+      const ms = parseQuizDeadlineMs(quiz);
+      if (!ms) return "No deadline";
+      return new Date(ms).toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function isQuizExpired(quiz) {
+      const ms = parseQuizDeadlineMs(quiz);
+      return ms !== null && Date.now() > ms;
+    }
+
+    function getRemainingDeadlineText(quiz) {
+      const ms = parseQuizDeadlineMs(quiz);
+      if (!ms) return "";
+      const diff = ms - Date.now();
+      if (diff <= 0) return "Expired";
+      const totalMins = Math.floor(diff / 60000);
+      const days = Math.floor(totalMins / (60 * 24));
+      const hours = Math.floor((totalMins % (60 * 24)) / 60);
+      const mins = totalMins % 60;
+      if (days > 0) return `${days}d ${hours}h left`;
+      if (hours > 0) return `${hours}h ${mins}m left`;
+      return `${mins}m left`;
+    }
+
+    function renderStudentQuizDeadlineAlerts() {
+      const box = document.getElementById("quizDeadlineAlertBox");
+      const list = document.getElementById("quizDeadlineAlertList");
+      const student = getCurrentStudent();
+      if (!box || !list) return;
+
+      if (!student || !Array.isArray(cachedQuizzes) || !cachedQuizzes.length) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      const secQuizzes = cachedQuizzes.filter(
+        q => String(q.courseId || "").trim().toUpperCase() === String(student.course || "").trim().toUpperCase()
+      );
+      if (!secQuizzes.length) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      list.innerHTML = secQuizzes.map(q => {
+        const attempt = cachedQuizAttempts.find(
+          a => a.quizId === q.id && String(a.htno).toUpperCase() === String(student.roll).toUpperCase()
+        );
+        const expired = isQuizExpired(q);
+        const deadlineLabel = formatQuizDeadline(q);
+        const leftLabel = getRemainingDeadlineText(q);
+        const statusText = attempt
+          ? `Completed (${attempt.score}/${attempt.totalMarks})`
+          : expired
+            ? "Deadline Passed"
+            : `Complete before ${deadlineLabel}${leftLabel ? ` • ${leftLabel}` : ""}`;
+        const badgeStyle = attempt
+          ? "background:#dcfce7;color:#15803d;"
+          : expired
+            ? "background:#fee2e2;color:#b91c1c;"
+            : "background:#fef3c7;color:#92400e;";
+
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;padding:0.65rem 0.85rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-slate);">
+            <div>
+              <strong style="color:var(--navy);">${escapeHtml(q.subjectKey)} • ${escapeHtml(q.unit)} — ${escapeHtml(q.title)}</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Deadline: ${escapeHtml(deadlineLabel)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="status-badge" style="${badgeStyle}">${escapeHtml(statusText)}</span>
+              <button type="button" class="btn ${attempt ? "btn-outline" : expired ? "btn-outline" : "btn-primary"} btn-sm"
+                ${(!attempt && expired) ? "disabled" : ""}
+                onclick="openQuizModal('${escapeAttr(q.id)}')">
+                ${attempt ? "View Answers" : expired ? "Closed" : "Attempt Quiz"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const _origRenderCoursesGrid_Deadline = renderCoursesGrid;
+    renderCoursesGrid = function () {
+      _origRenderCoursesGrid_Deadline();
+      renderStudentQuizDeadlineAlerts();
+    };
+
+    const _origUploadNewQuiz_Deadline = uploadNewQuiz;
+    uploadNewQuiz = async function () {
+      const deadlineVal = (document.getElementById("quizDeadlineInput")?.value || "").trim();
+      const courseId = document.getElementById("quizCourseSelect")?.value || "";
+      const subjectKey = document.getElementById("quizSubjectSelect")?.value || "";
+      const unit = document.getElementById("quizUnitSelect")?.value || "";
+      const title = (document.getElementById("quizTitleInput")?.value || "").trim() || `${unit} Quiz`;
+      const totalMarks = Number(document.getElementById("quizTotalMarksInput")?.value) || 50;
+      const lines = (document.getElementById("quizQuestionsInput")?.value || "").trim().split("\n").map(l => l.trim()).filter(Boolean);
+
+      if (!deadlineVal) {
+        return showToast("Please select a Quiz Deadline date & time.", "error");
+      }
+      if (typeof isSectionAllowedForStaff === "function" && !isSectionAllowedForStaff(courseId)) {
+        return showToast(`Access Denied: You can only publish quizzes for ${getActiveLecturerRole().sections.join(", ")}.`, "error");
+      }
+
+      const questions = [];
+      for (const line of lines) {
+        const p = line.split("|").map(x => x.trim());
+        if (p.length < 6) return showToast("Format error! Use Question|A|B|C|D|Ans", "error");
+        questions.push({ q: p[0], A: p[1], B: p[2], C: p[3], D: p[4], ans: p[5].toUpperCase() });
+      }
+      const targetCount = Number(document.getElementById("quizQuestionCountInput")?.value) || 0;
+      if (!questions.length || (targetCount > 0 && questions.length !== targetCount)) {
+        return showToast(`Target ${targetCount} questions match kaledhu!`, "error");
+      }
+
+      const deadlineIso = new Date(deadlineVal).toISOString();
+      const res = await apiPost({
+        action: "addQuiz",
+        quiz: {
+          id: "quiz_" + Date.now(),
+          courseId,
+          subjectKey,
+          unit,
+          title,
+          totalMarks,
+          deadline: deadlineIso,
+          questions,
+          createdAt: new Date().toLocaleDateString()
+        }
+      });
+
+      if (res.ok) {
+        document.getElementById("quizTitleInput").value = "";
+        document.getElementById("quizQuestionsInput").value = "";
+        document.getElementById("quizDeadlineInput").value = "";
+        updateQuizQuestionCounter();
+        await fetchQuizzesFromServer();
+        renderStudentQuizDeadlineAlerts();
+        showToast("Quiz published with deadline!", "success");
+      }
+    };
+
+    const _origOpenQuizModal_Deadline = openQuizModal;
+    openQuizModal = function (quizId) {
+      const quiz = cachedQuizzes.find(q => q.id === quizId);
+      const student = getCurrentStudent();
+      if (quiz && student) {
+        const attempt = cachedQuizAttempts.find(
+          a => a.quizId === quiz.id && String(a.htno).toUpperCase() === String(student.roll).toUpperCase()
+        );
+        if (!attempt && isQuizExpired(quiz)) {
+          showToast(`Quiz deadline passed (${formatQuizDeadline(quiz)}).`, "error");
+          return;
+        }
+      }
+      _origOpenQuizModal_Deadline(quizId);
+    };
 
     const _origRenderAdminView_Scope = renderAdminView;
     renderAdminView = async function () {
@@ -4433,11 +4613,70 @@
       const res = await apiPost({ action: "addQuiz", quiz: { id: "quiz_" + Date.now(), courseId, subjectKey, unit, title, totalMarks, questions, createdAt: new Date().toLocaleDateString() } });
       if (res.ok) { document.getElementById("quizTitleInput").value = ""; document.getElementById("quizQuestionsInput").value = ""; updateQuizQuestionCounter(); await fetchQuizzesFromServer(); showToast("Quiz published!", "success"); }
     }
-    async function deleteQuiz(id) { if (!confirm("Delete this quiz?")) return; await apiPost({ action: "deleteQuiz", id }); await fetchQuizzesFromServer(); showToast("Deleted.", "info"); }
+    async function extendQuizDeadline(quizId) {
+      const quiz = cachedQuizzes.find(q => q.id === quizId);
+      if (!quiz) return showToast("Quiz not found.", "error");
+
+      const currentMs = typeof parseQuizDeadlineMs === "function" ? parseQuizDeadlineMs(quiz) : null;
+      const baseTime = currentMs && currentMs > Date.now() ? currentMs : Date.now();
+      const suggestedIso = new Date(baseTime + 48 * 60 * 60 * 1000).toISOString().slice(0, 16);
+
+      const input = prompt(
+        `Extend deadline for "${quiz.unit} — ${quiz.title}" (${quiz.courseId}).\nEnter new date & time (YYYY-MM-DDTHH:MM):`,
+        suggestedIso
+      );
+      if (!input) return;
+
+      const parsedMs = Date.parse(input.trim());
+      if (!Number.isFinite(parsedMs)) {
+        return showToast("Invalid date/time format. Use YYYY-MM-DDTHH:MM.", "error");
+      }
+
+      const newDeadlineIso = new Date(parsedMs).toISOString();
+      quiz.deadline = newDeadlineIso;
+      quiz.deadlineIso = newDeadlineIso;
+
+      try {
+        showToast("Updating quiz deadline...", "info");
+        await apiPost({
+          action: "updateQuizDeadline",
+          quizId: quiz.id,
+          deadline: newDeadlineIso
+        });
+      } catch (e) {}
+
+      renderAdminQuizzesAndScores();
+      if (typeof renderStudentQuizDeadlineAlerts === "function") {
+        renderStudentQuizDeadlineAlerts();
+      }
+      showToast("Quiz deadline extended!", "success");
+    }
     function renderAdminQuizzesAndScores() {
       const qBody = document.getElementById("adminQuizzesBody");
-      if (qBody) qBody.innerHTML = cachedQuizzes.length ? cachedQuizzes.map(q => `<tr><td><strong>${escapeHtml(q.courseId)}</strong></td><td>${escapeHtml(q.subjectKey)}</td><td>${escapeHtml(q.unit)}</td><td>${escapeHtml(q.title)}</td><td>${JSON.parse(q.questionsJson || "[]").length} Qs (${q.totalMarks} M)</td><td><button class="btn btn-danger btn-sm" onclick="deleteQuiz('${escapeAttr(q.id)}')">Delete</button></td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;">No quizzes uploaded yet.</td></tr>`;
-      const filterSel = document.getElementById("quizScoresCourseFilter");
+      if (qBody) {
+        qBody.innerHTML = cachedQuizzes.length
+          ? cachedQuizzes.map(q => {
+              const qCount = JSON.parse(q.questionsJson || "[]").length;
+              const expired = typeof isQuizExpired === "function" ? isQuizExpired(q) : false;
+              const deadlineText = typeof formatQuizDeadline === "function" ? formatQuizDeadline(q) : (q.deadline || "No deadline");
+              const badgeStyle = expired ? "background:#fee2e2;color:#b91c1c;" : "background:#dcfce7;color:#15803d;";
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(q.courseId)}</strong></td>
+                  <td>${escapeHtml(q.subjectKey)}</td>
+                  <td>${escapeHtml(q.unit)}</td>
+                  <td>${escapeHtml(q.title)}</td>
+                  <td>${qCount} Qs (${q.totalMarks} M)</td>
+                  <td><span class="status-badge" style="${badgeStyle}">${escapeHtml(deadlineText)}</span></td>
+                  <td style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-gold btn-sm" onclick="extendQuizDeadline('${escapeAttr(q.id)}')">Extend Deadline</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteQuiz('${escapeAttr(q.id)}')">Delete</button>
+                  </td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="7" style="text-align:center;">No quizzes uploaded yet.</td></tr>`;
+      }
       if (filterSel && filterSel.options.length <= 1) filterSel.innerHTML = `<option value="">-- Select Course to View --</option>` + COURSES_DATA.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)}</option>`).join("");
       renderAdminQuizScoresFiltered();
     }
