@@ -2810,15 +2810,161 @@
     const SVU_REF_URL = "https://svuniversity.edu.in/degree-course-syllabus/";
 
     const SYLLABUS_DB = {
-      "OS": { code: "Course 8 (B.Sc CS / BCA)", credits: "3 Credits + 1 Credit Lab", fullName: "Operating Systems", units: ["Unit 1: Operating System Fundamentals — Operating System Definition, History and Evolution of OS, Basic OS functions, Types of Operating Systems: Multiprogramming Systems, Batch Systems, Time Sharing Systems; Operating Systems for Personal Computers, Workstations and Hand-held Devices, Process Control & Real time Systems.", "Unit 2: Process & Thread — Processor and User Modes, Kernels, System Calls and System Programs, System View of the Process and Resources, Process Abstraction, Process Hierarchy, Threads, Threading Issues, Thread Libraries; Process Scheduling: Non-Preemptive and Preemptive Scheduling Algorithms.", "Unit 3: Process Management — Concurrent and Dependent Processes, Critical Section, Semaphores, Methods for Inter process Communication; Process Synchronization, Classical Process Synchronization Problems: Producer-Consumer, Reader-Writer. Deadlock, Deadlock Characterization, Necessary and Sufficient Conditions for Deadlock, Deadlock Handling Approaches.", "Unit 4: Memory Management — Physical and Virtual Address Space; Memory Allocation Strategies: Fixed and Variable Partitions, Paging, Segmentation, Virtual Memory.", "Unit 5: File and I/O Management — Directory Structure, File Operations, File Allocation Methods, Device Management, Pipes, Buffer, Shared Memory, Disk Scheduling algorithms."], lab: ["1. LINUX commands: pwd, mkdir, rmdir, grep, chmod, ls, rm, cp.", "2. CPU Scheduling: FCFS, SJF, Priority, Round Robin.", "3. MVT & MFT memory management.", "4. Banker's Algorithm for Deadlock Avoidance & Prevention.", "5. Producer-Consumer problem.", "6. Page replacement: FIFO, LRU, LFU, Optimal.", "7. Disk scheduling: FCFS, SSTF, SCAN, CSCAN."], textbooks: ["Abraham Silberschatz, Peter B. Galvin & Greg Gagne — Operating System Principles"] },
+      "OS": {
+        code: "Course 8 (B.Sc CS / BCA)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Operating Systems",
+        units: [
+          "Unit 1: Operating System Fundamentals — Operating System Definition, History and Evolution of OS, Basic OS functions, Types of Operating Systems: Multiprogramming Systems, Batch Systems, Time Sharing Systems; Operating Systems for Personal Computers, Workstations and Hand-held Devices, Process Control & Real time Systems.",
+          "Unit 2: Process & Thread — Processor and User Modes, Kernels, System Calls and System Programs, System View of the Process and Resources, Process Abstraction, Process Hierarchy, Threads, Threading Issues, Thread Libraries; Process Scheduling: Non-Preemptive and Preemptive Scheduling Algorithms.",
+          "Unit 3: Process Management — Concurrent and Dependent Processes, Critical Section, Semaphores, Methods for Inter process Communication; Process Synchronization, Classical Process Synchronization Problems: Producer-Consumer, Reader-Writer. Deadlock, Deadlock Characterization, Necessary and Sufficient Conditions for Deadlock, Deadlock Handling Approaches: Deadlock Prevention, Deadlock Avoidance and Deadlock Detection and Recovery.",
+          "Unit 4: Memory Management — Physical and Virtual Address Space; Memory Allocation Strategies: Fixed and Variable Partitions, Paging, Segmentation, Virtual Memory.",
+          "Unit 5: File and I/O Management — Directory Structure, File Operations, File Allocation Methods, Device Management, Pipes, Buffer, Shared Memory, Disk Scheduling algorithms."
+        ],
+        lab: [
+          "1. Illustrate the LINUX commands: a) pwd b) mkdir c) rmdir d) grep e) chmod f) ls g) rm h) cp.",
+          "2. Write a program to calculate average waiting time and turn around time of each process using CPU Scheduling algorithms: a) FCFS b) SJF c) Priority d) Round Robin.",
+          "3. Simulate MVT and MFT memory management technique.",
+          "4. Write a program for Banker's Algorithm for Dead Lock Avoidance.",
+          "5. Implement Banker's Algorithm for Dead Lock Prevention.",
+          "6. Write a program to simulate Producer-Consumer problem.",
+          "7. Simulate all Page replacement algorithms: a) FIFO b) LRU c) LFU d) Optimal.",
+          "8. Simulate Paging Techniques of memory management.",
+          "9. Simulate the following disk scheduling algorithms: a) FCFS b) SSTF c) SCAN d) CSCAN."
+        ],
+        textbooks: [
+          "1. Operating System Principles — Abraham Silberschatz, Peter Baer Galvin and Greg Gagne, 7th Edition, Wiley India Edition",
+          "2. Operating Systems: Internals and Design Principles — Stallings, Pearson Edition",
+          "Reference: Operating Systems Design and Implementation — Andrew S. Tanenbaum, 3rd Edition, Pearson",
+          "Reference: A Text Book of Operating Systems — Singh, Kaur and Gupta, Khanna Publishers"
+        ]
+      },
       "CN": { code: "Course 9 (B.Sc CS)", credits: "3 Credits + 1 Credit Lab", fullName: "Computer Networks", units: ["Unit 1: Introduction to Computer Networks — Network hardware, software, OSI, TCP/IP Reference models, Physical Layer: Guided & Wireless transmission.", "Unit 2: Data link layer — Framing, Error detection/correction, Sliding Window, ALOHA, CSMA, Wireless LANs.", "Unit 3: Network Layer — Routing algorithms, Congestion Control, QoS, Internetworking.", "Unit 4: Transport Layer — Addressing, Connection establishment/release, TCP and UDP protocols.", "Unit 5: Application Layer — DNS, E-mail, SMTP, WWW, HTTP and HTTPS."], lab: ["1. Network tools, devices & cables.", "2. Building a LAN & IP Addressing.", "3. Packet Tracer: Router configuration, Static Routing, RIP, OSPF, DNS, VLAN."], textbooks: ["Andrew S. Tanenbaum — Computer Networks"] },
-      "PYTHON": { code: "Course 8/10 (B.Sc CS / BCA / BCA AI)", credits: "3 Credits + 1 Credit Lab", fullName: "Python Programming", units: ["Unit 1: Basics of Python Programming — Features, history, IDEs, variables, Data types, input, comments, Indentation, Operators, Type conversion, Decision & Iterative Statements, Nested loops, break, continue, pass.", "Unit 2: Strings and Collections — Strings, Lists, Tuples, Dictionaries and their built-in methods.", "Unit 3: Functions and Modules — Function definition/call, Scope, arguments, Lambda, Recursion, Modules, Packages, globals(), locals(), reload().", "Unit 4: Exception Handling — Errors & Exceptions, multiple except, else, finally, re-raising, Assertions.", "Unit 5: File Handling & Database Connectivity — File operations, Database connectivity using Python & SQL."], lab: ["1. Display a welcome message using print().", "2. Declare and use identifiers belonging to strings, integers, floats, and booleans.", "3. Accept user input and display each value with type().", "4. String operations: .upper(), .find(), .replace().", "5. Reverse string, count vowels and words.", "6. Slicing, sorting, and list comprehension.", "7. List methods: append(), extend(), insert(), remove(), pop(), sort().", "8. Tuples: indexing, slicing, immutability, nested tuples.", "9. Dictionaries: CRUD and iteration.", "10. Variable length arguments.", "11. Lambda and recursive functions.", "12. globals(), locals(), and reload().", "13. Exception handling and assertions.", "14. Copy file contents in reverse order.", "15. Datasets using NumPy and Pandas.", "16. Database connectivity and SQL commands."], textbooks: ["Reema Thareja — Python Programming using Problem Solving Approach"] },
+      "PYTHON": {
+        code: "Course 8/10 (B.Sc CS / BCA / BCA AI)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Python Programming",
+        units: [
+          "Unit 1: Basics of Python Programming — Features of python, history of python, Python IDEs, Writing and Executing Python Program, literal constants, variables and identifiers, Data types, input operation, comments, Reserved words, Indentation, Operators and Expressions: Expressions in python, Operations in Strings, Other Data types, Type conversion, Decision control Statements, Iterative Statements, Nested loops, break, Continue, Pass Statements, else statement used with loops.",
+          "Unit 2: Strings and Collections — Strings: Built-in String Methods and Functions. Lists: Access values in List, Updating values in Lists, Nested lists, Basic list operations, List Methods. Tuple: Creating, Accessing, Updating and Deleting Elements in a tuple, Nested tuples. Dictionaries: Creating a dictionary, Accessing values, Modifying an Entry, Deleting items, Built in Dictionary Functions and Methods.",
+          "Unit 3: Functions and Modules — Function Definition, Function Call, Variable Scope and lifetime, The return statement, Required Arguments, Keyword Arguments, Default Arguments and Variable Length Arguments, Lambda Functions, Recursive Functions. Importing Libraries, Modules, Packages in python, Standard library modules - globals(), locals(), and reload(), Function Redefinition.",
+          "Unit 4: Exception Handling — Errors and Exceptions, Handling Exceptions, Multiple Except blocks, Multiple Exceptions in a single block, Except Block without Exception, The else clause, Built-in and user-defined Exceptions, The finally block, Re-raising Exception, Assertions in python.",
+          "Unit 5: File Handling & Database Connectivity — Types of files in Python, Opening and Closing files, Reading and Writing files: write() and writelines() methods, append() method, read() and readlines() methods, Splitting words, File Positions. Database connectivity using Python, Executing SQL commands using python, Assimilating SQL command results using python."
+        ],
+        practicals: [
+          "1. Display a welcome message using print().",
+          "2. Declare and use identifiers belonging to strings, integers, floats, and booleans.",
+          "3. Accept user input (name, age, height, student status) and display each value with its type using type().",
+          "4. Perform operations like .upper(), .find(), .replace() on strings.",
+          "5. Write a program to reverse the string, count vowels and words.",
+          "6. Write a program for slicing, sorting, and list comprehension.",
+          "7. Program to apply list methods: append(), extend(), insert(), remove(), pop(), sort().",
+          "8. Create tuples to store student (name, age, course) data and perform: a. Accessing elements using indexing and slicing. b. Demonstrate immutability by attempting to modify a tuple. c. Create and navigate nested tuples.",
+          "9. Create a dictionary with student roll number as keys and names/marks as values: a. Accessing, adding, updating, and deleting key-value pairs. b. Iterating through keys, values, and items.",
+          "10. Write a program to demonstrate variable length arguments.",
+          "11. Write a program to illustrate lambda and recursive functions.",
+          "12. Write a program to demonstrate globals(), locals(), and reload() functions.",
+          "13. Demonstrate exception handling and assertions in Python.",
+          "14. Write a Python program to copy the contents of one file into another in reverse order.",
+          "15. Working with Datasets using Numpy and Pandas.",
+          "16. Write a program to connect to the database and retrieve the required information using SQL commands."
+        ],
+        textbooks: [
+          "Reema Thareja — Python Programming using Problem Solving Approach, Oxford University Press, 2020",
+          "Budd TA — Exploring Python, McGraw-Hill Education, 1st Edition, 2011",
+          "Ref: Martin C. Brown — Python: The Complete Reference, McGraw Hill, 2018",
+          "Ref: Fundamentals of Python"
+        ]
+      },
       "PYTHON DAV": { code: "Course 8 (B.Sc DS)", credits: "3 Credits + 1 Credit Lab", fullName: "Python for Data Analysis & Visualization", units: ["Unit 1: NumPy Essentials.", "Unit 2: Pandas Basics and Data Structures.", "Unit 3: Data Input, Output, and Cleaning.", "Unit 4: String Operations and Feature Engineering.", "Unit 5: Data Wrangling, Reshaping & Visualization."], textbooks: ["Wes McKinney — Python for Data Analysis"] },
       "DOC. DB": { code: "Course 9 (B.Sc DS)", credits: "3 Credits + 1 Credit Lab", fullName: "Document Oriented Database", units: ["Unit 1: NoSQL & MongoDB Fundamentals.", "Unit 2: MongoDB Architecture & Data Modeling.", "Unit 3: CRUD Operations and Querying.", "Unit 4: Embedded vs Normalized Models & Aggregation.", "Unit 5: Indexing & Replication."], textbooks: ["Shashank Tiwari — Professional NoSQL"] },
       "DATA MINING": { code: "Course 10 (B.Sc DS)", credits: "3 Credits + 1 Credit Lab", fullName: "Data Mining", units: ["Unit 1: Data Warehousing.", "Unit 2: Data Mining & Preprocessing.", "Unit 3: Association Analysis.", "Unit 4: Classification.", "Unit 5: Clustering Techniques."], textbooks: ["Jiawei Han, Micheline Kamber & Jian Pei — Data Mining"] },
-      "PROLOG": { code: "Course 9 (BCA AI)", credits: "3 Credits + 1 Credit Lab", fullName: "Prolog Programming", units: ["Unit 1: Family relations, rules, recursion.", "Unit 2: Data objects, Matching, Monkey and banana.", "Unit 3: Lists, Operators, Arithmetic, Eight queens.", "Unit 4: Cut, Negation, File I/O.", "Unit 5: Term manipulation, bagof, setof, findall."], textbooks: ["Ivan Bratko — Prolog Programming for Artificial Intelligence"] },
-      "AI FOR GAMES": { code: "Course 10 (BCA AI)", credits: "3 Credits + 1 Credit Lab", fullName: "Artificial Intelligence for Games", units: ["Unit 1: Introduction to Game AI.", "Unit 2: Position & Orientation Matching.", "Unit 3: Pursue, Evade, Flocking.", "Unit 4: Path finding Algorithms.", "Unit 5: Steering Pipeline & Decision Trees."], textbooks: ["Ian Millington & John Funge — AI for Games"] },
-      "SE": { code: "Course 10 (BCA)", credits: "3 Credits + 1 Credit Lab", fullName: "Software Engineering", units: ["Unit 1: SDLC Models.", "Unit 2: Requirement Analysis & SRS.", "Unit 3: Software Design & UML.", "Unit 4: Software Testing.", "Unit 5: Software Maintenance."], textbooks: ["Roger S. Pressman — Software Engineering"] },
+      "PROLOG": {
+        code: "Course 9 (BCA AI)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Prolog Programming",
+        units: [
+          "Unit 1: An example program — Defining family relations, Extending the example program by rules, A recursive rule definition, How Prolog answers questions, Declarative and procedural meaning of programs.",
+          "Unit 2: Data objects & Matching — Data objects, Matching, Declarative meaning of Prolog programs, Procedural meaning, Example: monkey and banana, Order of clauses and goals, Remarks on the relation between Prolog and logic.",
+          "Unit 3: Lists, Operators, Arithmetic — Representation of lists, Some operations on lists, Operator notation, Arithmetic. Retrieving structured information from a database, Doing data abstraction, Simulating a non-deterministic automaton, Travel planning, The eight queens problem.",
+          "Unit 4: Cut, Negation & Input/Output — Preventing backtracking, Examples using cut, Negation as failure, Problems with cut and negation. Input and Output: Communication with files, Processing files of terms, Manipulating characters, Constructing and decomposing atoms, Reading programs: consult, reconsult.",
+          "Unit 5: Term Manipulation & Good Programming — Testing the type of terms, Constructing and decomposing terms: arg, name, Various kinds of equality, Control facilities, bagof, setof and findall. General principles of good programming, How to think about Prolog programs, Programming style, Debugging, Efficiency."
+        ],
+        lab: [
+          "1. Family Relationship Program: Define facts for parent, male, female; Extend using rules for father, mother, sibling, grandparent; Demonstrate recursive rule for ancestor.",
+          "2. Understanding Prolog Execution: Write a recursive program for factorial or Fibonacci; Trace how Prolog answers queries step-by-step.",
+          "3. Monkey and Banana Problem: Implement the classic AI problem using state representation; Demonstrate procedural and declarative meaning.",
+          "4. Order of Clauses and Goals: Write a program where changing clause order affects output; Demonstrate matching and goal resolution.",
+          "5. List Operations: Write Prolog programs to find length of a list, reverse a list, and check membership.",
+          "6. Eight Queens Problem: Implement solution using recursion and backtracking.",
+          "7. Using Cut and Negation: Write programs demonstrating Cut (!) and Negation as failure; Show how backtracking is prevented.",
+          "8. File Handling in Prolog: Write a program to read terms from a file and write output to another file.",
+          "9. Term Manipulation: Use predicates arg/3, name/2, =, == etc.; Demonstrate different types of equality.",
+          "10. Aggregation Predicates: Write programs using bagof, setof, and findall; Compare outputs and explain differences."
+        ],
+        textbooks: [
+          "1. Programming in Prolog — William F. Clocksin and Christopher S. Mellish, Springer",
+          "2. Prolog Programming for Artificial Intelligence — Ivan Bratko, Pearson Education",
+          "Reference: The Art of Prolog — Leon Sterling and Ehud Shapiro, MIT Press",
+          "Reference: Learn Prolog Now! — Patrick Blackburn, Johan Bos, and Kristina Striegnitz",
+          "Reference: Prolog and Natural Language Analysis — Fernando C.N. Pereira and Stuart M. Shieber"
+        ]
+      },
+      "AI FOR GAMES": {
+        code: "Course 10 (BCA AI)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Artificial Intelligence for Games",
+        units: [
+          "Unit 1: Introduction to Game AI — Course Overview, Roles of AI in Game design, Game AI Interfaces (Movement, Path finding, Decision Making, Strategy), Complexity (Artificial Stupidity, Intelligent Mistakes). Game AI Inputs, Outputs, and Behaviors: The 2D Rigid body Agent, Steering Output, Variable Matching.",
+          "Unit 2: Position & Orientation Matching — Position Matching: Kinematic and Dynamic. Orientation Matching: Kinematic and Dynamic: Align, Wander. Advanced Movement: Delegation and Combination: Interfaces, Blending, Arbitration.",
+          "Unit 3: Advanced Movement & Group Movement — Advanced Position and Orientation Matching: Pursue, Evade, Face, Look Where You Are Going. Group Movement: Separation, Flocking.",
+          "Unit 4: Path finding Algorithms — Structure of Path finding Algorithms: Directed Weighted Graphs, The Family of Search Algorithms. Abstraction Schemes: Lifting and Grounding (Tile Graph, Navmesh), Path Follow Movement.",
+          "Unit 5: Steering Pipeline & Decision Making — From Path finding to Movement: The Steering Pipeline, Obstacle and Collision Avoidance. Structure of Decision Making Algorithms: Actions, Action Manager. Decision Trees: Nodes (Decisions, Actions), Design, Performance."
+        ],
+        lab: [
+          "1. Implement a 2D Rigid Body Agent with basic movement and steering output (velocity, acceleration control).",
+          "2. Develop a simple AI-controlled character demonstrating artificial stupidity and intelligent mistakes in gameplay.",
+          "3. Implement Position Matching using Kinematic and Dynamic models.",
+          "4. Implement Orientation Matching behaviors such as Align and Wander with blending or arbitration techniques.",
+          "5. Implement Pursue and Evade behaviors between two agents in a 2D environment.",
+          "6. Implement Flocking behavior using Separation and basic Group Movement algorithms.",
+          "7. Implement A* pathfinding using a Directed Weighted Graph.",
+          "8. Implement a Tile-based Graph or Navmesh abstraction and simulate Path Following movement.",
+          "9. Implement Obstacle Avoidance using the Steering Pipeline approach.",
+          "10. Design and implement a Decision Tree for a game character (e.g., enemy AI with attack/defend/patrol states)."
+        ],
+        textbooks: [
+          "Ian Millington & John Funge — AI for Games"
+        ]
+      },
+      "SE": {
+        code: "Course 10 (BCA)",
+        credits: "3 Credits + 1 Credit Lab",
+        fullName: "Software Engineering",
+        units: [
+          "Unit 1: Software Engineering Foundations and Requirements Engineering — Definition of Software engineering, Software life cycle models: Waterfall, Prototyping, Evolutionary, Spiral and Agile models. Comparison among development life cycles.",
+          "Unit 2: Requirement Analysis and Specification — Feasibility study, Requirements gathering, Functional and Non-functional requirements, Requirements analysis and specification, design of software requirement specification (SRS).",
+          "Unit 3: Software Design Principles and Development Practices — Introduction to software design, modularity, cohesion, coupling and layering, functional design, and solution design, use of DFD and Structure chart in software design, UML in software design, user interface design. Software Development Basics, Coding standards, Version Control and Code review techniques.",
+          "Unit 4: Software Testing — Fundamentals of testing (verification and validation), White-box and black-box testing, unit testing, integration testing, system testing, acceptance testing (alpha testing and beta testing), test scenarios and test case design, automation testing and manual testing.",
+          "Unit 5: Software Maintenance — Introduction to software maintenance, corrective maintenance, perfective maintenance, adaptive maintenance, preventive maintenance, challenges in software maintenance, metrics related to software maintenance."
+        ],
+        lab: [
+          "Note: Select domain of interest (e.g., College Management System) and identify multi-tier software applications (e.g., Online Fee Collection). Analyze, design and develop this application:",
+          "1. Develop an SRS document. Also develop risk management and project plan (Gantt chart).",
+          "2. Understanding of System modeling: Data modeling using ER-Diagram — Draw an ER Diagram which also includes generalization, specialization and aggregation of specified problem statements.",
+          "3. Understanding of System modeling: Functional modeling: DFD Context and draw it.",
+          "4. Understanding of System modeling: UML and draw it.",
+          "5. Develop a sample calculator program and perform Black-box Testing: a. Identify test scenarios without viewing the internal code. b. Write test cases for valid and invalid inputs. c. Execute the test cases and record outcomes.",
+          "6. Develop a sample login authentication page and perform White-box Testing: a. Analyze the code for all possible paths, conditions, and loops. b. Apply statement coverage and branch coverage techniques. c. Test internal functions with known inputs.",
+          "7. For the above login authentication page, perform: a. Simulate maintenance activities — Corrective Maintenance (fix an existing bug), Perfective Maintenance (add a new user-requested feature), Adaptive Maintenance (modify code to adapt to a new platform or library version), Preventive Maintenance (refactor code for readability, performance, or security). b. Document each change with Problem description, Type of maintenance, Before and after screenshots, and Change summary."
+        ],
+        textbooks: [
+          "1. Software Engineering: A Practitioner's Approach — Roger Pressman, McGraw Hill, 6th Edition",
+          "2. Software Engineering — Sommerville, Addison Wesley, 7th Edition",
+          "Reference: Fundamentals of Software Engineering — Rajib Mall, PHI, 5th Edition",
+          "Reference: Fundamentals of Software Engineering — Hitesh, BPB Publications"
+        ]
+      },
       "ADV. ACC": { code: "Course 8 (B.Com CA)", credits: "4 Credits (5 hrs/week)", fullName: "Advanced Accounting", units: ["Unit 1: Incomplete Records.", "Unit 2: Non-Profit Organisations.", "Unit 3: Branch Accounting.", "Unit 4: Banking Companies.", "Unit 5: Insurance Company Accounts."], textbooks: ["M.C. Shukla, T.S. Grewal & S.C. Gupta — Advanced Accounts"] },
       "COST & MGMT": { code: "Course 9/10 (B.Com CA)", credits: "4 Credits", fullName: "Cost & Management Accounting", units: ["Unit 1: Cost Sheet.", "Unit 2: Material & Labour Cost.", "Unit 3: Job & Batch Costing.", "Unit 4: Financial Statement Analysis.", "Unit 5: Marginal Costing."], textbooks: ["T.S. Reddy & Y. Hari Prasad Reddy — Cost Accounting"] },
       "DS PYTHON": { code: "Course 10 (B.Com CA)", credits: "3 Credits + 1 Credit Lab", fullName: "Data Science using Python", units: ["Unit 1: Intro to Data Science.", "Unit 2: Basic Python Part-I.", "Unit 3: Basic Python Part-II.", "Unit 4: NumPy & Pandas.", "Unit 5: EDA & Visualization."], textbooks: ["Wes McKinney — Python for Data Analysis"] },
