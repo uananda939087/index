@@ -1562,6 +1562,45 @@
       font-size: 0.92rem;
       font-weight: 600;
     }
+    /* =========================================================
+       STAFF DRAFT INDICATOR & LOCKED ROSTER STYLES
+       ========================================================= */
+    .draft-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .draft-badge.saved {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .btn-unsaved-pulse {
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.45);
+      border-color: #f59e0b !important;
+    }
+
+    .roster-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+    }
     /* DARK MODE THEME */
     body.dark-mode {
       --bg-slate: #0b1120;
@@ -2123,7 +2162,7 @@
                 <input type="checkbox" id="toggleBestOf1" onchange="renderMidTable()" />
                 Show Best of 1 (out of 15)
               </label>
-              <button class="btn btn-primary btn-sm" onclick="saveMidMarks(true)">Save Marks</button>
+              <button class="btn btn-primary btn-sm" onclick="saveMidMarks(true)">Save Marks</button><span id="midDraftBadge" class="draft-badge saved">All Saved</span>
               <button class="btn btn-success btn-sm" onclick="downloadMidCSV()">Download MID Sheet (CSV)</button>
               <button class="btn btn-outline btn-sm" onclick="clearMidMarks()">Clear Sheet</button>
             </div>
@@ -2169,7 +2208,7 @@
               <p>Select a student section, lecturer, subject, and date to mark Present / Absent.</p>
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button class="btn btn-primary btn-sm" onclick="saveAttendance(true)">Save Attendance</button>
+              <button class="btn btn-primary btn-sm" onclick="saveAttendance(true)">Save Attendance</button><span id="attDraftBadge" class="draft-badge saved">All Saved</span>
               <button class="btn btn-success btn-sm" onclick="downloadAttendanceCSV()">Download Attendance (CSV)</button>
               <button type="button" class="btn btn-success btn-sm" onclick="bulkMarkAttendance('P')">Mark All Present</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="bulkMarkAttendance('A')">Mark All Absent</button>
@@ -2575,6 +2614,11 @@
           This will wipe local portal storage and start fresh. Type <strong>RESET</strong> below to confirm:
         </p>
         <input type="text" id="factoryResetConfirmInput" class="form-control" placeholder="Type RESET" />
+        <div style="margin-top: 0.85rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-success btn-sm" onclick="downloadQuickResetBackupCSV()">
+            Download Quick Backup (CSV)
+          </button>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" onclick="closeFactoryResetModal()">Cancel</button>
@@ -3948,6 +3992,169 @@
         showToast("Reset failed. Please try again.", "error");
       }
     }
+    let midHasUnsavedDraft = false;
+    let attHasUnsavedDraft = false;
+
+    function setDraftIndicator(type, hasUnsaved) {
+      if (type === "mid") {
+        midHasUnsavedDraft = hasUnsaved;
+        const badge = document.getElementById("midDraftBadge");
+        const btn = document.getElementById("midSaveBtn");
+        if (badge) {
+          badge.textContent = hasUnsaved ? "Unsaved changes" : "All Saved";
+          badge.classList.toggle("saved", !hasUnsaved);
+        }
+        if (btn) btn.classList.toggle("btn-unsaved-pulse", hasUnsaved);
+      } else {
+        attHasUnsavedDraft = hasUnsaved;
+        const badge = document.getElementById("attDraftBadge");
+        const btn = document.getElementById("attSaveBtn");
+        if (badge) {
+          badge.textContent = hasUnsaved ? "Unsaved changes" : "All Saved";
+          badge.classList.toggle("saved", !hasUnsaved);
+        }
+        if (btn) btn.classList.toggle("btn-unsaved-pulse", hasUnsaved);
+      }
+    }
+
+    function applyLecturerRoleDefaults() {
+      const lecRoleStr = localStorage.getItem("mtdc_lecturer_role");
+      if (!lecRoleStr) return;
+      let lec = null;
+      try { lec = JSON.parse(lecRoleStr); } catch (e) { return; }
+      if (!lec || !lec.section) return;
+
+      const midSec = document.getElementById("midSectionSelect");
+      const attSec = document.getElementById("attSectionSelect");
+      if (midSec && midSec.value !== lec.section) {
+        midSec.value = lec.section;
+        onMidSectionChange();
+      }
+      if (attSec && attSec.value !== lec.section) {
+        attSec.value = lec.section;
+        onAttSectionChange();
+      }
+
+      const lecMap = getCourseLecturerMap(lec.section);
+      const matchedEntry = Array.from(lecMap.values()).find(item =>
+        item.faculty.name.toLowerCase() === String(lec.name || "").toLowerCase()
+      );
+
+      if (matchedEntry) {
+        const midLec = document.getElementById("midLecturerSelect");
+        const attLec = document.getElementById("attLecturerSelect");
+        if (midLec) {
+          midLec.value = matchedEntry.faculty.id;
+          onMidLecturerChange();
+        }
+        if (attLec) {
+          attLec.value = matchedEntry.faculty.id;
+          onAttLecturerChange();
+        }
+      }
+
+      if (lec.subject) {
+        const midSub = document.getElementById("midSubjectSelect");
+        const attSub = document.getElementById("attSubjectSelect");
+        if (midSub && Array.from(midSub.options).some(o => o.value === lec.subject)) {
+          midSub.value = lec.subject;
+          renderMidTable();
+        }
+        if (attSub && Array.from(attSub.options).some(o => o.value === lec.subject)) {
+          attSub.value = lec.subject;
+          loadDailyAttendanceFromServer();
+        }
+      }
+    }
+
+    function guardSectionEdit(targetSection, actionLabel) {
+      const lecRoleStr = localStorage.getItem("mtdc_lecturer_role");
+      if (!lecRoleStr) return true;
+      let lec = null;
+      try { lec = JSON.parse(lecRoleStr); } catch (e) { return true; }
+      if (!lec || !lec.section || lec.section === targetSection) return true;
+      return confirm(
+        `Warning: You are logged in as ${lec.name} (assigned to ${lec.section}). Do you really want to ${actionLabel} for ${targetSection}?`
+      );
+    }
+
+    function downloadQuickResetBackupCSV() {
+      const csvEsc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        csvEsc("MTDC PALAMANER — QUICK FACTORY RESET BACKUP"),
+        csvEsc(`Exported At: ${new Date().toLocaleString()}`),
+        ""
+      ];
+
+      lines.push(csvEsc("REGISTERED STUDENTS"));
+      lines.push(["Roll", "Name", "Email", "Course", "Logins"].map(csvEsc).join(","));
+      cachedStudents.forEach(s => lines.push([s.roll, s.name, s.email, s.course, s.loginCount || 0].map(csvEsc).join(",")));
+
+      lines.push("", csvEsc("MID MARKS (LOCAL DRAFT)"));
+      lines.push(["SheetKey", "HTNo", "MID1", "MID2"].map(csvEsc).join(","));
+      const midStore = getStore(STORAGE_KEYS.MID_MARKS);
+      Object.keys(midStore).forEach(k => {
+        Object.keys(midStore[k] || {}).forEach(htno => {
+          const r = midStore[k][htno] || {};
+          lines.push([k, htno, r.mid1 ?? "", r.mid2 ?? ""].map(csvEsc).join(","));
+        });
+      });
+
+      lines.push("", csvEsc("QUIZ ATTEMPTS"));
+      lines.push(["HTNo", "Name", "Course", "Subject", "Unit", "Score", "Total"].map(csvEsc).join(","));
+      cachedQuizAttempts.forEach(a => lines.push([a.htno, a.studentName, a.courseId, a.subjectKey, a.unit, a.score, a.totalMarks].map(csvEsc).join(",")));
+
+      triggerCsvDownload(lines.join("\n"), `MTDC_Quick_Backup_${getTodayDateISO()}.csv`);
+      showToast("Quick backup CSV downloaded!", "success");
+    }
+
+    const _origUpdateMidCell = updateMidCell;
+    updateMidCell = function (htno, field, value) {
+      const sec = document.getElementById("midSectionSelect")?.value || "";
+      if (!guardSectionEdit(sec, "edit MID marks")) return;
+      _origUpdateMidCell(htno, field, value);
+      setDraftIndicator("mid", true);
+    };
+
+    const _origSaveMidMarks = saveMidMarks;
+    saveMidMarks = async function (showMsg) {
+      const sec = document.getElementById("midSectionSelect")?.value || "";
+      if (!guardSectionEdit(sec, "save MID marks")) return;
+      await _origSaveMidMarks(showMsg);
+      setDraftIndicator("mid", false);
+    };
+
+    const _origToggleAttStatus = toggleAttStatus;
+    toggleAttStatus = function (htno) {
+      const sec = document.getElementById("attSectionSelect")?.value || "";
+      if (!guardSectionEdit(sec, "toggle attendance")) return;
+      _origToggleAttStatus(htno);
+      setDraftIndicator("att", true);
+    };
+
+    const _origSaveAttendance = saveAttendance;
+    saveAttendance = async function (showMsg) {
+      const sec = document.getElementById("attSectionSelect")?.value || "";
+      if (!guardSectionEdit(sec, "save attendance")) return;
+      await _origSaveAttendance(showMsg);
+      setDraftIndicator("att", false);
+    };
+
+    const _origSaveAllEditedNames = saveAllEditedNames;
+    saveAllEditedNames = async function () {
+      await _origSaveAllEditedNames();
+      showToast("Roster names confirmed & saved for editable sections (II BCA AI A2 locked).", "success");
+    };
+
+    const _origRenderAdminView = renderAdminView;
+    renderAdminView = async function () {
+      await _origRenderAdminView();
+      if (isAdminAuthenticated()) {
+        applyLecturerRoleDefaults();
+        setDraftIndicator("mid", midHasUnsavedDraft);
+        setDraftIndicator("att", attHasUnsavedDraft);
+      }
+    };
     function escapeHtml(str) { return str == null ? "" : String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     function escapeAttr(str) { return str == null ? "" : String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
