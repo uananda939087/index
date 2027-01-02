@@ -4102,39 +4102,59 @@
       const ctx = c.getContext("2d");
 
       const certImg = new Image();
-      certImg.crossOrigin = "anonymous";
-      certImg.src = "mtdc-cert.png";
+      certImg.src = "mtdc-cert.png?v=" + Date.now();
 
       certImg.onload = function () {
         ctx.drawImage(certImg, 0, 0, 1600, 1200);
 
-        // 1. Student Name (just below "This is to certify that")
+        // Today's real date (DD/MM/YYYY and DD/MM/YY)
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, "0");
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const yyyy = today.getFullYear();
+        const yy = String(yyyy).slice(-2);
+        const fullDate = `${dd}/${mm}/${yyyy}`;
+        const shortDate = `${dd}/${mm}/${yy}`;
+
+        // 1. Student Name (on blank line below "This is to certify that")
         ctx.fillStyle = "#1d4ed8";
         ctx.textAlign = "center";
         ctx.font = "bold italic 38px Georgia, 'Times New Roman', serif";
-        ctx.fillText(student.name.toUpperCase(), 800, 792);
+        ctx.fillText(student.name.toUpperCase(), 800, 818);
 
-        // 2. Course (left side of "Roll No:")
+        // 2. Course (left blank line before "Roll No:")
         ctx.fillStyle = "#0f294a";
         ctx.textAlign = "center";
         ctx.font = "bold 25px Arial, sans-serif";
-        ctx.fillText(student.course, 645, 858);
+        ctx.fillText(student.course, 645, 892);
 
-        // 3. Roll Number (right side of "Roll No:")
+        // 3. Roll Number (right blank line after "Roll No:")
         ctx.textAlign = "left";
-        ctx.fillText(student.roll, 920, 858);
+        ctx.fillText(student.roll, 935, 892);
 
-        // 4. Quiz & Subject Info (below "completed the Unit Quiz in")
+        // 4. Unit & Quiz Name (cleanly centered on the line below "completed the Unit Quiz in")
         ctx.fillStyle = "#1e293b";
         ctx.textAlign = "center";
         ctx.font = "bold 26px Arial, Helvetica, sans-serif";
-        ctx.fillText(`${quiz.unit} — ${quiz.title}`, 800, 918);
+        ctx.fillText(`${quiz.unit} — ${quiz.title}`, 800, 962);
 
-        // 5. Score (split onto the two score blanks: ___ / ___)
+        // 5. Score (centered inside the two blanks: ___ / ___)
         ctx.fillStyle = "#15803d";
         ctx.font = "bold 28px Arial, sans-serif";
-        ctx.fillText(String(attempt.score), 918, 972);
-        ctx.fillText(String(attempt.totalMarks), 998, 972);
+        ctx.fillText(String(attempt.score), 918, 1022);
+        ctx.fillText(String(attempt.totalMarks), 1005, 1022);
+
+        // 6. Auto Real Date on "Awarded on: ______"
+        ctx.fillStyle = "#0f294a";
+        ctx.textAlign = "center";
+        ctx.font = "bold 24px Arial, sans-serif";
+        ctx.fillText(fullDate, 868, 1072);
+
+        // 7. Auto Real Date inside Principal's green signature
+        ctx.fillStyle = "#15803d";
+        ctx.textAlign = "center";
+        ctx.font = "italic bold 20px Georgia, serif";
+        ctx.fillText(shortDate, 1218, 978);
 
         try {
           const a = document.createElement("a");
