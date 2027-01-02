@@ -4102,59 +4102,48 @@
       const ctx = c.getContext("2d");
 
       const certImg = new Image();
-      certImg.src = "mtdc-cert-new.png";
+      certImg.src = "mtdc-cert-v3.png?v=" + Date.now();
 
       certImg.onload = function () {
         ctx.drawImage(certImg, 0, 0, 1600, 1200);
 
-        // Today's real date (DD/MM/YYYY and DD/MM/YY)
-        const today = new Date();
-        const dd = String(today.getDate()).padStart(2, "0");
-        const mm = String(today.getMonth() + 1).padStart(2, "0");
-        const yyyy = today.getFullYear();
-        const yy = String(yyyy).slice(-2);
-        const fullDate = `${dd}/${mm}/${yyyy}`;
-        const shortDate = `${dd}/${mm}/${yy}`;
+        const now = new Date();
+        const dateTimeStr = now.toLocaleString("en-US", {
+          month: "2-digit",
+          day: "2-digit",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
 
-        // 1. Student Name (on blank line below "This is to certify that")
+        // 1. Student Name (below "This is to certify that")
         ctx.fillStyle = "#1d4ed8";
         ctx.textAlign = "center";
-        ctx.font = "bold italic 38px Georgia, 'Times New Roman', serif";
-        ctx.fillText(student.name.toUpperCase(), 800, 818);
+        ctx.font = "bold 54px Georgia, 'Times New Roman', serif";
+        ctx.fillText(student.name, 800, 560);
 
-        // 2. Course (left blank line before "Roll No:")
-        ctx.fillStyle = "#0f294a";
+        // 2. Hall Ticket No & Section
+        ctx.fillStyle = "#475569";
         ctx.textAlign = "center";
-        ctx.font = "bold 25px Arial, sans-serif";
-        ctx.fillText(student.course, 645, 892);
+        ctx.font = "italic 28px Georgia, 'Times New Roman', serif";
+        ctx.fillText(`Hall Ticket No: ${student.roll}  |  Section: ${student.course}`, 800, 650);
 
-        // 3. Roll Number (right blank line after "Roll No:")
-        ctx.textAlign = "left";
-        ctx.fillText(student.roll, 935, 892);
+        // 3. Course / Unit / Subject
+        ctx.fillStyle = "#334155";
+        ctx.font = "italic 28px Georgia, 'Times New Roman', serif";
+        ctx.fillText(`for completing the ${quiz.unit} — ${quiz.title} in ${quiz.subjectKey}`, 800, 730);
 
-        // 4. Unit & Quiz Name (cleanly centered on the line below "completed the Unit Quiz in")
-        ctx.fillStyle = "#1e293b";
-        ctx.textAlign = "center";
-        ctx.font = "bold 26px Arial, Helvetica, sans-serif";
-        ctx.fillText(`${quiz.unit} — ${quiz.title}`, 800, 962);
-
-        // 5. Score (centered inside the two blanks: ___ / ___)
+        // 4. Score
         ctx.fillStyle = "#15803d";
-        ctx.font = "bold 28px Arial, sans-serif";
-        ctx.fillText(String(attempt.score), 918, 1022);
-        ctx.fillText(String(attempt.totalMarks), 1005, 1022);
+        ctx.font = "bold 42px Georgia, 'Times New Roman', serif";
+        ctx.fillText(`SCORE OBTAINED: ${attempt.score} / ${attempt.totalMarks}`, 800, 845);
 
-        // 6. Auto Real Date on "Awarded on: ______"
-        ctx.fillStyle = "#0f294a";
-        ctx.textAlign = "center";
-        ctx.font = "bold 24px Arial, sans-serif";
-        ctx.fillText(fullDate, 868, 1072);
-
-        // 7. Auto Real Date inside Principal's green signature
-        ctx.fillStyle = "#15803d";
-        ctx.textAlign = "center";
-        ctx.font = "italic bold 20px Georgia, serif";
-        ctx.fillText(shortDate, 1218, 978);
+        // 5. Auto Live Date & Time
+        ctx.fillStyle = "#64748b";
+        ctx.font = "24px Georgia, 'Times New Roman', serif";
+        ctx.fillText(`Date: ${dateTimeStr}`, 800, 965);
 
         try {
           const a = document.createElement("a");
@@ -4163,7 +4152,7 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast("Certificate downloaded successfully! 🎓", "success");
+          showToast("Certificate downloaded successfully!", "success");
         } catch (err) {
           showToast("Download error, trying alternative...", "error");
         }
