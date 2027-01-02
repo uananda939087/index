@@ -1649,6 +1649,9 @@
       </div>
     </nav>
   </header>
+  <div id="noticeTickerBar" class="notice-ticker-bar">
+    <div id="noticeTickerText" class="notice-ticker-text">Welcome to Mother Theresa Degree College, Palamaner • IV Semester Academic Portal (2026–27)</div>
+  </div>
 
   <!-- =========================================================
        MAIN CONTENT AREA
@@ -2171,6 +2174,7 @@
               <button type="button" class="btn btn-danger btn-sm" onclick="bulkMarkAttendance('A')">Mark All Absent</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="copyPreviousDayAttendance()">Copy Prev Day</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="exportMonthlyRegisterCSV()">Monthly Register (CSV)</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="copyTodaysAbsentees()">Copy Today's Absentees</button>
             </div>
           </div>
 
@@ -2483,6 +2487,19 @@
                 <tbody id="adminAssignmentsBody"></tbody>
               </table>
             </div>
+          </div>
+        </div>
+        <!-- NOTICE BOARD TICKER EDITOR -->
+        <div class="marks-sheet-section" style="border-top-color: #f59e0b;">
+          <div class="section-heading" style="margin-bottom: 0.4rem;">
+            <div>
+              <h2 style="font-size: 1.3rem;">Scrolling Notice Board Ticker</h2>
+              <p>Update the scrolling announcement bar shown below the header on all pages.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="tickerInput" class="form-control" style="flex:1; min-width:260px;" placeholder="e.g., Last date for IV Sem Exam Fee: 15th Jan • Tomorrow Python Lab Record submission" />
+            <button type="button" class="btn btn-gold btn-sm" onclick="updateNoticeTicker()">Update Ticker</button>
           </div>
         </div>
         <!-- Lecturer Photo Manager -->
@@ -3187,8 +3204,22 @@
       const pass = document.getElementById("adminPass").value;
       btn.disabled = true; btn.textContent = "Checking...";
       try {
+        // ROLE-BASED LECTURER ACCOUNTS (Meeru kotha lecturers ni ikkada add cheskovachu)
+      const LECTURER_ACCOUNTS = [
+        { user: "ananda", pass: "ananda123", name: "U. Ananda", section: "II BCA AI A2", subject: "PYTHON" },
+        { user: "umamahesh", pass: "uma123", name: "G. Umamahesh", section: "II BCA AI A2", subject: "PROLOG" }
+      ];
+      const lecMatch = LECTURER_ACCOUNTS.find(l => l.user === user.toLowerCase() && l.pass === pass);
+      if (lecMatch) {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true");
+        localStorage.setItem("mtdc_lecturer_role", JSON.stringify(lecMatch));
+        this.reset();
+        showToast(`Welcome, ${lecMatch.name} (${lecMatch.section} - ${lecMatch.subject})`, "success");
+        renderAdminView();
+        return;
+      }
         const result = await apiPost({ action: "adminLogin", user, pass });
-        if (result.ok) { localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true"); this.reset(); showToast("Admin login successful.", "success"); renderAdminView(); }
+        if (result.ok) { localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true");localStorage.removeItem("mtdc_lecturer_role"); this.reset(); showToast("Admin login successful.", "success"); renderAdminView(); }
         else showToast(result.error || "Invalid admin credentials.", "error");
       } catch (err) { showToast("Network error. Please try again.", "error"); }
       finally { btn.disabled = false; btn.textContent = "Access Admin Dashboard"; }
@@ -3218,7 +3249,7 @@
       } catch (err) { showToast("Network error.", "error"); }
       finally { btn.disabled = false; btn.textContent = "Update Admin Password"; }
     }
-    function adminLogout() { localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH); showToast("Admin logged out.", "info"); renderAdminView(); }
+    function adminLogout() { localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);localStorage.removeItem("mtdc_lecturer_role"); showToast("Admin logged out.", "info"); renderAdminView(); }
 
     function switchAdminSheetTab(tab) {
       document.getElementById("adminSheetMid").classList.toggle("hidden", tab !== "mid");
@@ -3236,6 +3267,17 @@
         renderAdminKPIs(); renderAdminTable();
         await loadSavedSectionNames();
         populateSectionSelectors(); initMaterialUploader(); initQuizUploader(); fetchQuizzesFromServer(); fetchNotificationsFromServer(); initStaffTools(); renderFacultyPhotoManager();
+        const lecRoleStr = localStorage.getItem("mtdc_lecturer_role");
+        if (lecRoleStr) {
+          const lec = JSON.parse(lecRoleStr);
+          const clearBtn = document.querySelector('button[onclick="openConfirmClearModal()"]');
+          if (clearBtn) clearBtn.classList.add("hidden");
+          const attSec = document.getElementById("attSectionSelect");
+          const midSec = document.getElementById("midSectionSelect");
+          if (attSec) { attSec.value = lec.section; onAttSectionChange(); }
+          if (midSec) { midSec.value = lec.section; onMidSectionChange(); }
+          showToast(`Lecturer Mode: ${lec.name} (${lec.section})`, "info");
+        }
       } else { loginBox.classList.remove("hidden"); dashBox.classList.add("hidden"); }
     }
 
@@ -3440,6 +3482,24 @@
       if (!sec) return;
       (SECTION_ROSTERS[sec] || []).forEach(st => { dailyAttState[st.htno] = "P"; });
       renderAttTable(); showToast("Reset all to Present. Click Save to update.", "info");
+    }
+    function copyTodaysAbsentees() {
+      const sec = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const dateStr = document.getElementById("attDateInput").value;
+      if (!sec || !subKey || !dateStr) return showToast("Select Section, Subject & Date first.", "error");
+      const roster = SECTION_ROSTERS[sec] || [];
+      const absentees = roster.filter(st => (dailyAttState[st.htno] || "P") === "A");
+      if (!absentees.length) {
+        return showToast("No absentees today! Everyone is Present 🎉", "success");
+      }
+      const listText = absentees.map((s, i) => `${i + 1}. ${s.htno} - ${savedStudentNamesMap[s.htno] || s.name || "Student"}`).join("\n");
+      const msg = `*MTDC PALAMANER — ABSENTEES LIST*\nSection: ${sec}\nSubject: ${subKey}\nDate: ${dateStr}\nTotal Absent: ${absentees.length}\n\n${listText}`;
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast(`${absentees.length} absentees copied! Paste in WhatsApp group.`, "success");
+      }).catch(() => {
+        showToast("Could not copy. Try again.", "error");
+      });
     }
     async function exportMonthlyRegisterCSV() {
       const sec = document.getElementById("attSectionSelect").value;
@@ -3936,7 +3996,25 @@
         const marksRows = (data.marks || []).map(m => `<tr><td>${escapeHtml(m.subject)}</td><td>${escapeHtml(m.mid1 || "—")}</td><td>${escapeHtml(m.mid2 || "—")}</td><td><strong>${escapeHtml(calcBestOf1OutOf15(m.mid1, m.mid2) || "—")}</strong></td></tr>`).join("");
         const attRows = (data.attendance || []).map(a => `<tr><td>${escapeHtml(a.subject)}</td><td>${a.present} / ${a.total}</td><td><strong>${escapeHtml(a.percent)}</strong></td></tr>`).join("");
         const quizRows = cachedQuizAttempts.filter(q => String(q.htno).toUpperCase() === htno).map(q => `<tr><td>${escapeHtml(q.subjectKey)} (${escapeHtml(q.unit)})</td><td>${q.score} / ${q.totalMarks}</td><td>${escapeHtml(q.submittedAt)}</td></tr>`).join("");
-        win.document.write(`<html><head><title>Report Card - ${htno}</title><style>body{font-family:Arial;padding:30px;color:#0f172a}h2,h3{margin:4px 0;color:#0f294a}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#f1f5f9}.btn{padding:10px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-top:10px}@media print{.btn{display:none}}</style></head><body><h2>MOTHER THERESA DEGREE COLLEGE, PALAMANER</h2><p>Academic Progress Report • IV Semester (2026–27)</p><hr/><h3>Student: ${escapeHtml(stName)} &nbsp;|&nbsp; HT No: ${escapeHtml(htno)}</h3><h4>MID-1 &amp; MID-2 Marks</h4><table><tr><th>Subject</th><th>MID-1 (50)</th><th>MID-2 (50)</th><th>Best of 1 (15)</th></tr>${marksRows || '<tr><td colspan="4">No marks yet</td></tr>'}</table><h4>Attendance (${escapeHtml(data.overallAttendance?.percent || "0.00%")} Overall)</h4><table><tr><th>Subject</th><th>Attended / Total</th><th>Percent</th></tr>${attRows || '<tr><td colspan="3">No attendance yet</td></tr>'}</table><h4>Unit Quiz Scores</h4><table><tr><th>Subject &amp; Unit</th><th>Score</th><th>Date</th></tr>${quizRows || '<tr><td colspan="3">No quiz attempts yet</td></tr>'}</table><button class="btn" onclick="window.print()">Print / Save as PDF</button></body></html>`);
+        win.document.write(`<html><head><title>Report Card - ${htno}</title><style>body{font-family:Arial;padding:30px;color:#0f172a}h2,h3{margin:4px 0;color:#0f294a}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#f1f5f9}.btn{padding:10px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-top:10px}@media print{.btn{display:none}}.notice-ticker-bar {
+      background: #fef3c7;
+      border-bottom: 2px solid #f59e0b;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.45rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .notice-ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerScroll 18s linear infinite;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }</style></head><body><h2>MOTHER THERESA DEGREE COLLEGE, PALAMANER</h2><p>Academic Progress Report • IV Semester (2026–27)</p><hr/><h3>Student: ${escapeHtml(stName)} &nbsp;|&nbsp; HT No: ${escapeHtml(htno)}</h3><h4>MID-1 &amp; MID-2 Marks</h4><table><tr><th>Subject</th><th>MID-1 (50)</th><th>MID-2 (50)</th><th>Best of 1 (15)</th></tr>${marksRows || '<tr><td colspan="4">No marks yet</td></tr>'}</table><h4>Attendance (${escapeHtml(data.overallAttendance?.percent || "0.00%")} Overall)</h4><table><tr><th>Subject</th><th>Attended / Total</th><th>Percent</th></tr>${attRows || '<tr><td colspan="3">No attendance yet</td></tr>'}</table><h4>Unit Quiz Scores</h4><table><tr><th>Subject &amp; Unit</th><th>Score</th><th>Date</th></tr>${quizRows || '<tr><td colspan="3">No quiz attempts yet</td></tr>'}</table><button class="btn" onclick="window.print()">Print / Save as PDF</button></body></html>`);
         win.document.close();
       } catch (e) { showToast("Failed to generate report card.", "error"); }
     }
@@ -4128,11 +4206,25 @@
       localStorage.setItem("mtdc_study_todos", JSON.stringify(todos));
       renderStudyTodos();
     }
+    function loadSavedTicker() {
+      const text = localStorage.getItem("mtdc_ticker_text") || "Welcome to Mother Theresa Degree College, Palamaner • IV Semester Academic Portal (2026–27)";
+      const el = document.getElementById("noticeTickerText");
+      const inp = document.getElementById("tickerInput");
+      if (el) el.textContent = text;
+      if (inp) inp.value = text;
+    }
+    function updateNoticeTicker() {
+      const val = (document.getElementById("tickerInput")?.value || "").trim();
+      if (!val) return showToast("Please enter an announcement message.", "error");
+      localStorage.setItem("mtdc_ticker_text", val);
+      loadSavedTicker();
+      showToast("Notice ticker updated!", "success");
+    }
 
     function init() {
       populateCourseDropdowns();
       updateHeaderUI();
-      applySavedDarkMode();
+      applySavedDarkMode();loadSavedTicker();
       loadHomeDataFast();
     }
     window.addEventListener("DOMContentLoaded", init);
