@@ -3419,8 +3419,31 @@
       try {
         // ROLE-BASED LECTURER ACCOUNTS (Meeru kotha lecturers ni ikkada add cheskovachu)
       const LECTURER_ACCOUNTS = [
-        { user: "ananda", pass: "ananda123", name: "U. Ananda", section: "II BCA AI A2", subject: "PYTHON" },
-        { user: "umamahesh", pass: "uma123", name: "G. Umamahesh", section: "II BCA AI A2", subject: "PROLOG" }
+        { user: "ananda", pass: "mtdc@ananda", name: "U. Ananda", sections: ["II BCA AI A2"], subjects: ["PYTHON"] },
+        { user: "umamahesh", pass: "mtdc@uma", name: "G. Umamahesh", sections: ["II BCA AI A1", "II BCA AI A2"], subjects: ["PROLOG"] },
+        { user: "jhansi", pass: "mtdc@jhansi", name: "K. Jhansi Rani", sections: ["II BSC DS", "II BCOM A1"], subjects: ["DOC. DB", "DS PYTHON"] },
+        { user: "krishnaveni", pass: "mtdc@kv", name: "V. Krishna Veni", sections: ["II BSC CS", "II BSC DS", "II BCOM A2"], subjects: ["OS", "DATA MINING", "DS PYTHON"] },
+        { user: "mohankrishna", pass: "mtdc@mohan", name: "D. V. Mohan Krishna", sections: ["II BSC CS", "II BBA"], subjects: ["PYTHON", "MINOR1 - DBMS"] },
+        { user: "varalakshmi", pass: "mtdc@vara", name: "B. Varalakshmi", sections: ["II BCA A1", "II BCA A2"], subjects: ["OS"] },
+        { user: "rajeshwari", pass: "mtdc@raje", name: "C. Rajeshwari", sections: ["II BCA AI A1"], subjects: ["PYTHON"] },
+        { user: "sreenivasulu", pass: "mtdc@sreenu", name: "B. Sreenivasulu", sections: ["II BCA AI A1", "II BCA AI A2"], subjects: ["AI FOR GAMES"] },
+        { user: "dhanakoti", pass: "mtdc@dhana", name: "S. Dhanakoti", sections: ["II BSC CS", "II BCA A1", "II BCA A2"], subjects: ["CN", "SE"] },
+        { user: "harinath", pass: "mtdc@hari", name: "K. Harinath Naik", sections: ["II BSC DS", "II BCA A1"], subjects: ["PYTHON DAV", "PYTHON"] },
+        { user: "mrunal", pass: "mtdc@mrunal", name: "S. Mrunal Kashyap", sections: ["II BSC CS", "II BSC DS", "II BCA AI A1", "II BCA AI A2", "II BCA A1", "II BCA A2", "II BCOM A1", "II BCOM A2", "II BBA"], subjects: ["CRT - REASON"] },
+        { user: "devendra", pass: "mtdc@dev", name: "G. Devendra Reddy", sections: ["II BCOM A1", "II BCOM A2"], subjects: ["ADV. ACC"] },
+        { user: "velugan", pass: "mtdc@velu", name: "D. Velugan", sections: ["II BCA A1", "II BCA A2", "II BCOM A1", "II BBA"], subjects: ["MINOR1 - DE/OB", "COST & MGMT", "MKT. MGMT"] },
+        { user: "gangadhar", pass: "mtdc@ganga", name: "K. Gangadhar", sections: ["II BCOM A1", "II BCOM A2", "II BBA"], subjects: ["SKILL - PROJ. MGMT", "COST & MGMT", "FIN. MGMT"] },
+        { user: "sivakumar", pass: "mtdc@siva", name: "T. Siva Kumar", sections: ["II BCA AI A1", "II BCA AI A2", "II BBA"], subjects: ["MINOR1 - DE/OB", "HRM"] },
+        { user: "gopi", pass: "mtdc@gopi", name: "A. Gopi", sections: ["II BCA AI A1", "II BCA AI A2", "II BCOM A2"], subjects: ["MINOR1 - DE/OB", "SKILL - PROJ. MGMT"] },
+        { user: "jayanthi", pass: "mtdc@jaya", name: "N. Jayanthi", sections: ["II BBA"], subjects: ["SKILL - PROJ. MGMT"] },
+        { user: "mahesh", pass: "mtdc@mahesh", name: "C. Mahesh", sections: ["II BCOM A1", "II BCOM A2"], subjects: ["MINOR1 - OB"] },
+        { user: "balaraju", pass: "mtdc@balu", name: "Dr. B. Balaraju", sections: ["II BSC CS", "II BSC DS", "II BCA AI A1", "II BCA AI A2", "II BCA A1", "II BCA A2"], subjects: ["MINOR1 - DE", "MINOR1 - DE/OB"] },
+        { user: "nagamani", pass: "mtdc@naga", name: "B. Nagamani", sections: ["II BSC CS", "II BSC DS", "II BCA AI A1", "II BCA AI A2", "II BCA A1", "II BCA A2", "II BCOM A1", "II BCOM A2", "II BBA"], subjects: ["MDC - IND. PHIL"] },
+        { user: "rekha", pass: "mtdc@rekha", name: "N. Rekha", sections: ["II BSC CS", "II BSC DS", "II BCA AI A1", "II BCA AI A2", "II BCA A1", "II BCA A2", "II BCOM A1", "II BCOM A2", "II BBA"], subjects: ["CRT - APT"] },
+        { user: "prathyusha", pass: "mtdc@prath", name: "S. Prathyusha", sections: ["II BSC CS", "II BSC DS", "II BCA A1", "II BCA A2"], subjects: ["SKILL - ICT"] },
+        { user: "zuhanaz", pass: "mtdc@zuha", name: "F. Zuhanaz", sections: ["II BSC DS", "II BCA AI A1", "II BCA AI A2", "II BCA A2"], subjects: ["SKILL - ICT", "PYTHON"] },
+        { user: "shabeena", pass: "mtdc@shab", name: "Shabeena Mam", sections: ["II BSC CS", "II BSC DS", "II BCOM A2"], subjects: ["CRT - COMM"] },
+        { user: "prashanth", pass: "mtdc@prash", name: "Prashanth", sections: ["II BSC CS", "II BSC DS", "II BCA AI A1", "II BCA AI A2", "II BCA A1", "II BCA A2", "II BCOM A1", "II BCOM A2", "II BBA"], subjects: ["CRT - COMM"] }
       ];
       const lecMatch = LECTURER_ACCOUNTS.find(l => l.user === user.toLowerCase() && l.pass === pass);
       if (lecMatch) {
@@ -3992,6 +4015,84 @@
         showToast("Reset failed. Please try again.", "error");
       }
     }
+
+    function getActiveLecturerRole() {
+      const raw = localStorage.getItem("mtdc_lecturer_role");
+      if (!raw) return null;
+      try {
+        const lec = JSON.parse(raw);
+        if (!lec) return null;
+        if (!Array.isArray(lec.sections)) {
+          lec.sections = lec.section ? [lec.section] : [];
+        }
+        return lec;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isSectionAllowedForStaff(section) {
+      const lec = getActiveLecturerRole();
+      if (!lec) return true; // Full Admin
+      return lec.sections.includes(section);
+    }
+
+    function restrictSelectToAllowedSections(selectId, preferredSection) {
+      const lec = getActiveLecturerRole();
+      const sel = document.getElementById(selectId);
+      if (!lec || !sel) return;
+      Array.from(sel.options).forEach(opt => {
+        if (!opt.value || opt.value === "ALL") return;
+        const allowed = lec.sections.includes(opt.value);
+        opt.disabled = !allowed;
+        opt.hidden = !allowed;
+      });
+      if (preferredSection && lec.sections.includes(preferredSection)) {
+        sel.value = preferredSection;
+      } else if (!lec.sections.includes(sel.value) && lec.sections.length) {
+        sel.value = lec.sections[0];
+      }
+    }
+
+    function enforceStaffScopeOnUI() {
+      const lec = getActiveLecturerRole();
+      if (!lec) return;
+      const defaultSec = lec.sections[0] || "";
+      restrictSelectToAllowedSections("midSectionSelect", defaultSec);
+      restrictSelectToAllowedSections("attSectionSelect", defaultSec);
+      restrictSelectToAllowedSections("matCourseSelect", defaultSec);
+      restrictSelectToAllowedSections("quizCourseSelect", defaultSec);
+      restrictSelectToAllowedSections("lowAttCourseSelect", defaultSec);
+      if (typeof onMatCourseChange === "function") onMatCourseChange();
+      if (typeof onQuizCourseChange === "function") onQuizCourseChange();
+    }
+
+    const _origUploadNewQuiz = uploadNewQuiz;
+    uploadNewQuiz = async function () {
+      const courseId = document.getElementById("quizCourseSelect")?.value || "";
+      if (!isSectionAllowedForStaff(courseId)) {
+        return showToast(`Access Denied: You can only publish quizzes for ${getActiveLecturerRole().sections.join(", ")}.`, "error");
+      }
+      return await _origUploadNewQuiz();
+    };
+
+    const _origUploadSubjectMaterial = uploadSubjectMaterial;
+    uploadSubjectMaterial = async function () {
+      const courseId = document.getElementById("matCourseSelect")?.value || "";
+      if (!isSectionAllowedForStaff(courseId)) {
+        return showToast(`Access Denied: You can only upload PDFs for ${getActiveLecturerRole().sections.join(", ")}.`, "error");
+      }
+      return await _origUploadSubjectMaterial();
+    };
+
+    const _origRenderAdminView_Scope = renderAdminView;
+    renderAdminView = async function () {
+      await _origRenderAdminView_Scope();
+      if (isAdminAuthenticated()) {
+        enforceStaffScopeOnUI();
+        if (typeof applyLecturerRoleDefaults === "function") applyLecturerRoleDefaults();
+      }
+    };
     let midHasUnsavedDraft = false;
     let attHasUnsavedDraft = false;
 
