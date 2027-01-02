@@ -2514,7 +2514,7 @@
                 (right-click photo → Copy image address) or upload a photo directly.
               </p>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="resetAllFacultyPhotos()">Reset Saved Photos</button>
+            <button class="btn btn-outline btn-sm" onclick="resetAllFacultyPhotos()">Reset Saved Photos</button><button type="button" class="btn btn-danger btn-sm" onclick="openFactoryResetModal()">Factory Reset Portal</button>
           </div>
           <div id="facultyPhotoManagerGrid" class="photo-manager-grid"></div>
         </div>
@@ -2557,6 +2557,28 @@
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeConfirmClearModal()">Cancel</button>
         <button class="btn btn-danger" onclick="confirmClearAllStudents()">Yes, Clear All Data</button>
+      </div>
+    </div>
+  </div>
+  <!-- FACTORY RESET MODAL -->
+  <div id="factoryResetModal" class="modal-backdrop" onclick="if(event.target === this) closeFactoryResetModal()">
+    <div class="modal-box" style="max-width: 460px;">
+      <div class="modal-header" style="background: var(--danger);">
+        <div>
+          <h3>Factory Reset Entire Portal?</h3>
+          <p>Deletes students, marks, attendance, quizzes, materials &amp; notices.</p>
+        </div>
+        <button class="modal-close" onclick="closeFactoryResetModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.75rem;">
+          This will wipe local portal storage and start fresh. Type <strong>RESET</strong> below to confirm:
+        </p>
+        <input type="text" id="factoryResetConfirmInput" class="form-control" placeholder="Type RESET" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeFactoryResetModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="executeFactoryReset()">Wipe &amp; Start Fresh</button>
       </div>
     </div>
   </div>
@@ -3879,7 +3901,53 @@
     function openConfirmClearModal() { document.getElementById("confirmClearModal").classList.add("open"); }
     function closeConfirmClearModal() { document.getElementById("confirmClearModal").classList.remove("open"); }
     async function confirmClearAllStudents() { await apiPost({ action: "clear" }); cachedStudents = []; localStorage.removeItem(STORAGE_KEYS.CURRENT_STUDENT); closeConfirmClearModal(); updateHeaderUI(); applySavedDarkMode(); renderAdminKPIs(); renderAdminTable(); showToast("Cleared.", "info"); }
+    function openFactoryResetModal() {
+      const inp = document.getElementById("factoryResetConfirmInput");
+      if (inp) inp.value = "";
+      document.getElementById("factoryResetModal").classList.add("open");
+    }
+    function closeFactoryResetModal() {
+      document.getElementById("factoryResetModal").classList.remove("open");
+    }
+    async function executeFactoryReset() {
+      const typed = (document.getElementById("factoryResetConfirmInput")?.value || "").trim();
+      if (typed !== "RESET") {
+        return showToast("Please type RESET to confirm.", "error");
+      }
+      try {
+        showToast("Resetting portal data...", "info");
+        try { await apiPost({ action: "factoryReset" }); } catch (e) {}
+        try { await apiPost({ action: "clear" }); } catch (e) {}
 
+        const keepDark = localStorage.getItem("mtdc_dark_mode");
+        const keepAdminAuth = localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH);
+        localStorage.clear();
+        if (keepDark !== null) localStorage.setItem("mtdc_dark_mode", keepDark);
+        if (keepAdminAuth !== null) localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, keepAdminAuth);
+
+        cachedStudents = [];
+        cachedMaterials = [];
+        cachedNotifications = [];
+        cachedQuizzes = [];
+        cachedQuizAttempts = [];
+        cachedAssignments = [];
+        savedStudentNamesMap = {};
+        dailyAttState = {};
+
+        closeFactoryResetModal();
+        updateHeaderUI();
+        renderHomeNotifications();
+        renderMaterialsAdminTable();
+        renderAdminNotificationsTable();
+        renderAdminQuizzesAndScores();
+        renderAdminKPIs();
+        renderAdminTable();
+        renderFacultyPhotoManager();
+        showToast("Portal reset complete! Fresh start ready.", "success");
+      } catch (err) {
+        showToast("Reset failed. Please try again.", "error");
+      }
+    }
     function escapeHtml(str) { return str == null ? "" : String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     function escapeAttr(str) { return str == null ? "" : String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
 
