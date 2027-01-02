@@ -4094,53 +4094,48 @@
         showToast("Certificate data not found.", "error");
         return;
       }
-      
+
       showToast("Generating certificate...", "info");
       const c = document.getElementById("certCanvas");
       c.width = 1600;
       c.height = 1200;
       const ctx = c.getContext("2d");
-      
+
       const certImg = new Image();
       certImg.crossOrigin = "anonymous";
       certImg.src = "mtdc-cert.png";
-      
-      certImg.onload = function() {
+
+      certImg.onload = function () {
         ctx.drawImage(certImg, 0, 0, 1600, 1200);
-        
-        // 1. Student Name
+
+        // 1. Student Name (just below "This is to certify that")
         ctx.fillStyle = "#1d4ed8";
         ctx.textAlign = "center";
-        ctx.font = "bold italic 42px Georgia, 'Times New Roman', serif";
-        ctx.fillText(student.name.toUpperCase(), 800, 715);
-        
-        // 2. Course and Roll Number
+        ctx.font = "bold italic 38px Georgia, 'Times New Roman', serif";
+        ctx.fillText(student.name.toUpperCase(), 800, 792);
+
+        // 2. Course (left side of "Roll No:")
         ctx.fillStyle = "#0f294a";
-        ctx.font = "bold 26px Arial, sans-serif";
-        ctx.fillText(student.course, 590, 792);
-        ctx.fillText(student.roll, 960, 792);
-        
-        // 3. Quiz & Subject Info
+        ctx.textAlign = "center";
+        ctx.font = "bold 25px Arial, sans-serif";
+        ctx.fillText(student.course, 645, 858);
+
+        // 3. Roll Number (right side of "Roll No:")
+        ctx.textAlign = "left";
+        ctx.fillText(student.roll, 920, 858);
+
+        // 4. Quiz & Subject Info (below "completed the Unit Quiz in")
         ctx.fillStyle = "#1e293b";
-        ctx.font = "bold 28px Arial, Helvetica, sans-serif";
-        ctx.fillText(`${quiz.unit} — ${quiz.title}`, 800, 880);
-        
-        // 4. Score
+        ctx.textAlign = "center";
+        ctx.font = "bold 26px Arial, Helvetica, sans-serif";
+        ctx.fillText(`${quiz.unit} — ${quiz.title}`, 800, 918);
+
+        // 5. Score (split onto the two score blanks: ___ / ___)
         ctx.fillStyle = "#15803d";
-        ctx.font = "bold 32px Arial, sans-serif";
-        ctx.fillText(`${attempt.score} / ${attempt.totalMarks}`, 860, 965);
-        
-        // 5. Dynamic Date
-        const today = new Date();
-        const dd = String(today.getDate()).padStart(2, '0');
-        const mm = String(today.getMonth() + 1).padStart(2, '0');
-        const yyyy = today.getFullYear();
-        const currentDateStr = `${dd}/${mm}/${yyyy}`;
-        
-        ctx.fillStyle = "#0f294a";
-        ctx.font = "bold 24px Arial, sans-serif";
-        ctx.fillText(`Awarded on: ${currentDateStr}`, 800, 1018);
-        
+        ctx.font = "bold 28px Arial, sans-serif";
+        ctx.fillText(String(attempt.score), 918, 972);
+        ctx.fillText(String(attempt.totalMarks), 998, 972);
+
         try {
           const a = document.createElement("a");
           a.download = `${student.roll}_${quiz.unit}_Certificate.png`;
@@ -4153,7 +4148,8 @@
           showToast("Download error, trying alternative...", "error");
         }
       };
-      certImg.onerror = function() {
+
+      certImg.onerror = function () {
         showToast("Error loading certificate template. Please try again.", "error");
       };
     }
