@@ -1913,6 +1913,25 @@
         <h3 style="margin-bottom: 0.6rem;">Today's Classes (Your Section)</h3>
         <div id="todaysClassesContent" style="font-size: 0.9rem; color: var(--text-muted);">Loading today's schedule...</div>
       </div>
+      <div class="overview-grid" style="margin-bottom: 1.5rem;">
+        <div class="info-card" style="border-top: 4px solid #7c3aed;">
+          <h3 style="margin-bottom: 0.35rem;">Exam Countdown</h3>
+          <div id="examCountdownText" style="font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">Set your exam date</div>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <input type="date" id="examDatePicker" class="form-control" style="max-width:170px; padding:0.35rem 0.5rem; font-size:0.84rem;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveExamDate()">Set Date</button>
+          </div>
+        </div>
+
+        <div class="info-card" style="border-top: 4px solid #16a34a;">
+          <h3 style="margin-bottom: 0.35rem;">Personal Study To-Do</h3>
+          <div style="display:flex; gap:0.5rem; margin-bottom:0.55rem;">
+            <input type="text" id="todoInput" class="form-control" placeholder="e.g., Revise Python Unit 2..." style="padding:0.35rem 0.6rem; font-size:0.85rem;" />
+            <button type="button" class="btn btn-success btn-sm" onclick="addStudyTodo()">Add</button>
+          </div>
+          <ul id="studyTodoList" style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.35rem; font-size:0.86rem;"></ul>
+        </div>
+      </div>
       <div id="coursesGrid" class="courses-grid"></div>
     </section>
 
@@ -2150,6 +2169,8 @@
               <button class="btn btn-success btn-sm" onclick="downloadAttendanceCSV()">Download Attendance (CSV)</button>
               <button type="button" class="btn btn-success btn-sm" onclick="bulkMarkAttendance('P')">Mark All Present</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="bulkMarkAttendance('A')">Mark All Absent</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyPreviousDayAttendance()">Copy Prev Day</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="exportMonthlyRegisterCSV()">Monthly Register (CSV)</button>
             </div>
           </div>
 
@@ -3052,6 +3073,8 @@
 
     function renderCoursesGrid() {
       renderTodaysClasses();
+      renderExamCountdown();
+      renderStudyTodos();
       const student = getCurrentStudent();
       document.getElementById("coursesGrid").innerHTML = COURSES_DATA.map(course => {
         const isEnrolled = student && student.course === course.id;
@@ -3418,6 +3441,72 @@
       (SECTION_ROSTERS[sec] || []).forEach(st => { dailyAttState[st.htno] = "P"; });
       renderAttTable(); showToast("Reset all to Present. Click Save to update.", "info");
     }
+    async function exportMonthlyRegisterCSV() {
+      const sec = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      if (!sec || !subKey) return showToast("Select Section & Subject first.", "error");
+      try {
+        showToast("Preparing monthly attendance register...", "info");
+        const datesRes = await fetch(`${API_URL}?action=getMarkedDates&course=${encodeURIComponent(sec)}&subject=${encodeURIComponent(subKey)}`);
+        const datesData = await datesRes.json();
+        const dates = (datesData.dates || []).sort();
+        if (!dates.length) return showToast("No marked dates found for this subject.", "error");
+
+        const dayMaps = {};
+        await Promise.all(dates.map(async (dt) => {
+          const r = await fetch(`${API_URL}?action=getDailyAttendance&course=${encodeURIComponent(sec)}&subject=${encodeURIComponent(subKey)}&date=${encodeURIComponent(dt)}`);
+          const d = await r.json();
+          dayMaps[dt] = (d.ok && d.records) ? d.records : {};
+        }));
+
+        const csvEsc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const header = ["S.No", "HT NO", "Name", ...dates, "Total", "Present", "Percent"];
+        const lines = [
+          csvEsc(`MOTHER THERESA DEGREE COLLEGE — ${sec} — ${subKey} ATTENDANCE REGISTER`),
+          header.map(csvEsc).join(",")
+        ];
+
+        (SECTION_ROSTERS[sec] || []).forEach(st => {
+          let present = 0;
+          const statusRow = dates.map(dt => {
+            const s = dayMaps[dt][st.htno] || "—";
+            if (s === "P") present++;
+            return s;
+          });
+          const pct = dates.length ? ((present / dates.length) * 100).toFixed(2) + "%" : "0.00%";
+          lines.push([st.sno, st.htno, savedStudentNamesMap[st.htno] || st.name, ...statusRow, dates.length, present, pct].map(csvEsc).join(","));
+        });
+
+        triggerCsvDownload(lines.join("\n"), `${sec}_${subKey}_Attendance_Register.csv`);
+        showToast("Monthly register downloaded!", "success");
+      } catch (e) {
+        showToast("Failed to export monthly register.", "error");
+      }
+    }
+    async function copyPreviousDayAttendance() {
+      const sec = document.getElementById("attSectionSelect").value;
+      const subKey = document.getElementById("attSubjectSelect").value;
+      const curDate = document.getElementById("attDateInput").value;
+      if (!sec || !subKey || !curDate) return showToast("Select Section, Subject & Date first.", "error");
+      try {
+        showToast("Finding previous marked date...", "info");
+        const res = await fetch(`${API_URL}?action=getMarkedDates&course=${encodeURIComponent(sec)}&subject=${encodeURIComponent(subKey)}`);
+        const data = await res.json();
+        const prevDate = (data.dates || []).find(d => d !== curDate);
+        if (!prevDate) return showToast("No previous date found to copy.", "error");
+        const prevRes = await fetch(`${API_URL}?action=getDailyAttendance&course=${encodeURIComponent(sec)}&subject=${encodeURIComponent(subKey)}&date=${encodeURIComponent(prevDate)}`);
+        const prevData = await prevRes.json();
+        if (prevData.ok && prevData.records) {
+          (SECTION_ROSTERS[sec] || []).forEach(st => {
+            dailyAttState[st.htno] = prevData.records[st.htno] || "P";
+          });
+          renderAttTable();
+          showToast(`Copied attendance from ${prevDate}! Click Save to update.`, "success");
+        }
+      } catch (e) {
+        showToast("Failed to copy previous day attendance.", "error");
+      }
+    }
     function bulkMarkAttendance(status) {
       const sec = document.getElementById("attSectionSelect").value;
       if (!sec) return showToast("Please select a section first.", "error");
@@ -3598,10 +3687,15 @@
     }
     function captureRegPhoto() {
       const v = document.getElementById("regCameraVideo"), c = document.getElementById("regCameraCanvas"), img = document.getElementById("regCapturedImg");
-      c.width = 200; c.height = 200; c.getContext("2d").drawImage(v, 0, 0, 200, 200);
-      img.src = c.toDataURL("image/jpeg", 0.6); img.style.display = "block";
+      const size = 180;
+      c.width = size; c.height = size;
+      c.getContext("2d").drawImage(v, 0, 0, size, size);
+      img.src = c.toDataURL("image/jpeg", 0.45);
+      img.style.display = "block";
       if (regCameraStream) regCameraStream.getTracks().forEach(t => t.stop());
-      v.style.display = "none"; document.getElementById("capturePhotoBtn").classList.add("hidden");
+      v.style.display = "none";
+      document.getElementById("capturePhotoBtn").classList.add("hidden");
+      showToast("Photo captured & compressed!", "success");
     }
 
     async function changeStudentProfilePhoto(fileInput) {
@@ -3760,7 +3854,12 @@
       const body = document.getElementById("qmBody"), footer = document.getElementById("qmFooter");
       if (attempt) {
         stopQuizTimer();
-        body.innerHTML = `<div class="svu-banner" style="background:#dcfce7;border-color:#86efac;color:#166534;"><strong>Score: ${attempt.score} / ${attempt.totalMarks}</strong><button class="btn btn-gold btn-sm" onclick="downloadQuizCertificate('${escapeAttr(quiz.id)}')">Download Certificate</button></div>` + questions.map((item, idx) => `<div class="unit-item" style="border-left:4px solid ${(savedAns[idx] === item.ans) ? '#15803d' : '#b91c1c'};"><h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4><p><strong>Your Answer:</strong> ${escapeHtml(savedAns[idx] || "Not Answered")}</p><p style="color:#15803d;"><strong>Correct Answer:</strong> ${escapeHtml(item.ans)} (${escapeHtml(item[item.ans] || "")})</p></div>`).join("");
+        const top5 = cachedQuizAttempts
+          .filter(a => a.quizId === quiz.id)
+          .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
+          .slice(0, 5);
+        const lbHtml = top5.length ? `<div class="unit-item" style="background:#fef3c7;border-color:#fcd34d;margin-bottom:0.85rem;"><h4 style="color:#92400e;margin-bottom:0.35rem;">Top 5 Leaderboard (${escapeHtml(quiz.courseId)})</h4>${top5.map((t, i) => `<div style="display:flex;justify-content:space-between;font-size:0.85rem;padding:0.2rem 0;border-bottom:1px dashed #fde68a;"><span><strong>#${i + 1}</strong> ${escapeHtml(t.studentName)}</span><strong style="color:#15803d;">${t.score} / ${t.totalMarks}</strong></div>`).join("")}</div>` : "";
+        body.innerHTML = `<div class="svu-banner" style="background:#dcfce7;border-color:#86efac;color:#166534;"><strong>Score: ${attempt.score} / ${attempt.totalMarks}</strong><button class="btn btn-gold btn-sm" onclick="downloadQuizCertificate('${escapeAttr(quiz.id)}')">Download Certificate</button></div>${lbHtml}` + questions.map((item, idx) => `<div class="unit-item" style="border-left:4px solid ${(savedAns[idx] === item.ans) ? '#15803d' : '#b91c1c'};"><h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4><p><strong>Your Answer:</strong> ${escapeHtml(savedAns[idx] || "Not Answered")}</p><p style="color:#15803d;"><strong>Correct Answer:</strong> ${escapeHtml(item.ans)} (${escapeHtml(item[item.ans] || "")})</p></div>`).join("");
         footer.innerHTML = `<button class="btn btn-primary" onclick="document.getElementById('quizModal').classList.remove('open')">Close</button>`;
       } else {
         body.innerHTML = questions.map((item, idx) => `<div class="unit-item"><h4>Q${idx + 1}. ${escapeHtml(item.q)}</h4><div style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.5rem;">${["A", "B", "C", "D"].map(o => `<label><input type="radio" name="qz_${idx}" value="${o}" /> <strong>${o}.</strong> ${escapeHtml(item[o])}</label>`).join("")}</div></div>`).join("");
@@ -3962,6 +4061,72 @@
         fetchNotificationsFromServer();
         fetchQuizzesFromServer();
       }
+    }
+    function saveExamDate() {
+      const val = document.getElementById("examDatePicker")?.value;
+      if (!val) return showToast("Please select an exam date.", "error");
+      localStorage.setItem("mtdc_exam_date", val);
+      renderExamCountdown();
+      showToast("Exam date saved!", "success");
+    }
+
+    function renderExamCountdown() {
+      const box = document.getElementById("examCountdownText");
+      const picker = document.getElementById("examDatePicker");
+      if (!box) return;
+      const saved = localStorage.getItem("mtdc_exam_date") || "";
+      if (picker && saved) picker.value = saved;
+      if (!saved) {
+        box.textContent = "Set your exam date";
+        return;
+      }
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(saved + "T00:00:00");
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      if (diffDays > 0) box.textContent = `${diffDays} Day${diffDays === 1 ? "" : "s"} Left`;
+      else if (diffDays === 0) box.textContent = "Exam is Today! All the Best!";
+      else box.textContent = "Exam Completed";
+    }
+
+    function getStudyTodos() {
+      try { return JSON.parse(localStorage.getItem("mtdc_study_todos") || "[]"); } catch (e) { return []; }
+    }
+    function renderStudyTodos() {
+      const list = document.getElementById("studyTodoList");
+      if (!list) return;
+      const todos = getStudyTodos();
+      list.innerHTML = todos.length ? todos.map((t, i) => `
+        <li style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.35rem 0.5rem;background:var(--bg-slate);border-radius:6px;">
+          <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;${t.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleStudyTodo(${i})" />
+            <span>${escapeHtml(t.text)}</span>
+          </label>
+          <button type="button" class="btn btn-danger btn-sm" style="padding:0.15rem 0.45rem;font-size:0.7rem;" onclick="deleteStudyTodo(${i})">×</button>
+        </li>
+      `).join("") : `<li style="color:var(--text-muted);font-size:0.82rem;">No tasks yet. Add your study target!</li>`;
+    }
+    function addStudyTodo() {
+      const inp = document.getElementById("todoInput");
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      const todos = getStudyTodos();
+      todos.push({ text, done: false });
+      localStorage.setItem("mtdc_study_todos", JSON.stringify(todos));
+      inp.value = "";
+      renderStudyTodos();
+    }
+    function toggleStudyTodo(idx) {
+      const todos = getStudyTodos();
+      if (todos[idx]) todos[idx].done = !todos[idx].done;
+      localStorage.setItem("mtdc_study_todos", JSON.stringify(todos));
+      renderStudyTodos();
+    }
+    function deleteStudyTodo(idx) {
+      const todos = getStudyTodos();
+      todos.splice(idx, 1);
+      localStorage.setItem("mtdc_study_todos", JSON.stringify(todos));
+      renderStudyTodos();
     }
 
     function init() {
